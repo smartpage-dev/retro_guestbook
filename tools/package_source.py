@@ -4,7 +4,7 @@ import hashlib, json, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_DIRS = {'src','android','cloud','docs','history','launchers','patches','tests','tools','vendor','.github','desktop'}
-ALLOWED_FILES = {'README.md','CHANGELOG.md','VERSION.txt','package.json','.gitattributes','.gitignore','requirements-docs.txt','requirements-test.txt','SOURCE_PROVENANCE.json','START_HERE.md','LICENSE.txt','RELEASE_SOURCE_SHA256.json','SYNC_TO_GITHUB.cmd'}
+ALLOWED_FILES = {'README.md','CHANGELOG.md','VERSION.txt','package.json','.gitattributes','.gitignore','requirements-docs.txt','requirements-test.txt','SOURCE_PROVENANCE.json','START_HERE.md','LICENSE.txt','RELEASE_SOURCE_SHA256.json','SYNC_TO_GITHUB.cmd','VERIFY_GITHUB_COMMIT.cmd'}
 SKIP_PARTS = {'node_modules','.git','.gradle','build','__pycache__','artifacts','native-artifacts','data','release','web','.smoke-output'}
 
 def included(path: Path) -> bool:

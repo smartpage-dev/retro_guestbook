@@ -29,7 +29,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Check every canonical source hash and Git-tracked path
-        run: node tools/check-release-integrity.mjs --require-git
+        run: node tools/check-release-integrity.mjs --require-git --require-head
       - name: Release versions, assets, contracts and repository shape
         run: |
           python tools/check_release_versions.py
@@ -37,5 +37,6 @@ jobs:
           npm test
           npm run test:native-core
           python tests/test_native_core_isolation.py
+          python tests/test_git_commit_integrity.py
           python tools/verify-repository.py
           python tests/test_apk_metadata.py

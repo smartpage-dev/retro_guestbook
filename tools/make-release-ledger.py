@@ -7,7 +7,7 @@ from pathlib import Path
 import json,hashlib
 R=Path(__file__).resolve().parents[1]
 DIRS={'.github','android','cloud','desktop','docs','history','launchers','patches','src','tests','tools','vendor'}
-ROOT={'package.json','VERSION.txt','LICENSE.txt','CHANGELOG.md','README.md','START_HERE.md','SOURCE_PROVENANCE.json','.gitignore','.gitattributes','requirements-test.txt','requirements-docs.txt','SYNC_TO_GITHUB.cmd'}
+ROOT={'package.json','VERSION.txt','LICENSE.txt','CHANGELOG.md','README.md','START_HERE.md','SOURCE_PROVENANCE.json','.gitignore','.gitattributes','requirements-test.txt','requirements-docs.txt','SYNC_TO_GITHUB.cmd','VERIFY_GITHUB_COMMIT.cmd'}
 SKIP={'__pycache__','build','node_modules','.gradle','release','.smoke-output','web','data','dist','artifacts'}
 TEXT={'.txt','.md','.json','.js','.mjs','.cjs','.ts','.yml','.yaml','.py','.html','.css','.xml','.gradle','.properties','.php','.sh','.command','.bat','.cmd','.ps1','.patch'}
 def include(p):

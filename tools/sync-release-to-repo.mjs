@@ -122,4 +122,6 @@ if(checkedDest.status!==0)error('Staged source validation failed; do NOT commit/
 console.log(checkedDest.stdout.trim());
 console.log('\nSTAGED DIFF:');console.log(cmd(['diff','--cached','--stat'])||'(none; already matched)');
 console.log('\nSUCCESS: canonical source is staged and verified. NO COMMIT/PUSH WAS PERFORMED.');
-console.log('Review changes in GitHub Desktop, Commit to main, click Push origin, then run a NEW Android workflow.');
+console.log('GitHub Desktop: COMMIT ALL FILES, including RELEASE_SOURCE_SHA256.json and MANIFEST_SHA256.json.');
+console.log('BEFORE Push: double-click VERIFY_GITHUB_COMMIT.cmd from THIS ZIP to verify committed HEAD, not only staged files.');
+console.log('After verification passes, Push origin, then run a NEW Source Preflight workflow.');
