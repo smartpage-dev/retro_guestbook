@@ -36,5 +36,6 @@ jobs:
           npm run desktop:prepare
           npm test
           npm run test:native-core
+          python tests/test_native_core_isolation.py
           python tools/verify-repository.py
           python tests/test_apk_metadata.py

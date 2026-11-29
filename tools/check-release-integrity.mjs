@@ -45,6 +45,8 @@ for (const name of names) {
   if (actual !== files[name]) fail(`HASH MISMATCH: ${name} (wrong version or incomplete merge)`);
 }
 if(fs.existsSync(path.join(root,'.github/workflows/build-all.yml'))) fail('Legacy build-all.yml present: remove the combined workflow.');
+if(fs.existsSync(path.join(root,'QrTicket.java'))) fail('Unexpected root QrTicket.java: only android/app/src/main/java/studio/luce/retrobooth/printing/QrTicket.java is valid. Use updated SYNC_TO_GITHUB.cmd.');
+if(!('android/app/src/main/java/studio/luce/retrobooth/printing/QrTicket.java' in files)) fail('Official Android printing/QrTicket.java missing from release ledger.');
 try {
   const p=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
   const d=JSON.parse(fs.readFileSync(path.join(root,'desktop/package.json'),'utf8'));
@@ -77,6 +79,7 @@ if (requireGit) {
       const m=entry.match(/^[0-7]{6} ([0-9a-f]{40,64}) ([0-3])\t(.+)$/);
       if(m && m[2]==='0')index.set(m[3],m[1]);
     }
+    if(index.has('QrTicket.java'))fail('Legacy root QrTicket.java is still tracked in Git: updated SYNC_TO_GITHUB.cmd must stage its deletion.');
     const targets=[...names,'RELEASE_SOURCE_SHA256.json','MANIFEST_SHA256.json'];
     const request=[];
     for(const name of targets) {

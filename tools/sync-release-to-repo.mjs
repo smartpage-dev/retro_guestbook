@@ -1,4 +1,4 @@
-/** Safe complete-release staging helper. Copies only allowlisted canonical files,
+/** Safe complete-release staging helper (v0.9.10 Preflight Hotfix 1). Copies only allowlisted canonical files,
  * checks Git tracking + SHA-256, and stages; NEVER commits or pushes.
  * Requires Node 22+ and Git. Designed for GitHub Desktop users.
  */
@@ -48,8 +48,37 @@ const branch=cmd(['branch','--show-current']);
 if(branch!=='main') error(`Checkout main before syncing (current branch: ${branch||'DETACHED'}).`);
 const remote=cmd(['remote','get-url','origin']);
 if(!/(?:github\.com[:/])smartpage-dev\/retro_guestbook(?:\.git)?\/?$/i.test(remote))error('Origin does not match smartpage-dev/retro_guestbook: '+remote);
-const dirty=cmd(['status','--porcelain=v1','--untracked-files=normal']);
-if(dirty) error('Repository has local changes/untracked files. Commit, stash or back up first. Nothing copied.\n'+dirty.slice(0,1100));
+// Known migration problem: a prior manual upload sometimes left QrTicket.java
+// in the Git ROOT (wrong package path). A user may have already deleted it
+// locally. Recognize ONLY that legacy file and a deleted official QrTicket.java;
+// refuse every other dirty path to avoid clobbering work or customer data.
+const oldQrName='QrTicket.java';
+const officialQrName='android/app/src/main/java/studio/luce/retrobooth/printing/QrTicket.java';
+const oldQrPath=path.join(dest,oldQrName);
+const oldQrTracked=cmd(['ls-files','--',oldQrName])===oldQrName;
+const oldQrExists=fs.existsSync(oldQrPath);
+if(oldQrExists) {
+ const st=fs.lstatSync(oldQrPath);
+ if(!st.isFile() || st.isSymbolicLink())error('Unexpected root QrTicket.java type; review manually, no files copied.');
+ const data=fs.readFileSync(oldQrPath,'utf8');
+ if(!data.includes('package studio.luce.retrobooth.printing;') ||
+    !/public\s+final\s+class\s+QrTicket\b/.test(data) || data.length>1024*1024)
+    error('Root QrTicket.java is NOT the recognized duplicate; do not remove it automatically. Review manually.');
+}
+// git porcelain's FIRST COLUMN may be a significant leading space (" D");
+// cmd() trims output, so read it raw here to avoid misidentifying deletions.
+const statusResult=spawnSync(gitBinary,['-C',dest,'status','--porcelain=v1','--untracked-files=normal'],{encoding:'utf8'});
+if(statusResult.status!==0)error('Unable to inspect local Git changes.');
+const dirty=statusResult.stdout||'';
+const dirtyLines=dirty.split(/\r?\n/).filter(Boolean);
+const unexpected=dirtyLines.filter(line=>{
+ const code=line.slice(0,2),name=line.slice(3);
+ if(name===oldQrName && (oldQrTracked || oldQrExists))return false;
+ if(name===officialQrName && (code===' D' || code==='D '))return false;
+ return true;
+});
+if(unexpected.length) error('Repository has OTHER local changes/untracked files. Commit, stash or back up first. No files copied.\n'+unexpected.slice(0,15).join('\n'));
+
 const checked=spawnSync(process.execPath,[path.join(source,'tools/check-release-integrity.mjs')],{encoding:'utf8'});
 if(checked.status!==0)error('Downloaded release ZIP is incomplete/corrupt. No copy performed.\n'+checked.stdout+'\n'+checked.stderr);
 const ledger=JSON.parse(fs.readFileSync(path.join(source,'RELEASE_SOURCE_SHA256.json'),'utf8'));
@@ -63,6 +92,9 @@ for(const name of names){
 const legacy=fs.existsSync(path.join(dest,'.github/workflows/build-all.yml'));
 console.log(`Source: ${source}\nGitHub clone: ${dest}\nOrigin: ${remote}\nBranch: ${branch}`);
 console.log(`Canonical tracked paths: ${names.length} | missing/changed on disk: ${changed} | legacy workflow: ${legacy?'present (will be removed)':'absent'}`);
+console.log(`Legacy root QrTicket.java: ${oldQrExists?'found (recognized duplicate; will remove)':oldQrTracked?'already deleted locally (will stage deletion)':'absent'}`);
+console.log(`Official Android printing QrTicket.java: ${fs.existsSync(path.join(dest,...officialQrName.split('/')))?'present (will verify/replace)':'missing (will restore)'}`);
+
 if(!apply){ console.log('DRY RUN COMPLETE. Re-run with --apply when ready.'); process.exit(0); }
 if(!yes){
  const prompt=readline.createInterface({input:process.stdin,output:process.stdout});
@@ -76,7 +108,11 @@ for(const name of names) {
  fs.mkdirSync(path.dirname(dst),{recursive:true});fs.copyFileSync(src,dst);
 }
 if(legacy)fs.rmSync(path.join(dest,'.github/workflows/build-all.yml'));
+// Remove only the positively identified root-level duplicate; the real Java
+// source has just been restored from the complete canonical source tree.
+if(oldQrExists)fs.rmSync(oldQrPath);
 for(let i=0;i<names.length;i+=32)cmd(['add','--',...names.slice(i,i+32)]);
+if(oldQrTracked)cmd(['add','-u','--',oldQrName]);
 if(legacy){
  const tracked=cmd(['ls-files','--','.github/workflows/build-all.yml']);
  if(tracked)cmd(['add','-u','--','.github/workflows/build-all.yml']);
