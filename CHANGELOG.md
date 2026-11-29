@@ -1,3 +1,9 @@
+## 2026-11-30 — v0.9.10 Android Lint Hotfix 3 (source-only)
+
+- Fixed Android `:app:lintDebug` `WrongConstant` caused by runtime permission-mask int arguments at both `ContentResolver.takePersistableUriPermission` and the cleanup `releasePersistableUriPermission` in `NativeBackup.java`.
+- Still checks that the SAF picker actually grants read and write; never escalates privileges or modifies original recordings.
+- Added Node regression test for explicit Intent flag API arguments, documented stable TEST signing requirement.  `versionName` and `versionCode 19` unchanged, cloud unchanged. Requires fresh GitHub Actions build to validate actual Android Lint and produce an installable APK.
+
 
 ## v0.9.10 Preflight Hotfix 2 (2026-11-30)
 

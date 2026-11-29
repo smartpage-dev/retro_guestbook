@@ -1,4 +1,4 @@
-/** Safe complete-release staging helper (v0.9.10 Preflight Hotfix 1). Copies only allowlisted canonical files,
+/** Safe complete-release staging helper (v0.9.10 Android Lint Hotfix 3). Copies only allowlisted canonical files,
  * checks Git tracking + SHA-256, and stages; NEVER commits or pushes.
  * Requires Node 22+ and Git. Designed for GitHub Desktop users.
  */

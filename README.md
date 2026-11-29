@@ -1,3 +1,7 @@
+### v0.9.10 Android Lint Hotfix 3 (2026-11-30)
+
+Source-only fix for the GitHub Actions `:app:lintDebug` `WrongConstant` failure in the Android SAF USB folder backup permission calls. Use the complete ZIP, then GitHub Desktop commit verification and new Build Android APK run. See `docs/RETROBOOTH_V010_ANDROID_LINT_HOTFIX3_ZH.md`. App version and Hostinger cloud unchanged. Actual Android lint/USB/signing compatibility still need GitHub/hardware acceptance.
+
 
 ## GitHub Preflight Hotfix 2 (Commit manifest safeguard)
 

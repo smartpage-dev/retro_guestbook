@@ -1,6 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const cryptoNode=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
 const {RetroBackupClient,fileNameFor,isSaved,key}=require('../src/backup-client.js');
 
 function clip(content='guest memory',id='a'.repeat(32),seq=7){
@@ -105,4 +107,17 @@ test('native responses carry only request ID, pending handlers recover from time
  const native=new RetroBackupClient({onmessage:null,postMessage(){}});
  await assert.rejects(native.command('status',{},null,10),/timed out/);
  assert.equal(native.pending.size,0);
+});
+
+// Regression guard for GitHub Android :app:lintDebug WrongConstant.
+// SAF must verify both read and write grants from picker result, while the
+// @UriPermissionFlag ContentResolver APIs receive literal recognized flags.
+test('native SAF folder persistence uses validated explicit Intent permission flags',()=>{
+ const java=fs.readFileSync(path.join(__dirname,'../android/app/src/main/java/studio/luce/retrobooth/NativeBackup.java'),'utf8');
+ const both=String.raw`Intent\.FLAG_GRANT_READ_URI_PERMISSION\s*\|\s*Intent\.FLAG_GRANT_WRITE_URI_PERMISSION`;
+ assert.match(java,new RegExp(String.raw`data\.getFlags\(\)\s*&\s*\(\s*${both}\s*\)`));
+ assert.match(java,/This folder did not grant both reading and writing/);
+ assert.match(java,new RegExp(String.raw`resolver\.takePersistableUriPermission\(chosen,\s*${both}\s*\)`));
+ assert.match(java,new RegExp(String.raw`resolver\.releasePersistableUriPermission\(chosen,\s*${both}\s*\)`));
+ assert.doesNotMatch(java,/resolver\.(take|release)PersistableUriPermission\(chosen,\s*flags\s*\)/);
 });

@@ -129,7 +129,12 @@ final class NativeBackup {
                 if ((flags & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION)) !=
                         (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION))
                     throw new IllegalStateException("This folder did not grant both reading and writing.");
-                resolver.takePersistableUriPermission(chosen, flags);acquired = true;
+                // Only request modes already explicitly confirmed in the picker result.
+                // ContentResolver's @UriPermissionFlag contract requires recognized
+                // Intent flag constants, not an arbitrary runtime-masked integer.
+                resolver.takePersistableUriPermission(chosen,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                acquired = true;
                 String label = directoryName(chosen); // checks the folder is currently mounted and accessible
                 String previous = prefs.getString(TREE, "");
                 if (!prefs.edit().putString(TREE, chosen.toString()).putBoolean(ENABLED, true).commit())
@@ -140,7 +145,8 @@ final class NativeBackup {
                 respond(reply, id, null, status());
             } catch(Exception e) {
                 if (acquired && !chosen.toString().equals(prefs.getString(TREE, ""))) {
-                    try {resolver.releasePersistableUriPermission(chosen, flags);}catch(Exception ignored){}
+                    try {resolver.releasePersistableUriPermission(chosen,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);}catch(Exception ignored){}
                 }
                 respond(reply, id, "Cannot use selected folder: " + e.getMessage(), null);
             }

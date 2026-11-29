@@ -29,5 +29,10 @@
     "change": "post-commit Git HEAD full file hash checker and Windows verification tool; no Android or PHP behavior changes",
     "fixedSourceVersion": "0.9.10-alpha.1",
     "androidVersionCode": 19
+  },
+  "androidLintHotfix3": {
+    "trigger": "GitHub Actions Android APK run logs_125300362497.zip on 2026-11-29: :app:assembleRelease succeeded, but :app:lintDebug blocked on WrongConstant NativeBackup.java:132 (2 errors, 11 warnings reported).",
+    "change": "Preserve permission mask checks; pass the explicit READ|WRITE Intent constants to takePersistableUriPermission and releasePersistableUriPermission. Add Node regression test; Hostinger code unchanged.",
+    "limitations": "No Android SDK/Gradle lint or physical USB acceptance in this environment; require new GitHub run to demonstrate :app:lintDebug and APK artifact upload pass."
   }
 }
