@@ -7,7 +7,7 @@
   const u=new URL(raw.serverOrigin),loop=['127.0.0.1','localhost'].includes(u.hostname);
   if((u.protocol!=='https:'&&!(loop&&u.protocol==='http:'))||u.pathname!=='/'||u.search||u.hash||u.username||u.password)throw new Error('Use a root HTTPS server origin, not a path.');
   if(!/^[a-f0-9]{32}$/.test(raw.eventId||'')||!/^[a-f0-9]{32}$/.test(raw.deviceId||'')||!new RegExp('^'+raw.deviceId+'\\.[A-Za-z0-9_-]{32}$').test(raw.deviceToken||''))throw new Error('Invalid device setup bundle.');
-  return {enabled:true,serverOrigin:u.origin,eventId:raw.eventId,deviceId:raw.deviceId,deviceToken:raw.deviceToken,expiresAt:Number(raw.expiresAt)||0,eventTitle:String(raw.eventTitle||'').slice(0,80)};
+  return {enabled:true,serverOrigin:u.origin,eventId:raw.eventId,deviceId:raw.deviceId,deviceToken:raw.deviceToken,expiresAt:Number(raw.expiresAt)||0};
  }
  const binding=c=>c?c.serverOrigin+'|'+c.eventId+'|'+c.deviceId:'';
  const tokenOK=s=>/^[a-f0-9]{32}\.[A-Za-z0-9_-]{32}$/.test(s||'');
@@ -37,10 +37,16 @@
    const c=config(raw);if(!c)throw new Error('Paste a valid setup bundle.');
    const proof=await this.call(c,'/api/device/verify');
    if(proof.deviceId!==c.deviceId||proof.event.id!==c.eventId||proof.publicOrigin!==c.serverOrigin)throw new Error('Server identity does not match this setup bundle.');
-   c.expiresAt=proof.event.expiresAt;c.eventTitle=String(proof.event.title||'').slice(0,80);
+   c.expiresAt=proof.event.expiresAt;
    const old=this.connection;await this.store.setAux('cloud-connection',c);this.connection=c;
    if(binding(old)!==binding(c))await this.store.setAux('cloud-pool',{binding:binding(c),slots:[]});
    this.error='';await this.refill();return proof;
+  }
+  async verifyEvent(){
+   if(!this.connection)return null;
+   const proof=await this.call(this.connection,'/api/device/verify');
+   if(proof.deviceId!==this.connection.deviceId||proof.event?.id!==this.connection.eventId||proof.publicOrigin!==this.connection.serverOrigin)throw new Error('Event identity changed on cloud.');
+   return proof.event;
   }
   async disable(){await this.store.setAux('cloud-connection',{enabled:false});this.connection=null;this.onStatus();}
   async poolStatus(){const pool=await this.store.getAux('cloud-pool');this.poolCount=pool?.binding===binding(this.connection)?pool.slots.filter(s=>s.expiresAt*1000>Date.now()).length:0;this.onStatus();return this.poolCount;}
@@ -86,6 +92,19 @@
    if(!result.ready||result.sha256!==clip.sha256||result.size!==clip.blob.size)throw new Error('Cloud verification did not match the local file.');
    await this.patch(clip.id,{status:'ready',attempts:0,retryAt:0,lastError:'',verifiedAt:Date.now()});
   }
+  async thumbnail(clip){
+   const cc=clip.cloud;
+   if(!cc||cc.status!=='ready'||cc.thumbnailUploaded||!this.canRun())return;
+   const still=clip.ticketSnapshot||clip.rawSnapshot;
+   if(typeof still!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(still)||still.length>350000)return;
+   const decoded=atob(still.split(',')[1]);const bytes=new Uint8Array(decoded.length);
+   for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i);
+   if(bytes.length<64||bytes.length>262144)return;
+   const blob=new Blob([bytes],{type:'application/octet-stream'});
+   const result=await this.call(config(cc.transport),'/api/device/clip/'+cc.id+'/thumbnail',{method:'PUT',bytes:blob,chunkHash:await sha(blob)});
+   if(result.thumbnailReady!==true)throw new Error('Cloud did not acknowledge thumbnail.');
+   await this.patch(clip.id,{thumbnailUploaded:true,thumbnailError:'',thumbnailRetryAt:0});
+  }
   async sync(clip){
    const cc=clip.cloud;if(!cc)return;
    const result=await this.call(config(cc.transport),'/api/device/clip/'+cc.id+'/status');
@@ -114,6 +133,12 @@
       const latest=(await this.list()).find(x=>x.id===clip.id);
       if(!latest||latest.lifecycle==='deleted')continue;
       if(latest.cloud.status!=='ready')await this.upload(latest);
+      const forThumbnail=(await this.list()).find(x=>x.id===clip.id);
+      if(forThumbnail?.cloud?.status==='ready' && (forThumbnail.cloud.thumbnailRetryAt||0)<=Date.now()){
+       try{await this.thumbnail(forThumbnail);}catch(e){
+        await this.patch(clip.id,{thumbnailRetryAt:Date.now()+60000,thumbnailError:e.message});
+       }
+      }
       this.error='';
      }catch(e){
       this.error=e.message;const n=(clip.cloud.attempts||0)+1,delay=[5000,15000,60000,300000][Math.min(n-1,3)];

@@ -1,6 +1,6 @@
 """Actual loopback PHP HTTP integration, real files/locks/hashes/cookies; no mocked backend."""
 from pathlib import Path
-import tempfile,subprocess,os,sys,time,json,hashlib,urllib.request,urllib.error,signal,concurrent.futures,struct,socket,zipfile,io
+import tempfile,subprocess,os,sys,time,json,hashlib,urllib.request,urllib.error,signal,concurrent.futures,struct,socket
 R=Path(__file__).resolve().parents[1];Q=R/'qa';Q.mkdir(exist_ok=True);checks=[]
 def check(n,v):
  if not v: raise AssertionError(n)
@@ -47,7 +47,19 @@ with tempfile.TemporaryDirectory(prefix='retro-cloud-api-') as tmp:
   check('public filesystem traversal blocked',request('/retrobooth_private/config.php')[0]==404)
   check('invalid title rejected',request('/api/admin/events',admin,{'title':'','days':30})[0]==400)
   code,event,_=request('/api/admin/events',admin,{'title':'SYNTHETIC TEST EVENT','days':30});check('event creation',code==200)
-  eid=event['id'];_,bundle,_=request('/api/admin/device',admin,{'eventId':eid,'label':'TEST ONLY'});device=bundle['deviceToken']
+  eid=event['id']
+  check('new event permissions are private and disabled by default',event['showEnabled'] is False and event['allowGuestDelete'] is False and event['autoApproveShow'] is False)
+  check('duplicate event name case-insensitive rejected',request('/api/admin/events',admin,{'title':'synthetic test event','days':30})[0]==409)
+  check('event starts at Cloud settings revision 1',event['settingsRevision']==1)
+  settings1={**event['settings'],'duration':30,'screenStyle':'bubble','lookMode':'vhs','receiptCaption':'STAY A WHILE','panelMaker':'LUCE STUDIO','panelProduct':'RETROVISION HK','panelSubtitle':'WELCOME TO THE VIDEO GUESTBOOK','panelChannel':'07','ticketOrientation':'landscape','receiptStyle':'premiere'}
+  code,updated,_=request('/api/admin/event/'+eid+'/settings',admin,{'expectedRevision':1,'settings':settings1})
+  check('Cloud Event Master accepts and versions safe kiosk settings',code==200 and updated['settingsRevision']==2 and updated['settings']['screenStyle']=='bubble')
+  check('Cloud Event Master syncs TV labels and paper template',updated['settings']['panelProduct']=='RETROVISION HK' and updated['settings']['panelChannel']=='07' and updated['settings']['ticketOrientation']=='landscape' and updated['settings']['receiptStyle']=='premiere')
+  check('stale Cloud settings edits fail rather than overwrite',request('/api/admin/event/'+eid+'/settings',admin,{'expectedRevision':1,'settings':settings1})[0]==409)
+  check('unsafe look mode rejected',request('/api/admin/event/'+eid+'/settings',admin,{'expectedRevision':2,'settings':{'lookMode':'arbitrary-js'}})[0]==400)
+  check('unsafe TV channel rejected',request('/api/admin/event/'+eid+'/settings',admin,{'expectedRevision':2,'settings':{'panelChannel':'99;DROP'}})[0]==400)
+  check('Web slideshow route exists but token required for playlist',request('/show/')[0]==200 and request('/api/show/playlist')[0]==401)
+  _,bundle,_=request('/api/admin/device',admin,{'eventId':eid,'label':'TEST ONLY'});device=bundle['deviceToken']
   check('device scoped verify',request('/api/device/verify',device)[1]['event']['id']==eid)
   check('desktop device authorization remains required',request('/api/device/verify',headers={'Origin':'retrobooth://app'})[0]==401)
   check('desktop device auth and CORS together',request('/api/device/verify',device,headers={'Origin':'retrobooth://app'})[1]['event']['id']==eid)
@@ -56,6 +68,10 @@ with tempfile.TemporaryDirectory(prefix='retro-cloud-api-') as tmp:
   a,b,c,d,e,f=slots['slots'];cid=a['id'];owner=a['ownerToken'];view=a['viewToken'];base='/api/device/clip/'+cid
   check('192-bit separate owner and viewer secrets',len(owner.split('.')[1])==32 and owner!=view)
   check('guest pending before upload',request('/api/guest/status',owner)[1]['status']=='reserved')
+  check('disabled big screen denies guest consent',request('/api/guest/permission',owner,{'permission':'allow'})[0]==403)
+  check('disabled guest deletion denies DELETE even for owner',request('/api/guest/delete',owner,{'confirm':'DELETE'})[0]==403)
+  check('disabled slideshow cannot issue a link',request('/api/admin/event/'+eid+'/slideshow',admin,{'confirm':'ROTATE'})[0]==409)
+  check('device receives cloud-master screen style and revision',request('/api/device/verify',device)[1]['event']['settings']['screenStyle']=='bubble' and request('/api/device/verify',device)[1]['event']['settingsRevision']==2)
   check('view-only role enforced',request('/api/guest/status',view)[1]['canManage'] is False)
   check('view-only cannot delete',request('/api/guest/delete',view,{'confirm':'DELETE'})[0]==403)
   check('view-only cannot grant show consent',request('/api/guest/permission',view,{'permission':'allow'})[0]==403)
@@ -80,9 +96,9 @@ with tempfile.TemporaryDirectory(prefix='retro-cloud-api-') as tmp:
   check('parallel identical chunk retries are idempotent',all(r[0]==200 and r[1]['duplicate'] for r in duplicates))
   for i in range(1,len(chunks)):check('chunk '+str(i)+' accepted',put(i)[0]==200)
   code,complete,_=request(base+'/complete',device,{});check('whole-file hash and size verified',code==200 and complete=={'ready':True,'sha256':sha,'size':len(blob)})
-  check('completed file matches original bytes',(data/'events'/eid/'clips'/cid/'video.bin').read_bytes()==blob)
+  check('completed file matches original bytes',(data/'clips'/cid/'video.bin').read_bytes()==blob)
   check('duplicate complete safe',request(base+'/complete',device,{})[1]==complete)
-  check('upload chunks cleaned after committed final file',not list((data/'events'/eid/'clips'/cid).glob('part-*')))
+  check('upload chunks cleaned after committed final file',not list((data/'clips'/cid).glob('part-*')))
   check('viewer can read ready status',request('/api/guest/status',view)[1]['status']=='ready')
   code,g,headers=request('/api/guest/open',owner,{});cookie=headers.get('Set-Cookie','').split(';')[0]
   check('media session uses HttpOnly cookie',code==200 and 'HttpOnly' in headers.get('Set-Cookie','') and 'SameSite=Strict' in headers.get('Set-Cookie',''))
@@ -95,53 +111,59 @@ with tempfile.TemporaryDirectory(prefix='retro-cloud-api-') as tmp:
   check('mismatched If-Range returns full body',request('/api/media/'+cid,headers={'Cookie':cookie,'Range':'bytes=0-9','If-Range':'"wrong"'})[0]==200)
   check('HEAD is authorized and length correct',request('/api/media/'+cid,method='HEAD',headers={'Cookie':cookie})[2].get('Content-Length')==str(len(blob)))
   check('no public media path',request('/clips/'+cid+'/video.bin')[0]==404)
-  # v0.9.4 event isolation, private snapshot generation, short-lived client sharing.
-  archives='/api/admin/event/'+eid+'/archive'
-  check('cloud event has private storage folder',(data/'events'/eid/'clips'/cid/'video.bin').is_file())
-  check('archive requires closed event',request(archives,admin,{'action':'prepare','confirm':'SHARE_ALL_READY'})[0]==409)
-  request('/api/admin/event/'+eid,admin,{'issueOpen':False,'uploadOpen':False})
-  check('archive confirmation enforced',request(archives,admin,{'action':'prepare'})[0]==400)
-  code,job,_=request(archives,admin,{'action':'prepare','confirm':'SHARE_ALL_READY'})
-  check('archive queue contains verified clips only',code==200 and job['status']=='queued' and job['count']==1)
-  check('client link unavailable before ZIP ready',request(archives,admin,{'action':'create-link','confirm':'SHARE_ALL_READY','days':7})[0]==409)
-  worker=subprocess.run(['php',str(R/'cloud/retrobooth_private/tools/build_archives.php')],env=env,capture_output=True,text=True,timeout=30)
-  check('CLI ZIP worker builds verified archive',worker.returncode==0 and 'READY' in worker.stdout)
-  status,pack,_=request(archives,admin)
-  check('ready archive includes one ZIP part',status==200 and pack['status']=='ready' and len(pack['parts'])==1 and pack['count']==1)
-  archive_id=json.loads((data/'state.json').read_text())['events'][eid]['archive']['id']
-  archivefile=data/'events'/eid/'archives'/(archive_id+'-part-001.zip')
-  with zipfile.ZipFile(archivefile) as zipped:
-   names=zipped.namelist()
-   recorded=next(x for x in names if x.endswith('.mp4'))
-   check('ZIP contains byte-identical original video',zipped.testzip() is None and zipped.read(recorded)==blob)
-   check('ZIP includes manifest and safe relative filenames',any(x.endswith('MANIFEST.csv') for x in names) and all('..' not in x and not x.startswith('/') for x in names))
-  code,share,_=request(archives,admin,{'action':'create-link','confirm':'SHARE_ALL_READY','days':7})
-  token=share['shareUrl'].split('token=')[1]
-  check('client URL has expiring unguessable bearer token',code==200 and len(token)==65 and 'index.html?token=' in share['shareUrl'])
-  check('client login is private and authenticated',request('/api/client/status')[0]==401 and request('/api/client/status','1'*32+'.'+'Z'*32)[0]==401)
-  check('correct client token lists ZIPs only',request('/api/client/status',token)[1]['parts'][0]['bytes']==archivefile.stat().st_size)
-  code,grant,headers=request('/api/client/authorize',token,{})
-  bc=headers.get('Set-Cookie','').split(';')[0]
-  check('client download uses secure HttpOnly scoped cookie',code==200 and grant['authorized'] and 'HttpOnly' in headers.get('Set-Cookie','') and 'SameSite=Strict' in headers.get('Set-Cookie',''))
-  ziproute='/api/client/zip/'+archive_id+'/1'
-  check('no public ZIP download without client cookie',request(ziproute)[0]==401)
-  check('authenticated ZIP is byte-identical',request(ziproute,headers={'Cookie':bc})[1]==archivefile.read_bytes())
-  code,part,headers=request(ziproute,headers={'Cookie':bc,'Range':'bytes=4-43'})
-  check('ZIP supports HTTP range downloads',code==206 and part==archivefile.read_bytes()[4:44] and 'bytes 4-43/' in headers.get('Content-Range',''))
-  check('client ZIP cannot cross event or guess part',request('/api/client/zip/'+archive_id+'/2',headers={'Cookie':bc})[0]==404)
-  code,rotated,_=request(archives,admin,{'action':'create-link','confirm':'SHARE_ALL_READY','days':1})
-  check('rotating link rejects old token and old download cookie',code==200 and request('/api/client/status',token)[0]==401 and request(ziproute,headers={'Cookie':bc})[0]==410)
-  newer=rotated['shareUrl'].split('token=')[1]
-  check('explicit revoke immediately disables client link',request(archives,admin,{'action':'revoke'})[0]==200 and request('/api/client/status',newer)[0]==410)
-  request('/api/admin/event/'+eid,admin,{'issueOpen':True,'uploadOpen':True})
+  # Private thumbnail on top of verified video, never public thumbnail.jpg.
+  picture=T/'ticket.jpg'
+  subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(video),'-frames:v','1','-vf','scale=384:216','-q:v','6',str(picture)],check=True)
+  jpeg=picture.read_bytes()
+  check('thumbnail requires hash verification',request(base+'/thumbnail',device,method='PUT',raw=jpeg,headers={'X-Chunk-SHA256':'0'*64})[0]==400)
+  check('thumbnail requires valid connected device',request(base+'/thumbnail',method='PUT',raw=jpeg,headers={'X-Chunk-SHA256':digest(jpeg)})[0]==401)
+  check('verified ticket screenshot uploaded',request(base+'/thumbnail',device,method='PUT',raw=jpeg,headers={'X-Chunk-SHA256':digest(jpeg)})[1]['thumbnailReady'] is True)
+  check('thumbnail idempotent replay',request(base+'/thumbnail',device,method='PUT',raw=jpeg,headers={'X-Chunk-SHA256':digest(jpeg)})[1].get('duplicate') is True)
+  check('Admin thumbnail requires auth',request('/api/admin/clip/'+cid+'/thumbnail')[0]==401)
+  check('Admin thumbnail matches original JPEG bytes',request('/api/admin/clip/'+cid+'/thumbnail',admin)[1]==jpeg)
+  check('private thumbnail path not web accessible',request('/clips/'+cid+'/thumbnail.jpg')[0]==404)
+  # Cloud policy is enforced separately for owner, staff and big-screen playback.
+  check('show playlist remains disabled until staff event enables it',request('/api/show/playlist')[0]==401)
+  code,updated,_=request('/api/admin/event/'+eid,admin,{'showEnabled':True,'allowGuestDelete':True})
+  check('permission switches bump device-observed revision',code==200 and updated['settingsRevision']==4)
+  check('new device verify reflects switched permissions',request('/api/device/verify',device)[1]['event']['showEnabled'] is True)
+  code,show,_=request('/api/admin/event/'+eid+'/slideshow',admin,{'confirm':'ROTATE'})
+  showtoken=show['showUrl'].rsplit('#',1)[1]
+  check('private slideshow link issued with unguessable token',code==200 and len(showtoken.split('.')[1])==32)
+  check('slideshow starts empty while guest has not consented',request('/api/show/playlist',showtoken)[1]['clips']==[])
+  check('bogus slideshow token cannot read list',request('/api/show/playlist',eid+'.'+'X'*32)[0]==403)
   check('hide is reversible without deleting',request('/api/guest/permission',owner,{'permission':'hidden'})[1]['permission']=='hidden' and request('/api/guest/status',owner)[1]['status']=='ready')
   check('allow does not imply staff approval',request('/api/guest/permission',owner,{'permission':'allow'})[0]==200 and request('/api/guest/status',owner)[1]['moderation']=='pending')
   check('staff approval independent',request('/api/admin/clip/'+cid+'/moderate',admin,{'approved':True})[0]==200 and request('/api/guest/status',owner)[1]['permission']=='allow')
+  _,playlist,_=request('/api/show/playlist',showtoken)
+  check('slideshow lists ONLY owner-consented AND staff-approved ready video',len(playlist['clips'])==1 and playlist['clips'][0]['id']==cid)
+  check('slideshow preview thumbnail authorized after consent',request('/api/show/clip/'+cid+'/thumbnail',showtoken)[1]==jpeg)
+  code,showopen,showheaders=request('/api/show/clip/'+cid+'/open',showtoken,{})
+  showcookie=showheaders.get('Set-Cookie','').split(';')[0]
+  check('show playback issues short-lived scoped cookie',code==200 and '.show.' in showcookie and digest(request('/api/media/'+cid,headers={'Cookie':showcookie})[1])==sha)
+  check('private event gallery link includes viewer controls only',request('/api/guest/status',view)[1]['canManage'] is False)
+  code,share,_=request('/api/admin/clip/'+cid+'/share',admin,{})
+  sharetoken=share['viewOnlyUrl'].rsplit('#',1)[1]
+  check('reprint guest ticket creates expiring VIEW-ONLY link',code==200 and request('/api/guest/status',sharetoken)[1]['canManage'] is False)
+  check('view-only share cannot delete',request('/api/guest/delete',sharetoken,{'confirm':'DELETE'})[0]==403)
+  check('owner hide removes video from show immediately',request('/api/guest/permission',owner,{'permission':'hidden'})[0]==200 and request('/api/show/playlist',showtoken)[1]['clips']==[])
+  check('previous slideshow playback cookie revoked by hide',request('/api/media/'+cid,headers={'Cookie':showcookie})[0]==403)
+  request('/api/guest/permission',owner,{'permission':'allow'})
+  check('explicit owner re-consent restores approved show entry',len(request('/api/show/playlist',showtoken)[1]['clips'])==1)
+  request('/api/admin/event/'+eid,admin,{'showEnabled':False})
+  check('event show off hides guest section and closes playlist',request('/api/guest/status',owner)[1]['showEnabled'] is False and request('/api/show/playlist',showtoken)[0]==403)
+  request('/api/admin/event/'+eid,admin,{'showEnabled':True})
+  code,rotated,_=request('/api/admin/event/'+eid+'/slideshow',admin,{'confirm':'ROTATE'})
+  check('regenerating slideshow revokes prior private URL',code==200 and rotated['showUrl']!=show['showUrl'] and request('/api/show/playlist',showtoken)[0]==403)
+  # Automatic staff approval must still require explicit guest permission.
+  code,updated,_=request('/api/admin/event/'+eid,admin,{'autoApproveShow':True})
+  check('auto approve only enables optional moderation policy',code==200 and request('/api/guest/status',b['ownerToken'])[1]['permission']=='private')
+  check('automatic staff approval follows guest action',request('/api/guest/permission',b['ownerToken'],{'permission':'allow'})[1]['moderation']=='approved')
+  check('reserved auto-approved clip is NOT listed before verified upload',not any(x['id']==b['id'] for x in request('/api/show/playlist',rotated['showUrl'].rsplit('#',1)[1])[1]['clips']))
   check('delete requires reconfirmation',request('/api/guest/delete',owner,{})[0]==400)
   check('guest delete persists tombstone',request('/api/guest/delete',owner,{'confirm':'DELETE'})[0]==200)
-  check('guest deletion invalidates prepared archive',request(archives,admin)[1]['status']=='stale' and not archivefile.exists())
   check('old media cookie immediately denied on new request',request('/api/media/'+cid,headers={'Cookie':cookie})[0]==410)
-  check('deleted server media removed',not (data/'events'/eid/'clips'/cid).exists())
+  check('deleted server media removed',not (data/'clips'/cid).exists())
   check('remote local cleanup honestly pending',request('/api/guest/status',owner)[1]['devicePurgeAck'] is False)
   check('stale upload init cannot resurrect',request(base+'/init',device,meta)[0]==410)
   check('stale upload chunk cannot resurrect',put(0)[0]==410)
@@ -158,7 +180,7 @@ with tempfile.TemporaryDirectory(prefix='retro-cloud-api-') as tmp:
   request('/api/admin/event/'+eid,admin,{'uploadOpen':True})
   # Delete DURING partial upload.
   base2='/api/device/clip/'+b['id'];request(base2+'/chunk/0',device,method='PUT',raw=chunks[0],headers={'X-Chunk-SHA256':digest(chunks[0])})
-  check('delete partial upload',request('/api/guest/delete',b['ownerToken'],{'confirm':'DELETE'})[0]==200 and not (data/'events'/eid/'clips'/b['id']).exists())
+  check('delete partial upload',request('/api/guest/delete',b['ownerToken'],{'confirm':'DELETE'})[0]==200 and not (data/'clips'/b['id']).exists())
   check('late completion after partial delete fails',request(base2+'/complete',device,{})[0]==410)
   # Corruption must never be mistaken for a new database.
   statefile=data/'state.json';before=statefile.read_bytes();statefile.write_text('{BROKEN')

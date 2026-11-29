@@ -39,6 +39,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Canonical source release integrity (all files and Git tracking)
+        run: |
+          node tools/check-release-integrity.mjs --require-git
       - name: Prepare assets and run unit contracts
         run: |
           python tools/check_release_versions.py
@@ -71,7 +74,7 @@ jobs:
       - name: Upload web distributions
         uses: actions/upload-artifact@v6
         with:
-          name: RetroBooth-Web-v0.9.6-${{ github.run_number }}
+          name: RetroBooth-Web-v0.9.10-${{ github.run_number }}
           path: artifacts/*
           if-no-files-found: error
           retention-days: 30

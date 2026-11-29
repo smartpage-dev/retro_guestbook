@@ -1,3 +1,36 @@
+## v0.9.10-alpha.1 — Android removable-USB additional video backup (28 Nov 2026)
+
+- Local recordings continue to be saved first in WebView IndexedDB. Android Admin 09 adds user-selected SAF folder / removable USB backup without all-files storage access. Native persisted read/write grants; existing backup files never overwritten blindly.
+- Durable per-clip/per-destination progress; idle-only queued extra copies; manual retry / automatic resume; interruption preserves originals. **Privacy guard:** a new folder defaults to recordings created only after folder selection and with the same event title/date; an operator may explicitly review/confirm an earlier event start to backfill that event. Other-event clips stay excluded. Only saved real WebM/MP4, no QR links, Cloud credentials or demo footage.
+- Native chunked writer writes `INCOMPLETE_` temp files, reads them back for SHA-256, renames and verifies visible final file. Duplicate finalized filenames are hash-checked before reusing; missing/corrupt folders are not reported complete.
+- Admin shows per-event pending/verified counts, verify-all before physical delivery and pause/forget controls. Does not undo independent copies when a guest deletes or cloud access is revoked. 32-inch Android USB device/format/SAF-provider acceptance still required.
+- Preserves v0.9.9 antique TVs 01–05, 360p/24fps defaults, Android package ID, cloud delivery, QR ticket printer; Android `versionCode 19`. See `docs/RETROBOOTH_V010_USB_BACKUP_ZH.md`.
+
+## v0.9.9-alpha.1 — Fully redesigned antique TV 03–05 + 360p/24fps target (27 Nov 2026)
+
+- Built three original, independent interactive cabinet structures inspired by user-provided references: yellow portable 1970s set (handle and antenna), rust/patina 1950s asymmetric cabinet (left dial and speaker tower), mid-century walnut television (woodgrain, silver inset, thin legs and rabbit antenna). Styles 01 and 02 remain unchanged.
+- Changed default recording canvas to 360p-height and default processing/capture-stream target to 24fps. Admin selects 8/10/12/15/18/20/24/30/Auto and 360/540/720p, applying to a new session; `getUserMedia` requests matching ideal input sensor FPS and a lower ideal resolution for 360p output.
+- Improved rAF frame pacing for common 60Hz screens; no 24fps-to-20fps inadvertent round-down. Encoder bitrate nominal 0.9 Mbps at 360p, 1.5 Mbps at 540p and 2.5 Mbps at 720p, subject to browser support.
+- One-time migration old default Auto/720p to new 24/360 while retaining profiles with intentional FPS/resolution overrides. Do not interpret requested FPS as verified measured encoded FPS.
+- Android versionCode 18; same package ID and signing policy. New CSS integrated into local/cloud kiosk build; Hostinger PHP backend and protected guest-delivery controls unchanged. Native APK/EXE compilation and physical Android/print/server acceptance NOT performed locally.
+
+## v0.9.8-alpha.1 (historical) — Android TV guest UI, bilingual Guest Page, Unicode tickets and new cabinet silhouettes (27 Nov 2026)
+
+- Corrected RETROVISION subtitle text overflow on 32-inch Android control panel. Operator-defined TV maker/product/subtitle/channel can sync from Cloud Event Master. Guest-only engineering text is hidden by default; optional concise private-QR text and QR TICKET connected/not-ready status replace the former clutter.
+- Local Admin Camera Lab: Auto/12/15/24/30 *maximum* processed FPS, selectable 360p/540p/720p rendering canvas. No promised frame rate: actual GPU/WebView throughput may remain lower; capture/encoded fps measured separately.
+- Cloud Guest personal-video page now uses Cantonese/English bilingual prompts and permission labels. Private by default; independent show/delete toggles remain enforced by the cloud.
+- Ticket Designer: 6 layouts (Classic, Cinema, Minimal, Premiere, 35mm Filmstrip, Memory Boarding Pass), browser portrait/landscape layout. **Physical 384-dot Android secure SPP prints portrait only; landscape cannot be guaranteed on 58mm paper.**
+- Android native ESC/POS retains model-2 QR and adds bounded 384-dot 1bpp raster blocks for Unicode title/caption/footer on 58mm pilot printers. Actual Chinese print depends on host font rendering and printer GS v 0 support; no Bluetooth printer hardware acceptance, BLE, cutter, or confirmation of paper output.
+- Three newly DISTINCT housings: rounded cream Space-age capsule, right-angle Broadcast Rack with rectangular record switch, and translucent cyan Y2K Jelly body. Retained Modern CRT and Heritage TV. Viewport-safe tests explicitly allow different outer silhouettes, including 5-tap Admin entry.
+- V0.9.8: changed Web/CSS/Java/PHP Cloud definitions, Android Gradle versionCode 17; Cloud API remains PHP (no Node server), do not overwrite private config.php/data. Source and browser simulations do not establish real-device event readiness.
+
+## v0.9.7-alpha.1 — Cloud Event Master, private consented slideshow, five TV bodies (27 Nov 2026)
+
+- Cloud Admin event settings revisions, idle Android sync, duplicate-create protection, button loading feedback, ready-first recording list, protected JPG thumbnails, Play/Download/Share/View-only QR browser reprint.
+- Guest Big-screen consent + deletion only exposed when event toggles are enabled; all flags default OFF. Slideshow requires guest consent plus staff approval (or event auto-approval after consent); rotating link revokes old access.
+- Five TV bodies (three new: Space Age Ivory, Studio Broadcast, Y2K Bubble), eight independent look presets (four new: VHS, Sepia, Cinema, Night Vision), same safe layout.
+- Private/cloud API security regressions 122, browser mocked Admin/Guest 15, style geometry 139. No Hostinger live deployment or Android hardware acceptance in this archive.
+
 ## v0.9.6-alpha.1 — Direct receipt print tests + true 4:3 / 16:9 photo raster (26 Nov 2026)
 
 - Section 04 includes direct **Photo + diagnostic QR** and **QR-only** native Bluetooth ESC/POS test actions, using the current (even unsaved) draft fields. The Android confirmation dialog, transport journal and unknown-outcome safety remain in effect.
@@ -76,3 +109,8 @@
 No new physical printer driver, remote projector, native recorder or precompiled APK. Reference H5.3 archive could not be retrieved with authorized raw-byte access; its driver was not reimplemented from old summaries.
 
 Older release records remain in history/. They are not current test evidence.
+
+## v0.9.6 source integrity repair (2026-11-26; no app versionCode change)
+- Canonical Git-repository content audit: 190 critical source files with reproducible SHA-256 checks; safe GitHub Desktop source staging helper, plus automatic fast preflight on push.
+- Rebuilt stale package SHA-256 manifest after source/workflow changes; replaced Android artifact metadata's stale versionCode 13 with Gradle-derived versionCode 15.
+- Android, Windows, and Full Verification retain independent manual workflows. No camera/receipt/printer behavioral modifications. Native APK/EXE builds and real thermal printer output remain external acceptance steps.

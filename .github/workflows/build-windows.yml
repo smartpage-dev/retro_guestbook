@@ -33,6 +33,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Canonical source release integrity (all files and Git tracking)
+        run: |
+          node tools/check-release-integrity.mjs --require-git
       - name: Repository preflight and fast source checks
         run: |
           git ls-files --error-unmatch src/.htaccess src/desktop-admin.html tools/prepare-desktop.mjs tools/verify-repository.py
@@ -54,7 +57,7 @@ jobs:
       - name: Upload Windows programs
         uses: actions/upload-artifact@v6
         with:
-          name: RetroBooth-Windows-${{ matrix.arch }}-EXE-v0.9.6-${{ github.run_number }}
+          name: RetroBooth-Windows-${{ matrix.arch }}-EXE-v0.9.10-${{ github.run_number }}
           path: windows-artifacts/*
           if-no-files-found: error
           retention-days: 30

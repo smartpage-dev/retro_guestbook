@@ -1,3 +1,45 @@
+> **v0.9.10-alpha.1 (28 Nov 2026):** Android Admin 09 now supports selecting an additional USB/local folder with persistent Android SAF permission, idle-time copied videos, retry and SHA-256 verification. IndexedDB remains the original. Hardware USB/Android acceptance is still pending; see `docs/RETROBOOTH_V010_USB_BACKUP_ZH.md`.
+
+# RetroBooth v0.9.10-alpha.1 — Android/Windows + Hostinger PHP Cloud
+
+**Current full source ZIP:** build target Android `versionCode 19`, unchanged package ID `studio.luce.retrobooth.preview`, GitHub Actions for Android APK / Windows EXE / source preflight / full verification. **ZIP contains source, not compiled APK/EXE.** Keep existing signing identity to upgrade without uninstalling or losing stored videos.
+
+**New in v0.9.10:** Android Admin 09 selects a second local/USB folder using Android's system picker; original IndexedDB recordings remain intact. Automatic backup copies only new current-event recordings by default. An explicit EVENT BACKUP SCOPE lets staff review the time range and include earlier current-event clips when USB is connected after the event; previous clients' clips are excluded. Each copied video is checked by SHA-256 on the USB. Native USB/Android acceptance is pending.
+
+**Preserved from v0.9.9:** 03 Mustard Portable TV, 04 Rusted Industrial TV, 05 Walnut Console TV are independently designed antique TV shells; 01 Modern CRT and 02 Heritage TV remain visually unchanged. Default recorded canvas 360p at **24fps target**; 8/10/12/15/18/20/24/30/Auto and 360p/540p/720p remain selectable. Hardware frame rate not guaranteed.
+
+**Preserved from v0.9.8:** bilingual Cantonese/English private Guest page; cloud Event Master and slideshow permission boundaries; editable TV panel text; printer journal/QR photo tickets; six receipt templates; native Bluetooth Classic SPP 58mm portrait raster pilot. Real Bluetooth printer paper, actual camera and MediaRecorder, hosted PHP and installable APK/EXE are **not physically validated in this source archive**.
+
+**Full Cantonese setup and limits:** [docs/RETROBOOTH_V099_ANTIQUE_FPS_ZH.md](docs/RETROBOOTH_V099_ANTIQUE_FPS_ZH.md). Back up cloud private `config.php` and `data/`; deploy only the separate code-only Hostinger ZIP and preserve all recordings, IDs, permissions and credentials.
+
+---
+
+## Historical release notes (do not follow previous patch installation steps)
+
+# RetroBooth v0.9.7/0.9.8 history — Cloud Event Master, Private Slideshow and Five CRT Frames (27 Nov 2026)
+
+This is a **source build candidate**, not an APK/EXE or a validated production service.
+
+## What is new
+
+- Hostinger **PHP** Cloud is the event master for title/date, durations, countdown, look, ticket receipt and QR settings. Connected Android v0.9.10 devices check for revisions **only while idle**; camera/microphone/Bluetooth printer pairing stay local. Requires both updated Hostinger cloud files **and** a rebuilt Android APK.
+- Cloud Admin prevents same-name active event duplication, displays explicit saving states and toggles, distinguishes **reserved** QR slots from **ready** verified videos, and adds private thumbnail/photo, Play, Download, Share view-only and Browser Reprint QR Ticket. Reprint is not a remote Bluetooth printer command.
+- Guest Big-screen consent and Guest Delete options are independent and **off by default**. A private slideshow includes only ready videos with explicit guest consent and staff approval (or event auto-approval after consent). No public event album.
+- TV bodies: **01 Modern CRT, 02 Heritage TV, 03 Space Age Ivory, 04 Studio Broadcast, 05 Y2K Bubble**; screen filters add VHS, Sepia, Cinema, Night Vision. Shared 32-inch landscape sizing and version/Admin access safety margins.
+- Private video delivery, QR ticket photo still, SPP ticket printer, local-first capture unchanged from v0.9.6 except for new Cloud-controlled event options. All clips remain private by default.
+
+## Download / setup
+
+Use the **one full GitHub repository ZIP**, not a mixture of legacy patches. `SYNC_TO_GITHUB.cmd` stages all required paths into an existing GitHub Desktop clone; review/commit/push, confirm Source Preflight green, then manually run the independent Android/Windows workflows. **Android versionCode 16** (same package ID; keep same signing key to preserve local clips).
+
+For Hostinger, deploy only the separate **v0.9.10 PHP Cloud Update ZIP**. Back up and **preserve** the current `retrobooth_private/config.php` and `retrobooth_private/data/`. Update the two public and private code trees, including hidden `.htaccess`; do **not** upload GitHub source/ZIP or any credentials to `public_html`. Hostinger needs PHP 8.2+, HTTPS and outside-public private storage, **not** Node.js.
+
+See `docs/CLOUD_EVENT_MASTER_V097_ZH.md` for step-by-step Cantonese instructions and security/real-device limitations.
+
+---
+
+## Historical v0.9.6 baseline notes (DO NOT follow old PATCH installation steps)
+
 # RetroBooth v0.9.6 — Direct Receipt-Designer Test Print & 4:3 / 16:9
 
 New in **Admin → 04 / RECEIPT DESIGN**: photo aspect selector (4:3 default / 16:9), direct **Test print PHOTO + QR** and **Test print QR only** buttons. Hardware transport is Android paired/pinned Bluetooth Classic secure SPP and native ESC/POS. The on-screen preview is richer than the native print layout; logos/Chinese fonts are not yet physically printed. Test QR is deliberately non-working; printer write success is **not paper confirmation**. See `docs/RECEIPT_PRINT_V096_ZH.md`.
@@ -93,3 +135,5 @@ Detailed unchanged cloud and Android printer operation is preserved in `history/
 ## Android camera hotfix (v0.9.1)
 
 See `docs/ANDROID_CAMERA_TROUBLESHOOTING.md`. The Android build has versionCode 10; the same application ID is retained. Both platform workflows remain independent. No real Android camera has been validated by the synthetic tests.
+
+> **v0.9.6 GitHub source sync (26 Nov 2026):** When repairing an incomplete GitHub repository, use the one canonical FULL ROOT ZIP and `SYNC_TO_GITHUB.cmd`; never mix incremental patches. See `docs/ONE_TIME_GITHUB_SOURCE_SYNC_ZH.md`. Four independent GitHub workflows include an automatic fast source preflight on push.
