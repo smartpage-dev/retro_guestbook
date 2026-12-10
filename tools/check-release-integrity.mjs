@@ -1,4 +1,4 @@
-/** Verify the canonical v0.9.10 release source, both bytes and Git staging.
+/** Verify the canonical v1.0.0-rc.1 release source, both bytes and Git staging.
  * Requires only Node's built-ins. Never modifies a file or the Git index.
  */
 import fs from 'node:fs';
@@ -46,7 +46,7 @@ try { manifest = JSON.parse(fs.readFileSync(path.join(root,'RELEASE_SOURCE_SHA25
 catch (e) { console.error('FATAL: RELEASE_SOURCE_SHA256.json missing or unreadable:',e.message);
   console.error('The GitHub commit is missing the ROOT release ledger. It exists in the FULL GitHub source ZIP. Run SYNC_TO_GITHUB.cmd, Commit ALL changed files (including both release JSON manifests) in GitHub Desktop, then VERIFY_GITHUB_COMMIT.cmd before Push.');
   process.exit(2); }
-if (manifest.schema !== 'retrobooth-source-ledger-v1' || manifest.version !== '0.9.10-alpha.1' || manifest.androidVersionCode !== 19) {
+if (manifest.schema !== 'retrobooth-source-ledger-v1' || manifest.version !== '1.0.0-rc.1' || manifest.androidVersionCode !== 20) {
   fail('Release ledger identity/version invalid; replace with the whole canonical ZIP, not an incremental patch.');
 }
 const files = manifest.files || {};
@@ -72,7 +72,7 @@ try {
   const d=JSON.parse(fs.readFileSync(path.join(root,'desktop/package.json'),'utf8'));
   const v=fs.readFileSync(path.join(root,'VERSION.txt'),'utf8').split(/\r?\n/)[0].trim();
   const gradle=fs.readFileSync(path.join(root,'android/app/build.gradle'),'utf8');
-  if (p.version!==manifest.version || d.version!==manifest.version || v!==manifest.version || !gradle.includes(`versionName '${manifest.version}'`) || !gradle.includes('versionCode 19')) fail('Release version mismatch across packages/VERSION/Android Gradle.');
+  if (p.version!==manifest.version || d.version!==manifest.version || v!==manifest.version || !gradle.includes(`versionName '${manifest.version}'`) || !gradle.includes('versionCode 20')) fail('Release version mismatch across packages/VERSION/Android Gradle.');
   for (const s of ['desktop:prepare','android:assets','test:native-core','test']) if(!p.scripts?.[s])fail(`Missing package.json script: ${s}`);
 } catch (e) { fail('Cannot validate core release versions/scripts: '+e.message); }
 try {
@@ -182,4 +182,4 @@ if(errors.length) {
   console.error('REPAIR: use ONE canonical FULL ROOT ZIP, SYNC_TO_GITHUB.cmd, Commit ALL changes, VERIFY_GITHUB_COMMIT.cmd, then Push.');
   process.exit(1);
 }
-say(`PASS: complete v0.9.10 release, ${names.length} SHA-256-checked source files${requireGit?', all staged in Git':''}${requireHead?', all committed to HEAD':''}.`);
+say(`PASS: complete v1.0.0-rc.1 release, ${names.length} SHA-256-checked source files${requireGit?', all staged in Git':''}${requireHead?', all committed to HEAD':''}.`);

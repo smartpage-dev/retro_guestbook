@@ -1,4 +1,4 @@
-/* RetroBooth v0.9.10-alpha.1. Pure, independently testable domain helpers. */
+/* RetroBooth v1.0.0-rc.1. Pure, independently testable domain helpers. */
 (function (root) {
   'use strict';
   const E=root.RetroEffects || require('./effects.js');
@@ -24,6 +24,12 @@
     return {
       ...E.safe(raw),
       ...D.safe(raw),
+      eventId: typeof raw.eventId==='string' && /^(?:[a-f0-9]{32}|cloud:https?:\/\/[^|\s]{1,240}\|[a-f0-9]{32})$/.test(raw.eventId)?raw.eventId:'',
+      production: raw.production===true,
+      eventConfirmed: raw.eventConfirmed===true,
+      offlineCapture: raw.offlineCapture===true,
+      outputAspect: ['screen','4:3','16:9'].includes(raw.outputAspect)?raw.outputAspect:'screen',
+      standbyFps: [6,8,12].includes(Number(raw.standbyFps))?Number(raw.standbyFps):0,
       title: String(raw.title || 'ALEX & SAM').trim().slice(0, 60) || 'ALEX & SAM',
       date: /^\d{4}-\d{2}-\d{2}$/.test(raw.date || '') ? raw.date : '2026-12-20',
       duration: [10,30,60].includes(Number(raw.duration)) ? Number(raw.duration) : 10,
@@ -75,13 +81,20 @@
     return 'RETROBOOTH:LOCAL-PROTOTYPE:NO-ONLINE-VIDEO:' + id;
   }
   function discardShort(durationMs, interrupted) {return durationMs < 2000 && !interrupted;}
+  function sameEvent(clip,eventId) {return !!eventId && clip?.eventId===eventId && clip?.cloud?.deletionPending!==true;}
+  function safeManifest(clip) {
+    return {id:clip.id,seq:clip.seq,eventId:clip.eventId||null,createdAt:clip.createdAt,kind:clip.kind,
+      durationMs:clip.durationMs,mime:clip.mime,sizeBytes:clip.sizeBytes,sha256:clip.sha256||null,
+      width:clip.validation?.width||null,height:clip.validation?.height||null,validation:clip.validation?.status||null,
+      interrupted:!!clip.interrupted,quarantined:!!clip.cloud?.deletionPending,renderFps:Number.isFinite(clip.captureMetrics?.renderFps)?clip.captureMetrics.renderFps:null,finalizeMs:Number.isFinite(clip.captureMetrics?.finalizeMs)?clip.captureMetrics.finalizeMs:null};
+  }
   function publicEligible(clip, settings, now = Date.now()) {
     return Boolean(settings.showEnabled && clip && clip.lifecycle !== 'deleted' &&
       clip.guestPermission === 'allow' && clip.moderation === 'approved' &&
       Number.isFinite(clip.showAfter) && now >= clip.showAfter && !clip.interrupted &&
       (clip.kind === 'demo' || clip.validation?.status === 'metadata_readable'));
   }
-  const api = {edges, transition, randomId, safeSettings, timeLabel, chooseMime, extension, cropRect, qrPayload, discardShort, publicEligible};
+  const api = {edges, transition, randomId, safeSettings, timeLabel, chooseMime, extension, cropRect, qrPayload, discardShort, publicEligible, sameEvent, safeManifest};
   root.RetroCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);

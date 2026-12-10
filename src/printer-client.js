@@ -14,7 +14,7 @@
   return design;
  }
  function guestTicket(clip,parent=''){
-  if(!clip||clip.kind!=='real'||clip.lifecycle==='deleted'||clip.interrupted||clip.validation?.status!=='metadata_readable'||!clip.cloud||clip.settings?.receipt==='photo')throw new Error('Select a saved, non-deleted cloud recording with a QR receipt.');
+  if(!clip||clip.kind!=='real'||clip.lifecycle==='deleted'||clip.interrupted||clip.validation?.status!=='metadata_readable'||!clip.cloud||clip.cloud.deletionPending||clip.cloud.status==='expired'||clip.settings?.receipt==='photo')throw new Error('Select a saved, non-deleted cloud recording with a QR receipt.');
   const payload=root.RetroCloud.guestURL(clip.cloud),snapshot=clip.deliverySnapshot;
   if(!snapshot?.online||!snapshot.containsQR||snapshot.clipId!==clip.id||snapshot.payload!==payload||!/^[a-f0-9]{32}$/.test(clip.id))throw new Error('The frozen QR does not match this saved recording.');
   const u=new URL(payload);

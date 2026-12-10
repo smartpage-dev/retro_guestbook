@@ -123,7 +123,7 @@ BrowserStore.prototype.list=async()=>[];
 BrowserStore.prototype.getSequence=async()=>({next:1});
 '''
     for original,expected_migration in [({'renderMaxFps':'auto','renderHeight':720},True),({'renderMaxFps':'12','renderHeight':540},False)]:
-        code=fixture.replace('__PROFILE__',json.dumps(original))
+        code=fixture.replace('__PROFILE__',json.dumps({**original,'eventId':'e'*32}))
         p2=browser.new_page(viewport={'width':960,'height':540})
         p2.on('pageerror',lambda e:errors.append(str(e)))
         p2.set_content(html.replace('(async function () {',code+'\n(async function () {',1))

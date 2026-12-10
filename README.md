@@ -1,3 +1,5 @@
+> **Current release: 1.0.0-rc.1 / Android versionCode 20 — pressure-test candidate.** Start with [RC pressure-test and deployment guide](docs/RETROBOOTH_V100_RC_PRESSURE_TEST_ZH.md). Earlier sections below are historical (v0.9.x); current RC guide takes precedence. Do not uninstall/clear data, mix old cloud/clients, or use for unattended real events before physical acceptance.
+
 ### v0.9.10 Android Lint Hotfix 3 (2026-11-30)
 
 Source-only fix for the GitHub Actions `:app:lintDebug` `WrongConstant` failure in the Android SAF USB folder backup permission calls. Use the complete ZIP, then GitHub Desktop commit verification and new Build Android APK run. See `docs/RETROBOOTH_V010_ANDROID_LINT_HOTFIX3_ZH.md`. App version and Hostinger cloud unchanged. Actual Android lint/USB/signing compatibility still need GitHub/hardware acceptance.

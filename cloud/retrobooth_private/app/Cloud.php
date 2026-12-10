@@ -67,6 +67,7 @@ final class CloudRepo {
             $c['chunks']=[]; unset($c['sourceId'],$c['seq']);
             $this->persist($s); // revoke access durably BEFORE unlinking any media.
         }
+        if (($c['deleteReason']??null)==='expired' && in_array($reason,['guest_deleted','admin_deleted','device_deleted'],true)) { $c['deleteReason']=$reason;$c['devicePurgeAck']=false;$c['revision']++;$this->persist($s); }
         if ($this->removeMedia($id)) $c['purge']='complete';
     }
     public function cleanup(): array {
@@ -175,7 +176,7 @@ final class CloudApi {
             'expiresAt'=>$e['expiresAt'],'canManage'=>$role==='owner','permission'=>$c['permission'],
             'moderation'=>$c['moderation'],'revision'=>$c['revision'],
             'size'=>$deleted?0:($c['size']??0),'mime'=>$deleted?'':($c['mime']??''),
-            'purge'=>$c['purge']??null,'devicePurgeAck'=>$c['devicePurgeAck']??false,
+            'purge'=>$c['purge']??null,'deleteReason'=>$role==='device'&&$deleted?($c['deleteReason']??null):null,'devicePurgeAck'=>$c['devicePurgeAck']??false,
             'thumbnailReady'=>!$deleted && isset($c['thumbnailHash']),
             'showEnabled'=>($e['showEnabled']??false)===true,
             'allowGuestDelete'=>($e['allowGuestDelete']??false)===true,
@@ -193,7 +194,7 @@ final class CloudApi {
         return $this->repo->transaction(function(array &$s) use($method,$route,$token,$body,$binary,$chunkHash) {
             if (str_starts_with($route,'/api/admin/')) {
                 $this->auth($s,$token,'admin');
-                if ($route==='/api/admin/events' && $method==='GET') return ['events'=>array_values(array_map('rb_public_event',$s['events'])),'storage'=>'single-host-locked-files'];
+                if ($route==='/api/admin/events' && $method==='GET') { $free=@disk_free_space($this->repo->cfg['dataDir']);return ['events'=>array_values(array_map('rb_public_event',$s['events'])),'storage'=>'single-host-locked-files','capacity'=>['events'=>count($s['events']),'eventLimit'=>100,'clipRecords'=>count($s['clips']),'clipLimit'=>5000,'filesystemFreeBytes'=>$free===false?null:$free]]; }
                 if ($route==='/api/admin/events' && $method==='POST') {
                     $title=trim((string)($body['title']??''));$days=(int)($body['days']??30);
                     if ($title==='' || strlen($title)>240 || $days<1 || $days>365) rb_fail(400,'invalid_event');

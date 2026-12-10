@@ -1,3 +1,5 @@
+> **Current release: 1.0.0-rc.1 / Android versionCode 20 — pressure-test candidate.** Start with [RC pressure-test and deployment guide](docs/RETROBOOTH_V100_RC_PRESSURE_TEST_ZH.md). Earlier sections below are historical (v0.9.x); current RC guide takes precedence. Do not uninstall/clear data, mix old cloud/clients, or use for unattended real events before physical acceptance.
+
 ## v0.9.10 Android Lint Hotfix 3 (2026-11-30)
 
 New GitHub Actions run **passed source integrity and Preflight** and compiled the Android release, but `:app:lintDebug` failed `WrongConstant` in the new USB SAF folder permission code. This full source ZIP corrects both persist/release API calls and adds a regression test. The Android version remains `0.9.10-alpha.1` / code 19; Hostinger code is unchanged. Use `SYNC_TO_GITHUB.cmd` → Commit ALL → `VERIFY_GITHUB_COMMIT.cmd` → Push → NEW Preflight → NEW Android APK Build. **No APK or real USB/Lint acceptance is claimed yet.** See `docs/RETROBOOTH_V010_ANDROID_LINT_HOTFIX3_ZH.md`.

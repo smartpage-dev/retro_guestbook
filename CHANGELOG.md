@@ -1,3 +1,10 @@
+# 1.0.0-rc.1 (2026-12-02) — Safety, Event Delivery, Performance and Operator RC
+
+- Native staff PIN, event identity and legacy review, safe metadata, activity-scoped USB/library/show; expiry vs explicit deletion.
+- Production readiness, local capacity checks, offline capture with explicit same-event link assignment, finalized recovery, render metrics and presets.
+- Bounded cloud scheduling, USB cooperative cancellation / write probe / inventory, cloud capacity status, operator Control Room, stable signing gate.
+- Pressure test protocol and ffprobe tool. Not hardware accepted; native in-flight journal, full database redesign and hardware release gates remain open.
+
 ## 2026-11-30 — v0.9.10 Android Lint Hotfix 3 (source-only)
 
 - Fixed Android `:app:lintDebug` `WrongConstant` caused by runtime permission-mask int arguments at both `ContentResolver.takePersistableUriPermission` and the cleanup `releasePersistableUriPermission` in `NativeBackup.java`.

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo RetroBooth v0.9.10 Hotfix 3 - Verify actual Git Commit BEFORE Push
+echo RetroBooth v1.0.0-rc.1 - Verify actual Git Commit BEFORE Push
  echo This tool only reads Git history. It does NOT edit, commit, or push files.
  echo FIRST: use GitHub Desktop to Commit ALL changes to main (including two JSON manifests).
 set /p REPO=Paste your existing retro_guestbook clone folder path: 

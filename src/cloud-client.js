@@ -30,7 +30,7 @@
  }
  async function sha(blob){const b=await blob.arrayBuffer(),d=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,'0')).join('');}
  class Client {
-  constructor({store,list,change,purge,canRun,onStatus=()=>{},fetcher=globalThis.fetch}){Object.assign(this,{store,list,change,purge,canRun,onStatus,fetcher});this.connection=null;this.busy=false;this.refilling=false;this.lastSync=0;this.lastRefill=0;this.error='';this.poolCount=0;}
+  constructor({store,list,get,change,purge,canRun,onStatus=()=>{},fetcher=globalThis.fetch}){Object.assign(this,{store,list,get,change,purge,canRun,onStatus,fetcher});this.connection=null;this.busy=false;this.refilling=false;this.lastSync=0;this.lastRefill=0;this.error='';this.poolCount=0;}
   async init(){const raw=await this.store.getAux('cloud-connection');this.connection=raw?.enabled?config(raw):null;await this.poolStatus();}
   async call(c,path,opts={}){return request(c,path,{...opts,fetcher:this.fetcher});}
   async connect(raw){
@@ -90,7 +90,7 @@
    if(!this.canRun())return;
    const result=await this.call(cfg,base+'/complete',{method:'POST'});
    if(!result.ready||result.sha256!==clip.sha256||result.size!==clip.blob.size)throw new Error('Cloud verification did not match the local file.');
-   await this.patch(clip.id,{status:'ready',attempts:0,retryAt:0,lastError:'',verifiedAt:Date.now()});
+   await this.patch(clip.id,{status:'ready',remoteAccess:'reachable',attempts:0,retryAt:0,lastError:'',verifiedAt:Date.now()});
   }
   async thumbnail(clip){
    const cc=clip.cloud;
@@ -110,17 +110,22 @@
    const result=await this.call(config(cc.transport),'/api/device/clip/'+cc.id+'/status');
    if(result.id!==cc.id)throw new Error('Cloud clip identity mismatch.');
    if(result.status==='deleted'){
-    await this.purge(clip); // Must commit local tombstone before acknowledging.
+    if(result.deleteReason==='expired'){await this.change(clip.id,c=>({...c,guestPermission:'private',moderation:'pending',cloud:{...c.cloud,status:'expired',remoteAccess:'expired',lastCheck:Date.now(),deletionPending:false}}));return;}
+    if(!['guest_deleted','admin_deleted','device_deleted'].includes(result.deleteReason)){await this.patch(clip.id,{remoteAccess:'unknown_deleted',deletionPending:true,lastCheck:Date.now()});return;}
+    await this.purge(clip); // Explicit erasure only; commit before ack.
     await this.call(cc.transport,'/api/device/clip/'+cc.id+'/ack-delete',{method:'POST'});
     return;
    }
-   await this.change(clip.id,c=>({...c,guestPermission:result.permission,moderation:result.moderation,cloud:{...c.cloud,lastCheck:Date.now(),serverRevision:result.revision}}));
+   await this.change(clip.id,c=>({...c,guestPermission:result.permission,moderation:result.moderation,cloud:{...c.cloud,lastCheck:Date.now(),serverRevision:result.revision,remoteAccess:'reachable',deletionPending:false,lastError:''}}));
   }
   async tick(){
    if(this.busy||!this.canRun())return;this.busy=true;
    try{
     const rows=await this.list();
-    for(const clip of rows){
+    const get=this.get||this.store.getClip?.bind(this.store)|| (async id=>(await this.list()).find(x=>x.id===id));
+    const jobs=rows.filter(x=>x.cloud&&(x.lifecycle==='deleted'?x.cloud.ackPending:((x.cloud.retryAt||0)<=Date.now())&&(x.cloud.status==='expired'?Date.now()-(x.cloud.lastCheck||0)>60000:x.cloud.status!=='ready'||!x.cloud.thumbnailUploaded||Date.now()-(x.cloud.lastCheck||0)>15000)));
+    const offset=(this.cursor||0)%Math.max(1,jobs.length);const batch=jobs.slice(offset).concat(jobs.slice(0,offset)).slice(0,8);this.cursor=offset+batch.length;
+    for(const clip of batch){
      if(!this.canRun())return;
      if(!clip.cloud)continue;
      if(clip.lifecycle==='deleted'){
@@ -130,10 +135,10 @@
      if((clip.cloud.retryAt||0)>Date.now())continue;
      try{
       if(Date.now()-(clip.cloud.lastCheck||0)>15000)await this.sync(clip);
-      const latest=(await this.list()).find(x=>x.id===clip.id);
-      if(!latest||latest.lifecycle==='deleted')continue;
+      const latest=await get(clip.id);
+      if(!latest||latest.lifecycle==='deleted'||latest.cloud.deletionPending||latest.cloud.status==='expired')continue;
       if(latest.cloud.status!=='ready')await this.upload(latest);
-      const forThumbnail=(await this.list()).find(x=>x.id===clip.id);
+      const forThumbnail=await get(clip.id);
       if(forThumbnail?.cloud?.status==='ready' && (forThumbnail.cloud.thumbnailRetryAt||0)<=Date.now()){
        try{await this.thumbnail(forThumbnail);}catch(e){
         await this.patch(clip.id,{thumbnailRetryAt:Date.now()+60000,thumbnailError:e.message});
@@ -142,7 +147,7 @@
       this.error='';
      }catch(e){
       this.error=e.message;const n=(clip.cloud.attempts||0)+1,delay=[5000,15000,60000,300000][Math.min(n-1,3)];
-      if(e.status===410){await this.purge(clip);}else await this.patch(clip.id,{status:'waiting',attempts:n,retryAt:Date.now()+delay,lastError:e.message});
+      await this.patch(clip.id,{status:clip.cloud.status==='ready'?'ready':clip.cloud.status==='expired'?'expired':'waiting',remoteAccess:e.status===410?'unknown_deleted':'unreachable',...(e.status===410?{deletionPending:true}:{}),attempts:n,retryAt:Date.now()+delay,lastError:e.message});
      }
     }
     if(this.connection&&this.poolCount<6&&Date.now()-this.lastRefill>30000&&this.canRun()){try{await this.refill();}catch{}}

@@ -1,6 +1,11 @@
 name: RetroBooth - Build Android APK
 on:
   workflow_dispatch:
+    inputs:
+      allow_ephemeral_demo:
+        description: "Disposable demo device ONLY (no existing recordings or upgrade)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -53,6 +58,7 @@ jobs:
       - name: Configure optional stable TEST signing
         env:
           KEY_B64: ${{ secrets.RETRO_TEST_KEYSTORE_BASE64 }}
+          ALLOW_EPHEMERAL_DEMO: ${{ inputs.allow_ephemeral_demo }}
         run: |
           if [ -n "$KEY_B64" ]; then
             test -n "$RETRO_TEST_STORE_PASSWORD" || { echo 'Missing RETRO_TEST_STORE_PASSWORD'; exit 1; }
@@ -66,6 +72,9 @@ jobs:
             if [ -n "$RETRO_TEST_STORE_PASSWORD$RETRO_TEST_KEY_ALIAS$RETRO_TEST_KEY_PASSWORD" ]; then
               echo 'Partial signing secrets: supply all four secrets or remove all four.'; exit 1
             fi
+            if [ "$ALLOW_EPHEMERAL_DEMO" != true ]; then
+              echo 'Configure original four RETRO_TEST signing secrets, or explicitly opt into disposable demo signing.'; exit 1
+            fi
             echo '::warning::Temporary debug signing: later builds may not update this APK. Set all four RETRO_TEST secrets before retaining valuable recordings.'
             echo "SIGNING_MODE=ephemeral-debug-key" >> "$GITHUB_ENV"
           fi
@@ -76,27 +85,27 @@ jobs:
       - name: Verify signed test APK and collect outputs
         run: |
           mkdir -p native-artifacts unsigned-artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk native-artifacts/RetroBooth-v0.9.10-Android-TEST.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs native-artifacts/RetroBooth-v0.9.10-Android-TEST.apk > native-artifacts/SIGNATURE.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging native-artifacts/RetroBooth-v0.9.10-Android-TEST.apk > native-artifacts/APK_INFO.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk native-artifacts/RetroBooth-v1.0.0-rc.1-Android-TEST.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs native-artifacts/RetroBooth-v1.0.0-rc.1-Android-TEST.apk > native-artifacts/SIGNATURE.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging native-artifacts/RetroBooth-v1.0.0-rc.1-Android-TEST.apk > native-artifacts/APK_INFO.txt
           python tools/verify_apk_badging.py native-artifacts/APK_INFO.txt
           python tools/native_build_info.py
           cp docs/ANDROID_QUICK_START.md native-artifacts/READ_ME_FIRST.md
-          cp android/app/build/outputs/apk/release/app-release-unsigned.apk unsigned-artifacts/RetroBooth-v0.9.10-UNSIGNED.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab unsigned-artifacts/RetroBooth-v0.9.10-UNSIGNED.aab
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk unsigned-artifacts/RetroBooth-v1.0.0-rc.1-UNSIGNED.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab unsigned-artifacts/RetroBooth-v1.0.0-rc.1-UNSIGNED.aab
           cd native-artifacts
           sha256sum *.apk *.json > SHA256SUMS.txt
       - name: Upload installable TEST APK
         uses: actions/upload-artifact@v6
         with:
-          name: RetroBooth-Android-APK-v0.9.10-${{ github.run_number }}
+          name: RetroBooth-Android-APK-v1.0.0-rc.1-${{ env.SIGNING_MODE }}-${{ github.run_number }}
           path: native-artifacts/*
           if-no-files-found: error
           retention-days: 30
       - name: Upload unsigned developer files (not installable)
         uses: actions/upload-artifact@v6
         with:
-          name: RetroBooth-UNSIGNED-DEVELOPER-FILES-v0.9.10-${{ github.run_number }}
+          name: RetroBooth-UNSIGNED-DEVELOPER-FILES-v1.0.0-rc.1-${{ github.run_number }}
           path: unsigned-artifacts/*
           if-no-files-found: error
           retention-days: 14

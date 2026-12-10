@@ -16,6 +16,10 @@ fixture=r'''
 window.__fx={settings:RetroCore.safeSettings({countdown:0,returnSeconds:1,osd:false}),clips:[],next:1,fail:false,delay:0,mediaError:'',videoOnly:false,streams:[],constraints:[],failMic:false,failCam:false};
 BrowserStore.prototype.open=async function(){this.available=true;return true;};
 BrowserStore.prototype.getSettings=async()=>({value:structuredClone(__fx.settings)});
+// Keep auxiliary journal/registry state in the same synthetic in-memory store.
+window.__fx.aux={};
+BrowserStore.prototype.getAux=async key=>structuredClone(__fx.aux[key]);
+BrowserStore.prototype.setAux=async (key,value)=>{__fx.aux[key]=structuredClone(value);};
 BrowserStore.prototype.setSettings=async value=>{await new Promise(r=>setTimeout(r,__fx.delay));if(__fx.fail)throw new Error('Fixture storage failure');__fx.settings=structuredClone(value);};
 BrowserStore.prototype.list=async()=>__fx.clips.slice();
 BrowserStore.prototype.getSequence=async()=>({next:__fx.next});

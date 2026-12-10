@@ -36,6 +36,7 @@ final class NativeBackup {
     private final SharedPreferences prefs;
     private volatile boolean selecting;
     private volatile boolean transferActive;
+    private volatile boolean captureActive;
     private JavaScriptReplyProxy selectReply;
     private String selectId;
     private Job job; // accessed only from worker thread
@@ -58,6 +59,7 @@ final class NativeBackup {
     void handle(JSONObject message, JavaScriptReplyProxy reply) {
         final String id = message.optString("id", ""), op = message.optString("op", "");
         if (!id.matches("[a-f0-9]{32}")) return;
+        if ("capture".equals(op)) {captureActive=message.optBoolean("active",false);respond(reply,id,null,null);return;}
         if ("select".equals(op)) {
             activity.runOnUiThread(() -> pick(id, reply));
             return;
@@ -93,6 +95,8 @@ final class NativeBackup {
                         respond(reply, id, null, new JSONObject().put("aborted", true)); break;
                     }
                     case "verify": verify(message, id, reply); break;
+                    case "inventory": respond(reply,id,null,inventory());break;
+                    case "probe": respond(reply,id,null,probe());break;
                     default: throw new IllegalArgumentException("Unsupported backup command.");
                 }
             } catch(Exception e) {
@@ -200,6 +204,33 @@ final class NativeBackup {
         return name;
     }
     private static String mimeName(String name) {return name.endsWith(".mp4")?"video/mp4":"video/webm";}
+    private JSONObject inventory() throws Exception {
+        if(job!=null || !readyTree()) throw new IllegalStateException("Folder is not ready for inventory.");
+        Uri selected=tree(); Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(selected,DocumentsContract.getTreeDocumentId(selected));
+        org.json.JSONArray names=new org.json.JSONArray();
+        try(Cursor c=resolver.query(children,new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME},null,null,null)) {
+            if(c==null)throw new IllegalStateException("Cannot read folder inventory.");
+            while(c.moveToNext()){if(names.length()>=25000)throw new IllegalStateException("Folder inventory limit.");names.put(c.getString(0));}
+        }
+        return new JSONObject().put("names",names);
+    }
+    private JSONObject probe() throws Exception {
+        if(job!=null || captureActive)throw new IllegalStateException("Wait for idle before testing USB.");
+        Uri selected=requireDestination();String name="RB_PROBE_"+java.util.UUID.randomUUID().toString()+".tmp";
+        byte[] data=new byte[4096];new java.security.SecureRandom().nextBytes(data);
+        Uri item=DocumentsContract.createDocument(resolver,directory(selected),"application/octet-stream",name);
+        if(item==null)throw new IllegalStateException("Folder cannot create a test file.");
+        boolean ok=false;
+        try {
+            try(OutputStream out=resolver.openOutputStream(item,"w")){if(out==null)throw new IllegalStateException("Cannot write test file.");out.write(data);out.flush();}
+            StringBuilder hex=new StringBuilder();for(byte b:MessageDigest.getInstance("SHA-256").digest(data))hex.append(String.format(Locale.ROOT,"%02x",b&255));
+            readVerify(item,data.length,hex.toString());
+            Uri renamed=DocumentsContract.renameDocument(resolver,item,name+".verified");
+            if(renamed==null)throw new IllegalStateException("Provider cannot rename test file.");item=renamed;
+            readVerify(item,data.length,hex.toString());ok=true;
+        }finally{if(!DocumentsContract.deleteDocument(resolver,item))throw new IllegalStateException("Test item cleanup failed. Remove only RB_PROBE_ test item before hand-off.");}
+        return new JSONObject().put("probeVerified",ok);
+    }
     private Uri findNamed(Uri tree,String filename) throws Exception {
         Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
         Uri found=null;
@@ -222,6 +253,7 @@ final class NativeBackup {
         try(InputStream in=resolver.openInputStream(uri)) {
             if(in==null)throw new IllegalStateException("Cannot read backup from selected folder.");
             for(int n;(n=in.read(buffer))!=-1;) {
+                if(captureActive)throw new IllegalStateException("USB copy postponed until booth is idle.");
                 r.count+=n;if(r.count>expected)throw new IllegalStateException("USB file is larger than original.");
                 digest.update(buffer,0,n);
             }
@@ -235,6 +267,7 @@ final class NativeBackup {
         if(size<=0 || size>MAX_BYTES || !hash.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid video size or SHA-256.");
     }
     private void begin(JSONObject m,String id,JavaScriptReplyProxy reply) throws Exception {
+        if(captureActive)throw new IllegalStateException("USB copy postponed until booth is idle.");
         if(job!=null)throw new IllegalStateException("Another USB copy is already active.");
         Uri tree=requireDestination();String name=safeName(m);validateSizeHash(m);
         String mime=m.getString("mime");if(!mimeName(name).equals(mime))throw new IllegalArgumentException("File type does not match filename.");
@@ -260,7 +293,7 @@ final class NativeBackup {
         return job;
     }
     private void chunk(JSONObject m,String id,JavaScriptReplyProxy reply) throws Exception {
-        Job j=matching(id);if(m.getInt("index")!=j.nextIndex)throw new IllegalStateException("USB chunk out of order.");
+        Job j=matching(id);if(captureActive)throw new IllegalStateException("USB copy postponed until booth is idle.");if(m.getInt("index")!=j.nextIndex)throw new IllegalStateException("USB chunk out of order.");
         String encoded=m.getString("base64");if(encoded.length()>45000)throw new IllegalStateException("USB chunk too large.");
         byte[] bytes=Base64.decode(encoded,Base64.NO_WRAP);
         if(bytes.length==0 || bytes.length>32768 || j.written+bytes.length>j.length)throw new IllegalStateException("Invalid USB chunk length.");
@@ -269,12 +302,14 @@ final class NativeBackup {
     }
     private void finish(String id,JavaScriptReplyProxy reply) throws Exception {
         Job j=matching(id);
+        if(captureActive)throw new IllegalStateException("USB copy postponed until booth is idle.");
         if(j.written!=j.length)throw new IllegalStateException("USB copy incomplete.");
         byte[] hash=j.digest.digest();StringBuilder hex=new StringBuilder();for(byte b:hash)hex.append(String.format(Locale.ROOT,"%02x",b&255));
         if(!j.expectedSha.equals(hex.toString()))throw new IllegalStateException("Source checksum mismatch. Original remains in app.");
         j.out.flush();j.out.close();j.out=null;
         // Some USB providers buffer writes. Read the destination back, not only the bytes sent over the bridge.
         readVerify(j.temporary,j.length,j.expectedSha);
+        if(captureActive)throw new IllegalStateException("USB copy postponed until booth is idle.");
         Uri finalUri=DocumentsContract.renameDocument(resolver,j.temporary,j.name);
         if(finalUri==null)throw new IllegalStateException("USB provider cannot finalize/rename this file; select a writable folder.");
         j.temporary=finalUri;

@@ -22,7 +22,7 @@
    this.glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=null;this.mode='Canvas 2D (GPU context lost)';this.backendWarning='GPU lost; CPU fallback active.';});
    this.setAspect(13/9);
    this.loop=t=>{if(!this.running)return;requestAnimationFrame(this.loop);if(!this.active||document.hidden)return;
-    const wanted=Number(this.settings.renderMaxFps);const interval=1000/(Number.isFinite(wanted)&&wanted>0?wanted:(this.recording?30:24));
+    const wanted=!this.recording&&this.settings.standbyFps?Math.min(Number(this.settings.renderMaxFps)||30,this.settings.standbyFps):Number(this.settings.renderMaxFps);const interval=1000/(Number.isFinite(wanted)&&wanted>0?wanted:(this.recording?30:24));
     // Deadline cadence: on 60Hz displays 24 FPS alternates 2/3 vsyncs (not 20 FPS).
     // Drop overdue frames after tab suspension; never draw a catch-up burst.
     if(!this.nextFrameAt||t-this.nextFrameAt>interval*2)this.nextFrameAt=t;

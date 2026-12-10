@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141c16"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>RetroBooth v0.9.10 | Luce Studio | Live Video Guestbook</title>
+<title>RetroBooth v1.0.0-rc.1 | Luce Studio | Live Video Guestbook</title>
 <style>:root{--paper:#f4f1e8;--ink:#30382c;--muted:#73786b;--line:#d9d8cb;--green:#536247;--cream:#ece2c7;--amber:#a07d41;--red:#a34534;--white:#fffdf6;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang HK','Microsoft JhengHei',sans-serif;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans)}button,a,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9d7a45;outline-offset:4px}button{color:inherit}a{color:inherit}h1,h2,p{margin:0}h1{font:52px/1.08 var(--serif);font-weight:400;letter-spacing:-1.9px}h1 em{font-weight:400;color:var(--green)}h2{font:30px/1.15 var(--serif);font-weight:400;letter-spacing:-.7px}p{line-height:1.75}.site-header{max-width:1440px;margin:auto;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{text-decoration:none;font:italic 38px/.95 var(--serif);letter-spacing:-2px}.brand span{display:block;font:8px/1.5 var(--mono);letter-spacing:1.1px;margin-top:6px}.site-header nav{display:flex;gap:8px}.nav{border:0;background:transparent;padding:12px 16px;font-size:13px}.nav.active{background:#e4e6d9;border-radius:3px}#countBadge{font:10px var(--mono);background:#d3d8c6;border-radius:50%;padding:2px 5px;margin-left:6px}.build-tag{text-align:right;font:9px/1.8 var(--mono);letter-spacing:.8px}.build-tag span{display:block;color:var(--muted)}.notice{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#eeebdf;padding:9px 20px;font:11px/1.5 var(--mono)}.notice button{border:0;border-bottom:1px solid currentColor;padding:0;margin-left:14px;background:none;font:inherit}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none}.amber{background:#ae833a}.green{background:#667c50}.small{font-size:12px}.muted{color:var(--muted)}.mono{font-family:var(--mono)}.separator{margin:0 10px;color:#a9ad9c}main{max-width:1370px;margin:auto;padding:0 48px}.section-intro{display:flex;align-items:flex-end;justify-content:space-between;padding:36px 0 28px;gap:40px}.eyebrow{font:10px/1.6 var(--mono);letter-spacing:1.6px;margin-bottom:12px;color:var(--green)}.intro-aside{max-width:322px;padding-bottom:3px}.intro-aside p{margin-bottom:17px;font-size:14px;letter-spacing:.4px}.booth-layout{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:44px;align-items:start}.television{background:repeating-linear-gradient(2deg,transparent 0 4px,#ffffff04 5px 7px),linear-gradient(110deg,#7a6551,#a0886b 45%,#80674f);border:2px solid #665541;border-radius:17px 17px 11px 11px;padding:22px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:17px;box-shadow:inset 0 2px 0 #c6b59d,0 16px 24px #44362218}.tv-bezel{padding:12px;background:#333930;border:1px solid #252b24;border-radius:42px;box-shadow:inset 0 2px 6px #0008,0 1px 0 #b4a18b}.tv-screen{isolation:isolate;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:34px;background:#223025;color:#f5ebc9;box-shadow:inset 0 0 25px #000}#cameraCanvas{display:block;width:100%;height:100%;object-fit:contain;transform-origin:center}#cameraCanvas.mirrored{transform:scaleX(-1)}.screen-top,.screen-bottom{position:absolute;z-index:4;left:6%;right:6%;display:flex;justify-content:space-between;gap:6px;align-items:center;font:clamp(8px,.85vw,11px)/1.3 var(--mono);text-shadow:0 1px 2px #000}.screen-top{top:6%;letter-spacing:1px}.screen-top button{background:none;border:0;color:inherit;font:inherit;padding:4px 0;user-select:none;-webkit-user-select:none}.screen-top #screenEvent{max-width:55%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.screen-bottom{bottom:5%;font-size:8px;letter-spacing:.6px}.screen-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 38px #071a1c77;border-radius:inherit;z-index:4}.idle-overlay{position:absolute;bottom:12%;left:0;right:0;text-align:center;z-index:3}.screen-prompt{font-weight:600;font-size:clamp(13px,1.6vw,21px);letter-spacing:2px;text-shadow:0 2px 4px #000;padding:8px;background:#1e2c236e}.idle-overlay p{font-size:10px;margin-top:7px;color:#eee5cd}.state-overlay{position:absolute;inset:0;z-index:5;background:#18271dcc;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px}.state-kicker{font:11px var(--mono);letter-spacing:2px;margin-bottom:18px}.state-title{font:clamp(30px,4vw,64px)/1.2 var(--serif)}.state-title.countdown{font:120px var(--mono)}.state-overlay p{font-size:13px;max-width:90%;margin-top:20px}.record-overlay{position:absolute;inset:0;background:#12201680;z-index:5}.rec-bar{display:flex;justify-content:space-between;padding:13% 7% 0;font:14px var(--mono)}.rec-bar i{background:#f1866a;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;animation:recblink 1s infinite}.wave-block{position:absolute;top:43%;left:10%;width:80%;text-align:center}.wave-block canvas{width:100%;height:70px}.wave-block p{font-size:13px;margin-top:8px;letter-spacing:2px}.wave-block small{display:block;font-size:10px;margin-top:4px;color:#e8c79b}.record-progress{position:absolute;bottom:12%;left:8%;width:84%;height:3px;background:#ffffff22}.record-progress div{height:3px;background:#d9dfac;width:0}.tv-hardware{display:flex;align-items:center;flex-direction:column;padding:10px 0;min-width:0}.tv-hw-label{color:#eadcc3;font:italic 22px/.9 var(--serif);text-align:center}.tv-hw-label small{font:8px var(--mono);letter-spacing:2px}.dial{width:57px;height:57px;border-radius:50%;background:repeating-conic-gradient(#4c4c40 0 4deg,#33352e 5deg 10deg);border:3px solid #aaa28a;box-shadow:2px 4px 6px #0005;display:grid;place-items:center;margin-top:26px;margin-bottom:6px}.dial i{width:7px;height:37px;background:linear-gradient(90deg,#b3b2a0,#dddac4,#858777);transform:rotate(29deg);border-radius:3px}.small-dial{width:42px;height:42px;margin-top:15px;margin-bottom:14px}.small-dial i{height:25px;width:5px;transform:rotate(-50deg)}.tv-hardware>small{font:7px var(--mono);letter-spacing:1px;color:#eadcc3}.speaker{background:repeating-linear-gradient(#33372c 0 2px,#796f5a 3px 6px);width:65px;flex:1;min-height:42px;margin:7px 0 19px;border-radius:5px;border:1px solid #655b4b}.power-dot{height:6px;width:6px;border-radius:50%;background:#d1c986;box-shadow:0 0 6px #ebdd9c;margin-bottom:7px}.tv-bottom{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 4px 14px;margin-top:-4px;color:#ece2cb;font:8px var(--mono);letter-spacing:1px}.tv-bottom span:first-child{font-weight:bold;letter-spacing:3px}.tv-feet{display:flex;justify-content:space-between;padding:0 13%;height:12px}.tv-feet i{width:45px;background:#4b4a3c;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}.guest-actions{display:flex;gap:10px;justify-content:center;margin-top:23px}.btn{min-height:46px;border:1px solid transparent;padding:12px 20px;border-radius:4px;display:inline-flex;gap:10px;align-items:center;justify-content:center;font-weight:500;font-size:13px;line-height:1.4}.btn svg{width:18px;height:18px;flex:none}.primary{background:var(--green);color:#fff9e8}.primary:hover{background:#46563b}.secondary{background:transparent;border-color:#b9beaa}.secondary:hover{background:#e7e8dd}.stop{background:#a44a36;color:#fff}.control-strip{display:flex;gap:15px;align-items:center;justify-content:center;margin:17px 0 10px;font-size:10px}.control-strip button{border:0;background:none;padding:5px 0;border-bottom:1px solid #b0b6a1;font-size:11px}.control-strip span{font:9px var(--mono);color:var(--muted)}.privacy-line{text-align:center;color:var(--muted);font-size:10px}.workflow{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:22px;padding:17px 0;gap:10px}.workflow>div{display:flex;gap:10px;align-items:center;opacity:.45}.workflow>div.active{opacity:1}.workflow b{font:11px var(--mono);border:1px solid #afb69f;padding:4px 6px;border-radius:50%}.workflow .active b{background:#dae1c9}.workflow span{font-size:11px}.receipt-column{padding-top:4px}.panel-heading{display:flex;justify-content:space-between;align-items:center}.panel-heading .eyebrow{font-size:8px;letter-spacing:1.4px}.paper-badge{width:45px;height:45px;border:1px solid #b6baab;border-radius:50%;font:17px/1 var(--serif);display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(12deg)}.paper-badge small{font:8px var(--mono)}.printer-slot{height:12px;background:#606653;border-radius:6px;margin:23px 8px 0;box-shadow:inset 0 3px 5px #0004}.receipt-paper{position:relative;background:#fff;margin:-5px 17px 0;padding:11px 8px 16px;box-shadow:0 8px 19px #29251a13;transform:rotate(-1deg)}.receipt-paper:after{content:'';position:absolute;height:6px;left:0;right:0;bottom:-5px;background:linear-gradient(135deg,#fff 25%,transparent 25%) -3px 0,linear-gradient(225deg,#fff 25%,transparent 25%) -3px 0;background-size:8px 8px}.receipt-paper canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.receipt-caption{display:flex;gap:8px;align-items:center;margin-top:24px;font:10px/1.5 var(--mono)}.receipt-column>.small{font-size:10px;margin-top:9px}.text-button{background:none;border:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:12px;width:100%;text-align:left}.under-row{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:20px;justify-content:space-between;font:8px/1.6 var(--mono);letter-spacing:.6px;color:var(--muted)}footer{max-width:1370px;padding:24px 48px 28px;margin:auto;display:flex;justify-content:space-between;gap:20px;font:9px/1.6 var(--mono);letter-spacing:1px;color:var(--muted)}.footer-dot{margin:0 12px}footer button{border:0;background:var(--paper);text-decoration:underline;padding:7px}.page-heading{display:flex;justify-content:space-between;gap:25px;align-items:center;padding:40px 0 30px}.page-heading p{font-size:13px;margin-top:16px;color:var(--muted)}.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;margin-bottom:28px;padding:22px 0}.stats-row>div{padding:0 24px;border-right:1px solid var(--line)}.stats-row>div:last-child{border:0}.stats-row span{font:32px var(--serif)}.stats-row p{font-size:11px;color:var(--muted);margin-top:6px}.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.clip-card{border:1px solid var(--line);background:var(--white);padding:12px;border-radius:6px;min-width:0}.clip-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}.clip-card .card-info{padding:13px 4px}.clip-card h3{font:22px var(--serif);margin:8px 0}.clip-card p{font-size:11px;color:var(--muted);word-break:break-word}.clip-card .button-row{margin-top:12px}.clip-card .btn{min-height:38px;padding:9px 13px;font-size:11px}.pill{font:9px var(--mono);padding:5px 7px;border:1px solid #d1ccb9;border-radius:3px;display:inline-block;background:#eee9d9}.green-pill{background:#e4ead8;border-color:#c3ccb4}.empty-state{text-align:center;padding:80px 20px}.empty-state>svg{width:46px;height:46px;color:var(--green);fill:currentColor;margin-bottom:20px}.empty-state p{margin:20px 0;color:var(--muted)}.admin-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}.admin-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px;min-width:0}.admin-card h2{margin-bottom:22px}.card-number{font:9px var(--mono);letter-spacing:1px;color:var(--muted);margin-bottom:16px}.admin-card label{display:block;font-size:12px;margin-bottom:17px}.admin-card input:not([type=checkbox]):not([type=range]),.admin-card select{display:block;width:100%;min-width:0;background:#f8f7f0;border:1px solid #d1d4c4;border-radius:4px;padding:11px 12px;margin-top:7px;font-size:13px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.admin-card input[type=range]{width:100%;margin-top:12px;accent-color:var(--green)}.admin-card output{float:right;font:11px var(--mono)}.admin-card .check{display:flex;align-items:center;gap:10px;font-size:12px}.check input{accent-color:var(--green);width:16px;height:16px;flex:none}.admin-card .small{margin-top:13px}.admin-stack{display:grid;gap:24px}.diagnostics{margin-bottom:20px}.diag-row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:9px 0;font-size:11px}.diag-row span:last-child{text-align:right;font-family:var(--mono);font-size:10px;max-width:60%;overflow-wrap:anywhere}.button-row{display:flex;flex-wrap:wrap;gap:10px}.button-row .btn{flex:1}.scenario{background:#ecefe3}.scenario .check:first-of-type{margin-top:20px}pre{white-space:pre-wrap;word-break:break-word;font:10px/1.8 var(--mono);margin-top:16px}.wide{grid-column:1/-1}.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.gates p{font-size:12px;color:var(--muted);margin:10px 0 17px}.gates strong{font-size:13px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:min(90%,650px);padding:15px 22px;background:#303a29;color:#fffbed;box-shadow:0 6px 22px #0003;border-radius:6px;z-index:100;font-size:13px;line-height:1.5}dialog{border:1px solid var(--line);background:var(--paper);padding:36px;max-width:560px;width:calc(100% - 32px);max-height:90vh;overflow:auto;color:var(--ink);border-radius:9px;box-shadow:0 30px 90px #0004}dialog::backdrop{background:#1c261ba8;backdrop-filter:blur(4px)}dialog h2{font-size:36px;margin-bottom:24px}dialog p{font-size:13px;margin-bottom:20px}dialog video,dialog img{width:100%;max-height:50vh;background:#20271e;border-radius:4px;margin-bottom:18px}.dialog-close{position:absolute;top:12px;right:16px;background:none;border:0;font-size:26px;min-width:35px;min-height:35px}.view[hidden],[hidden]{display:none!important}.view.active{animation:appear .25s ease-out}.kiosk .site-header,.kiosk .notice,.kiosk .section-intro,.kiosk .receipt-column,.kiosk .under-row,.kiosk .workflow,.kiosk .control-strip,.kiosk .privacy-line,.kiosk footer>span{display:none}.kiosk main{padding:20px;max-width:1100px}.kiosk .booth-layout{display:block}.kiosk .television{max-width:980px;margin:auto}.kiosk footer{padding:0;justify-content:center}.kiosk .guest-actions{margin-top:20px}.kiosk #exitKiosk{display:block}.kiosk .tv-screen{max-height:70vh}.kiosk .tv-bezel{display:flex;justify-content:center}.kiosk .tv-screen{width:100%;aspect-ratio:4/3}.kiosk #screenEvent{display:none}@keyframes recblink{50%{opacity:.35}}@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(min-width:1500px){.screen-prompt{font-size:22px}.screen-top{font-size:12px}}@media(max-width:1100px){.site-header{padding:20px 28px}.build-tag{display:none}main{padding:0 28px}.booth-layout{grid-template-columns:minmax(0,1fr) 222px;gap:28px}.television{padding:15px 13px 0;grid-template-columns:minmax(0,1fr) 64px;gap:12px}.tv-bezel{padding:9px;border-radius:30px}.tv-screen{border-radius:23px}.tv-hardware{padding-top:7px}.dial{width:44px;height:44px;margin-top:19px}.dial i{height:28px}.small-dial{width:33px;height:33px}.small-dial i{height:20px}.speaker{width:47px;min-height:30px;margin-bottom:10px}.tv-hw-label{font-size:19px}.tv-hw-label small{font-size:6px}.screen-bottom{font-size:6px}.control-strip{flex-wrap:wrap;gap:12px}.intro-aside{max-width:260px}.gates{grid-template-columns:repeat(2,1fr)}.admin-card{padding:22px}footer{padding:24px 28px}h1{font-size:46px}.panel-heading h2{font-size:27px}}@media(max-width:760px){.site-header{padding:18px 20px;gap:16px;flex-wrap:wrap}.brand{font-size:34px}.brand span{font-size:7px}.site-header nav{gap:0;flex:1;justify-content:flex-end}.nav{padding:10px;font-size:11px}.notice{font-size:9px;align-items:flex-start;text-align:left;padding:10px 20px}.notice .dot{margin-top:4px}.notice button{margin-left:auto;white-space:nowrap}main{padding:0 20px}.section-intro{padding-top:28px;gap:20px}.intro-aside{max-width:190px}.intro-aside p{font-size:11px;line-height:1.7}.intro-aside .small{font-size:9px}h1{font-size:38px}.eyebrow{font-size:8px;letter-spacing:1px}.booth-layout{grid-template-columns:1fr;gap:20px}.television{grid-template-columns:minmax(0,1fr) 65px;padding:16px 13px 0}.tv-screen{border-radius:27px}.screen-prompt{font-size:18px}.screen-top{font-size:9px}.screen-bottom{font-size:7px}.receipt-column{max-width:340px;width:100%;margin:0 auto 25px;border-top:1px solid var(--line);padding-top:24px}.receipt-paper{max-width:250px;margin-left:auto;margin-right:auto}.printer-slot{max-width:270px;margin-left:auto;margin-right:auto}.receipt-column>.small{font-size:11px}.under-row{font-size:8px;flex-direction:column;gap:8px}.page-heading{padding:30px 0 25px;align-items:flex-start;flex-direction:column}.admin-grid{grid-template-columns:1fr}.wide{grid-column:auto}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-row{padding:18px 0;gap:20px 0;grid-template-columns:repeat(2,1fr)}.stats-row>div:nth-child(2){border:0}.stats-row span{font-size:27px}footer{padding:18px 20px;flex-direction:column;gap:7px}.state-title{font-size:32px}.state-title.countdown{font-size:85px}}@media(max-width:480px){.site-header nav{flex-basis:100%;justify-content:space-between;margin:0 -7px}.section-intro{display:block}.intro-aside{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px}.intro-aside p{margin:0;max-width:200px}.intro-aside .small{white-space:nowrap;font-size:8px}.separator{margin:0 4px}.television{padding:12px 9px 0;grid-template-columns:minmax(0,1fr) 38px;gap:8px;border-radius:12px}.tv-bezel{padding:6px;border-radius:22px}.tv-screen{border-radius:17px}.tv-hw-label{font-size:13px}.tv-hw-label small{font-size:5px;letter-spacing:.2px}.dial{width:29px;height:29px;border-width:2px;margin-top:13px}.dial i{height:17px;width:4px}.small-dial{width:24px;height:24px;margin-top:9px;margin-bottom:8px}.small-dial i{height:13px}.tv-hardware>small{font-size:5px;letter-spacing:0}.speaker{width:26px;min-height:22px;margin:3px 0 9px}.tv-bottom{font-size:5px;margin:0;padding:0 2px 10px;gap:8px}.tv-bottom span:first-child{letter-spacing:1.5px}.screen-top{font-size:7px}.screen-bottom{font-size:5px;letter-spacing:0}.screen-prompt{font-size:13px;letter-spacing:1px;padding:5px}.idle-overlay p{font-size:8px;margin-top:4px}.guest-actions{gap:8px;margin-top:18px}.guest-actions .btn{font-size:12px;padding:10px 14px}.control-strip{gap:12px}.control-strip span{flex-basis:100%;text-align:center}.workflow{gap:6px;margin-top:18px;padding-bottom:5px}.workflow>div{gap:6px}.workflow span{font-size:10px}.workflow b{font-size:9px;padding:3px 5px}.rec-bar{font-size:10px;padding-top:16%}.wave-block{top:39%}.wave-block canvas{height:42px}.wave-block p{font-size:10px;letter-spacing:1px}.wave-block small{font-size:8px}.state-overlay{padding:17px}.state-kicker{font-size:8px;margin-bottom:10px}.state-title{font-size:25px}.state-title.countdown{font-size:60px}.state-overlay p{font-size:10px;margin-top:12px}.form-row{grid-template-columns:1fr;gap:0}.library-grid{grid-template-columns:1fr}.admin-card{padding:22px 18px}.gates{gap:24px 18px}.gates strong{font-size:12px}.gates p{font-size:11px}dialog{padding:28px 22px}dialog h2{font-size:30px}.button-row .btn{font-size:11px;padding:11px 13px}.kiosk main{padding:12px}.kiosk .screen-prompt{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
 .admin-grid{align-items:start}.kiosk .television{max-width:min(980px,calc((100dvh - 200px)*1.3333 + 150px))}.kiosk .tv-screen{max-height:none}
@@ -1018,7 +1018,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
 </head>
 <body class="kiosk" data-capture-state="idle" data-screen-style="heritage">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="phoneIcon" viewBox="0 0 24 24"><path d="M5 3 2 6c0 7 9 16 16 16l3-3-5-5-3 2c-3-1-5-3-6-6l2-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol><symbol id="tapeIcon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="8" width="14" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="11" r="1.4"/><circle cx="16" cy="11" r="1.4"/><path d="m6 20 2-4h8l2 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></svg>
-<header class="site-header"><a class="brand" href="#booth" aria-label="Luce Studio home">luce<span>STUDIO / MEMORY MACHINES</span></a><nav aria-label="Prototype sections"><button class="nav active" data-view="booth">The booth</button><button class="nav" data-view="library">Tape library <span id="countBadge">0</span></button><button class="nav" data-view="admin">Control room</button><button class="nav" data-view="show">Live show preview</button></nav><div class="build-tag">INTERACTIVE PROTOTYPE<span>v0.9.10 / NOT EVENT-READY</span></div></header>
+<header class="site-header"><a class="brand" href="#booth" aria-label="Luce Studio home">luce<span>STUDIO / MEMORY MACHINES</span></a><nav aria-label="Prototype sections"><button class="nav active" data-view="booth">The booth</button><button class="nav" data-view="library">Tape library <span id="countBadge">0</span></button><button class="nav" data-view="admin">Control room</button><button class="nav" data-view="show">Live show preview</button></nav><div class="build-tag">INTERACTIVE PROTOTYPE<span>v1.0.0-rc.1 / NOT EVENT-READY</span></div></header>
 <div class="notice"><span class="dot amber"></span><span id="globalNotice">Demo mode. Camera is off. Printing and cloud are not connected.</span><button id="aboutBtn">What works?</button></div>
 <main>
 <section id="view-booth" class="view active">
@@ -1052,7 +1052,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
   <div class="panel-hint" id="panelHint">撓一次就得</div>
   <div class="panel-lamps" aria-hidden="true"><span data-lamp="idle"><i></i>READY</span><span data-lamp="recording"><i></i>REC</span><span data-lamp="saving"><i></i>SAVE</span></div>
   <div class="speaker" aria-hidden="true"></div>
-  <div class="panel-footer"><span id="panelBoundary">DEMO / CAMERA OFF</span><button id="staffEntry" class="staff-entry" title="Tap five times for Control room" aria-label="Version v0.9.10. Tap five times for staff settings">v0.9.10 / PREVIEW</button></div>
+  <div class="panel-footer"><span id="panelBoundary">DEMO / CAMERA OFF</span><button id="staffEntry" class="staff-entry" title="Tap five times for Control room" aria-label="Version v1.0.0-rc.1. Tap five times for staff settings">v1.0.0-rc.1 / PREVIEW</button></div>
 </aside><div class="antique-feet" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 <div class="control-strip"><button id="cameraBtn">Enable camera + microphone</button><button id="kioskBtn">Kiosk preview</button><span id="inputHint">Keyboard: [ lift / ] replace</span></div>
 <p class="privacy-line" id="privacyNoticeCompact" hidden>私人影片僅透過專屬 QR 提供 · PRIVATE QR DELIVERY</p>
@@ -1063,9 +1063,9 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
 </aside></div>
 <div class="under-row"><span>DESIGNED TO FEEL SIMPLE. BUILT TO KEEP THE MOMENT.</span><span id="storageTag">Checking local storage...</span></div>
 </section>
-<section id="view-library" class="view" hidden><div class="page-heading"><div><div class="eyebrow">YOUR LOCAL COLLECTION</div><h1>The tape library.</h1><p>Same browser, same origin. Export real clips before clearing browser data.</p></div><button id="manifestBtn" class="btn secondary">Export manifest</button></div><div class="stats-row"><div><span id="realCount">0</span><p>Real recordings</p></div><div><span id="demoCount">0</span><p>Demo sessions</p></div><div><span id="localBytes">0 MB</span><p>Stored media</p></div><div><span>OFF</span><p>Cloud connection</p></div></div><div id="libraryGrid" class="library-grid"></div><div id="emptyLibrary" class="empty-state"><svg><use href="#tapeIcon"/></svg><h2>Every good story starts here.</h2><p data-i18n="empty"></p><button class="btn primary" data-view="booth">Back to the booth</button></div></section>
-<section id="view-admin" class="view" hidden><div class="page-heading"><div><div class="eyebrow">OPERATOR WORKSPACE / NO AUTHENTICATION IN PROTOTYPE</div><h1>The control room.</h1><p>Settings are local to this browser. This is not a public production Admin.</p></div><button class="btn secondary" data-view="booth">Back to booth</button></div>
-<section class="appearance-card admin-card" aria-labelledby="appearanceHeading">
+<section id="view-library" class="view" hidden><div class="page-heading"><div><div class="eyebrow">YOUR LOCAL COLLECTION</div><h1>The tape library.</h1><p>Same browser, same origin. Export real clips before clearing browser data.</p></div><button id="manifestBtn" class="btn secondary">Export manifest</button></div><div class="stats-row"><div><span id="realCount">0</span><p>Real recordings</p></div><div><span id="demoCount">0</span><p>Demo sessions</p></div><div><span id="localBytes">0 MB</span><p>Stored media</p></div><div><span>OFF</span><p>Cloud connection</p></div></div><div class="form-row"><label>Library scope<select id="opsLibraryFilter"><option value="active">Active event</option><option value="legacy">Legacy / unassigned</option><option value="all">All events (staff review)</option></select></label><label>Search title or message number<input id="opsLibrarySearch" type="search"></label><button class="btn secondary" id="opsMore">Show 60 more</button><button class="btn secondary" id="opsAssignLegacy">Assign exact legacy clip ID</button></div><div id="libraryGrid" class="library-grid"></div><div id="emptyLibrary" class="empty-state"><svg><use href="#tapeIcon"/></svg><h2>Every good story starts here.</h2><p data-i18n="empty"></p><button class="btn primary" data-view="booth">Back to the booth</button></div></section>
+<section id="view-admin" class="view" hidden><div class="page-heading"><div><div class="eyebrow">OPERATOR WORKSPACE / RC CONTROL ROOM</div><h1>The control room.</h1><p>Select an event, validate devices and storage, and verify client delivery before hand-off.</p></div><button class="btn secondary" data-view="booth">Back to booth</button></div>
+<section class="admin-card" id="opsCard"><div class="card-number">00 / EVENT CONTROL ROOM · RC</div><h2>Event readiness / 活動控制</h2><p id="opsOverview" role="status"></p><p id="opsModeNotice" class="small"></p><div class="button-row"><button type="button" class="btn primary" id="opsNewEvent">Create new local event</button><select id="opsEventSelect" aria-label="Saved local events"></select><button type="button" class="btn secondary" id="opsSwitchEvent">Switch event</button><button type="button" class="btn secondary" id="opsHealth">Check readiness</button></div><label class="check"><input type="checkbox" id="opsProduction"> Production: require real camera + microphone and storage</label><label class="check"><input type="checkbox" id="opsOffline"> Continue locally if cloud QR pool unavailable (no online QR)</label><div class="form-row"><label>Video aspect<select id="opsAspect"><option value="screen">Legacy CRT / screen</option><option value="4:3">Fixed 4:3</option><option value="16:9">Fixed 16:9</option></select></label><label>Standby FPS cap<select id="opsStandby"><option value="0">Follow capture FPS</option><option value="12">12 FPS</option><option value="8">8 FPS</option><option value="6">6 FPS</option></select></label></div><label>Performance preset (apply with Save)<select id="opsPreset"><option value="custom">Current / custom</option><option value="smooth">Smooth: 360p / 24 / standby 12</option><option value="balanced">Balanced: 360p / 20 / standby 8</option><option value="low">Low Power: 360p / 15 / standby 6</option></select></label><button class="btn primary" id="opsSave">Save operational profile</button><p class="small muted">24 FPS is a target, not measured encoded FPS. Use a new event and a new empty USB folder for each client. Legacy recordings require explicit assignment. Cloud expiry and local retention are separate.</p></section><section class="appearance-card admin-card" aria-labelledby="appearanceHeading">
 <div class="appearance-intro"><div><div class="card-number">DISPLAY / FIVE TV CABINETS</div><h2 id="appearanceHeading">Same booth. A different era.</h2><p>Choose the screen design in Admin. Guests still only press Start.</p></div><span id="currentStyleBadge" class="style-current">CURRENT / HERITAGE TV</span></div>
 <form id="screenStyleForm">
 <div class="style-options">
@@ -1091,7 +1091,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
 <label>Moving snow / fine grain<output id="fx_grainValue"></output><input id="fx_grain" type="range" min="0" max="12" step="1"></label><label>Scanlines<output id="fx_scanValue"></output><input id="fx_scan" type="range" min="0" max="30" step="1"></label><label>Colour saturation<output id="fx_saturationValue"></output><input id="fx_saturation" type="range" min="0" max="125" step="1"></label><label>Warm yellow / olive tint<output id="fx_warmthValue"></output><input id="fx_warmth" type="range" min="0" max="100" step="1"></label><label>Analogue softness<output id="fx_softnessValue"></output><input id="fx_softness" type="range" min="0" max="100" step="1"></label><p class="small muted">Each look keeps its own settings. Neutral black &amp; white locks tint and saturation at zero. Snow is quieter while recording. No flashing or tracking tears.</p>
 <div class="button-row"><button type="button" id="resetLook" class="btn secondary">Reset this look (draft)</button><button type="submit" class="btn primary">Save camera look</button></div>
 <div class="button-row" style="margin-top:10px"><button type="button" id="effectsReturn" class="btn primary">Save look + return to booth</button><button type="button" id="discardLook" class="btn secondary">Discard look draft + return</button></div><p id="effectsSaveStatus" role="status" class="small"></p>
-</div></div></form><div class="admin-grid"><form id="settingsForm" class="admin-card"><div class="card-number">01 / EVENT & CAPTURE</div><h2>Set the scene.</h2><p class="small muted">Cloud-connected booths receive Event Master settings during idle; device hardware remains local.</p><label>Event title<input id="eventTitle" maxlength="60" required value="ALEX & SAM"></label><div class="form-row"><label>Event date<input type="date" id="eventDate" value="2026-12-20" required></label><label>Fixed recording duration<select id="duration"><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label></div><label>Start control<select id="trigger"><option value="both">Handset + touch</option><option value="handset">Handset only</option><option value="touch">Touch only</option></select></label><label>Receipt layout<select id="receiptMode"><option value="both">Pixel photo + demo QR</option><option value="qr">Demo QR only</option><option value="photo">Pixel photo only</option></select></label><div class="form-row"><label>Countdown<select id="countdownSetting"><option value="3">3 seconds</option><option value="0">No countdown</option></select></label><label>After confirmed print: thank-you time<select id="returnSeconds"><option value="0">0 seconds / return immediately</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select></label></div><p class="small muted">Fixed-time flow: no guest Stop, playback, approval or retake screen.</p><div hidden class="legacy-treatment"><label>Retro treatment<select id="preset"><option value="warm">Warm VHS</option><option value="soft">Soft analogue</option><option value="mono">Black & white television</option></select></label><label>Grain <output id="grainValue">4%</output><input id="grain" type="range" min="0" max="15" value="4"></label></div><label class="check"><input type="checkbox" id="mirror" checked> Mirror preview only (not the saved video)</label><label class="check"><input type="checkbox" id="osd" checked> Burn device-local date/time into video</label><details class="advanced-guest-settings"><summary>Guest TV display text / 客人畫面文字 + Android render performance</summary><div class="form-row"><label>TV Maker / 品牌<input id="panelMakerInput" maxlength="32" value="LUCE STUDIO"></label><label>TV Product / 主標題<input id="panelProductInput" maxlength="22" value="RETROVISION"></label></div><div class="form-row"><label>TV Subtitle / 副標題<input id="panelSubtitleInput" maxlength="55" value="VIDEO GUESTBOOK / RV-04"></label><label>Channel / 頻道<input id="panelChannelInput" maxlength="2" inputmode="numeric" pattern="[0-9]{1,2}" value="03"></label></div><p class="small muted">These four presentation fields sync from Cloud Event Master when paired; the text automatically wraps inside the control panel.</p><div class="form-row"><label>Target recording FPS / 錄影目標幀率<select id="renderMaxFpsInput"><option value="8">8 FPS (slow hardware)</option><option value="10">10 FPS</option><option value="12">12 FPS</option><option value="15">15 FPS</option><option value="18">18 FPS</option><option value="20">20 FPS</option><option value="24" selected>24 FPS (default)</option><option value="30">30 FPS (faster hardware)</option><option value="auto">Auto (up to 30)</option></select></label><label>Recorded video resolution / 錄影解像度<select id="renderHeightInput"><option value="360" selected>360p (default / smooth)</option><option value="540">540p (detail)</option><option value="720">720p (quality / more load)</option></select></label></div><label class="check"><input type="checkbox" id="guestScreenInfoInput"> Show compact private QR notice on guest display / 顯示簡短私隱提示</label><p class="small muted">Default output: 360 pixel height, 24 FPS target. Aspect follows the visible CRT screen, so 360p does not always mean 640×360. Rendering and Canvas MediaRecorder both request the selected target FPS; observed/encoded rates can be lower due to device load. Re-apply the camera after a resolution/FPS change for a new sensor request. This local device setting never comes from cloud.</p></details><button class="btn primary" type="submit">Save settings</button><p class="small muted">Changes apply to the next session. Current recordings cannot be reconfigured.</p></form>
+</div></div></form><div class="admin-grid"><form id="settingsForm" class="admin-card"><div class="card-number">01 / EVENT & CAPTURE</div><h2>Set the scene.</h2><p class="small muted">Cloud-connected booths receive Event Master settings during idle; device hardware remains local.</p><label>Event title<input id="eventTitle" maxlength="60" required value="ALEX & SAM"></label><div class="form-row"><label>Event date<input type="date" id="eventDate" value="2026-12-20" required></label><label>Fixed recording duration<select id="duration"><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label></div><label>Start control<select id="trigger"><option value="both">Handset + touch</option><option value="handset">Handset only</option><option value="touch">Touch only</option></select></label><label>Receipt layout<select id="receiptMode"><option value="both">Pixel photo + demo QR</option><option value="qr">Demo QR only</option><option value="photo">Pixel photo only</option></select></label><div class="form-row"><label>Countdown<select id="countdownSetting"><option value="3">3 seconds</option><option value="0">No countdown</option></select></label><label>After confirmed print: thank-you time<select id="returnSeconds"><option value="0">0 seconds / return immediately</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select></label></div><p class="small muted">Fixed-time flow: no guest Stop, playback, approval or retake screen.</p><div hidden class="legacy-treatment"><label>Retro treatment<select id="preset"><option value="warm">Warm VHS</option><option value="soft">Soft analogue</option><option value="mono">Black & white television</option></select></label><label>Grain <output id="grainValue">4%</output><input id="grain" type="range" min="0" max="15" value="4"></label></div><label class="check"><input type="checkbox" id="mirror" checked> Mirror preview only (not the saved video)</label><label class="check"><input type="checkbox" id="osd" checked> Burn device-local date/time into video</label><details class="advanced-guest-settings"><summary>Guest TV display text / 客人畫面文字 + Android render performance</summary><div class="form-row"><label>TV Maker / 品牌<input id="panelMakerInput" maxlength="32" value="LUCE STUDIO"></label><label>TV Product / 主標題<input id="panelProductInput" maxlength="22" value="RETROVISION"></label></div><div class="form-row"><label>TV Subtitle / 副標題<input id="panelSubtitleInput" maxlength="55" value="VIDEO GUESTBOOK / RV-04"></label><label>Channel / 頻道<input id="panelChannelInput" maxlength="2" inputmode="numeric" pattern="[0-9]{1,2}" value="03"></label></div><p class="small muted">These four presentation fields sync from Cloud Event Master when paired; the text automatically wraps inside the control panel.</p><div class="form-row"><label>Target recording FPS / 錄影目標幀率<select id="renderMaxFpsInput"><option value="8">8 FPS (slow hardware)</option><option value="10">10 FPS</option><option value="12">12 FPS</option><option value="15">15 FPS</option><option value="18">18 FPS</option><option value="20">20 FPS</option><option value="24" selected>24 FPS (default)</option><option value="30">30 FPS (faster hardware)</option><option value="auto">Auto (up to 30)</option></select></label><label>Recorded video resolution / 錄影解像度<select id="renderHeightInput"><option value="360" selected>360p (default / smooth)</option><option value="540">540p (detail)</option><option value="720">720p (quality / more load)</option></select></label></div><label class="check"><input type="checkbox" id="guestScreenInfoInput"> Show compact private QR notice on guest display / 顯示簡短私隱提示</label><p class="small muted">Default output: 360 pixel height, 24 FPS target. Select fixed 4:3 or 16:9 in Event Control Room, or retain legacy CRT framing. Rendering and Canvas MediaRecorder both request the selected target FPS; observed/encoded rates can be lower due to device load. Re-apply the camera after a resolution/FPS change for a new sensor request. This local device setting never comes from cloud.</p></details><button class="btn primary" type="submit">Save settings</button><p class="small muted">Changes apply to the next session. Current recordings cannot be reconfigured.</p></form>
 <div class="admin-stack"><div class="admin-card"><div class="card-number">02 / DEVICE CHECK</div><h2>Know what is connected.</h2><div id="diagnostics" class="diagnostics"></div><div class="form-row"><label>Camera<select id="cameraSelect"><option value="">System default</option></select></label><label>Microphone<select id="micSelect"><option value="">System default</option></select></label></div>
 <label>Default camera direction (when no specific camera is selected)<select id="cameraDirection"><option value="user">Front / selfie camera</option><option value="environment">Rear / back camera</option><option value="auto">Android system default</option></select></label>
 <div class="button-row"><button type="button" id="deviceRefresh" class="btn secondary">Refresh device list</button><button type="button" id="testCameraOnly" class="btn secondary">Quick camera test</button><button type="button" id="testMicOnly" class="btn secondary">Quick microphone test</button></div>
@@ -1127,7 +1127,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
  <label for="cloudBundle">Device setup bundle (secret; do not publish)</label><textarea id="cloudBundle" rows="4" autocomplete="off" spellcheck="false" placeholder='Paste the JSON from Cloud Admin here'></textarea>
  <p id="cloudMasterNotice" class="small mono" role="status">Cloud event settings sync while idle; camera and printer hardware remain local.</p>
  <div class="button-row"><button id="cloudConnect" class="btn primary" type="button">Verify + connect cloud</button><button id="cloudSyncEvent" class="btn secondary" type="button">Sync event settings now</button><button id="cloudRefill" class="btn secondary" type="button">Refill QR reserve</button><button id="cloudRetry" class="btn secondary" type="button">Retry / sync now</button><button id="cloudDisable" class="btn secondary" type="button">Local-only for new recordings</button></div>
- <p id="cloudStatus" class="small mono" role="status">Cloud is off. Existing recordings are not automatically uploaded.</p>
+ <button id="cloudAttachOffline" class="btn secondary" type="button">Issue link for a saved offline clip (exact ID)</button><p class="small muted">Only active-event, real, verified clips without a link qualify. Select the clip ID from the staff manifest; no automatic QR assignment.</p><p id="cloudStatus" class="small mono" role="status">Cloud is off. Existing recordings are not automatically uploaded.</p>
  <div id="cloudQueue" class="cloud-queue"></div>
  <p class="small muted">Your receipt link can manage and delete that recording. Keep it private. Hide keeps the private video; Delete revokes cloud access and waits for the booth to reconnect before confirming local cleanup. Projector broadcasting and physical printing are not connected.</p>
  <p class="small muted">Changing event does not move old clips. Old upload jobs keep their original event and credential. Local-only affects NEW recordings only; existing cloud jobs still finish and receive deletion requests.</p>
@@ -1162,7 +1162,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
 <section class="admin-card wide backup-card" id="usbBackupCard">
  <div class="card-number">09 / LOCAL USB VIDEO BACKUP · ANDROID</div>
  <h2>Keep a second copy. Take the memories home.</h2>
- <p>本機影片繼續保留喺 RetroBooth。你可以喺 Android 揀一個 USB 手指入面嘅活動資料夾；完成錄影後，App 會喺閒置時自動複製影片，並逐段讀返 USB 檔案做 SHA-256 核對。</p>
+ <p>本機影片繼續保留喺 RetroBooth。你可以喺 Android 揀一個 USB 手指入面嘅活動資料夾；完成錄影後，App 會喺閒置時自動複製影片，並逐段讀返 USB 檔案做 SHA-256 核對；交付前另核對資料夾所有檔名。</p>
  <div class="backup-stats"><div><strong id="usbBackupVerified">0 / 0</strong><small>VERIFIED / TOTAL REAL CLIPS</small></div><div><strong id="usbBackupPending">0</strong><small>NOT VERIFIED FOR THIS FOLDER</small></div><div><strong id="usbBackupFailed">0</strong><small>ERRORS NEED ATTENTION</small></div></div>
  <p id="usbBackupStatus" class="backup-status" role="status" aria-live="polite">Checking Android USB backup support…</p>
  <p id="usbBackupFolder" class="backup-folder" title="Android grants access to a selected folder, not the whole device.">No folder selected / 未選擇資料夾</p>
@@ -1175,9 +1175,9 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
    </label>
    <button id="usbBackupApplyScope" class="btn secondary" type="button" disabled>Review &amp; include earlier clips / 核對舊片</button>
   </div>
-  <p class="small muted">預設只備份揀資料夾後拍攝、而且活動名稱同日期相同嘅影片。活動尾先插 USB，可以揀活動開始時間並確認數量；舊活動片唔會自動被包括。每個活動請選不同資料夾。</p>
+  <p class="small muted">預設只備份揀資料夾後拍攝、而且唯一 Event ID 相同嘅影片。活動尾先插 USB，可以揀活動開始時間並確認數量；舊活動片唔會自動被包括。每個活動請選不同資料夾。</p>
  </div>
- <div class="button-row"><button id="usbBackupChoose" class="btn primary" type="button">Choose USB / Folder 選擇資料夾</button><button id="usbBackupToggle" class="btn secondary" type="button" disabled>Pause automatic backup</button><button id="usbBackupRefresh" class="btn secondary" type="button">Check USB status</button></div>
+ <div class="button-row"><button id="usbBackupChoose" class="btn primary" type="button">Choose USB / Folder 選擇資料夾</button><button id="usbBackupToggle" class="btn secondary" type="button" disabled>Pause automatic backup</button><button id="usbBackupProbe" class="btn secondary" type="button">Test folder write / read / rename</button><button id="usbBackupRefresh" class="btn secondary" type="button">Check USB status</button></div>
  <div class="button-row"><button id="usbBackupCopy" class="btn primary" type="button">Copy pending clips / 補備份</button><button id="usbBackupVerify" class="btn secondary" type="button">Verify all before hand-off / 交 USB 前核對</button><button id="usbBackupForget" class="btn secondary" type="button">Forget selected folder</button></div>
  <progress id="usbBackupProgress" class="backup-progress" max="100" value="0" hidden></progress>
  <p id="usbBackupProgressLabel" class="small mono" role="status" aria-live="polite">Idle / 等候</p>
@@ -1223,7 +1223,7 @@ body[data-screen-style=heritage] .delivery-overlay{background:radial-gradient(el
 </section>
 
 </main>
-<footer><span>LOVE, ON TAPE. <span class="footer-dot">/</span> LUCE STUDIO</span><span>v0.9.10-alpha.1 · 28 NOV 2026</span><button id="exitKiosk" hidden>Exit kiosk preview</button></footer>
+<footer><span>LOVE, ON TAPE. <span class="footer-dot">/</span> LUCE STUDIO</span><span>v1.0.0-rc.1 · 28 NOV 2026</span><button id="exitKiosk" hidden>Exit kiosk preview</button></footer>
 
 <div id="toast" class="toast" role="status" hidden></div>
 <dialog id="aboutDialog"><button class="dialog-close" data-close="aboutDialog" aria-label="Close">×</button><div class="eyebrow">PROTOTYPE BOUNDARY</div><h2>Real interactions.<br>Honest boundaries.</h2><p><b>Working:</b> demo flow, optional camera and microphone, retro canvas recording, browser-local saved clips, Android opt-in SAF USB video backup, playback/export, pixel receipt composition, settings and failure scenarios.</p><p><b>Not connected:</b> Windows/browser printer hardware, physical handset, native crash-recoverable storage and remote projector. Android has an unverified secure-SPP ESC/POS photo + QR printing pilot. Local Control room is not authenticated; the separate Cloud Admin requires its secret key.</p><p>Demo sessions contain no guest video. Real recordings stay local unless Cloud Delivery is explicitly connected. Existing recordings are not silently enrolled. No analytics or external fonts are used.</p><p>For Android screen testing, serve the static package over HTTPS. Opening an HTML attachment inside a chat or Files preview may not execute the app.</p><button class="btn primary" data-close="aboutDialog">Explore the prototype</button></dialog>
@@ -2613,7 +2613,7 @@ module.exports = QRCode;
  }
  async function sha(blob){const b=await blob.arrayBuffer(),d=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,'0')).join('');}
  class Client {
-  constructor({store,list,change,purge,canRun,onStatus=()=>{},fetcher=globalThis.fetch}){Object.assign(this,{store,list,change,purge,canRun,onStatus,fetcher});this.connection=null;this.busy=false;this.refilling=false;this.lastSync=0;this.lastRefill=0;this.error='';this.poolCount=0;}
+  constructor({store,list,get,change,purge,canRun,onStatus=()=>{},fetcher=globalThis.fetch}){Object.assign(this,{store,list,get,change,purge,canRun,onStatus,fetcher});this.connection=null;this.busy=false;this.refilling=false;this.lastSync=0;this.lastRefill=0;this.error='';this.poolCount=0;}
   async init(){const raw=await this.store.getAux('cloud-connection');this.connection=raw?.enabled?config(raw):null;await this.poolStatus();}
   async call(c,path,opts={}){return request(c,path,{...opts,fetcher:this.fetcher});}
   async connect(raw){
@@ -2673,7 +2673,7 @@ module.exports = QRCode;
    if(!this.canRun())return;
    const result=await this.call(cfg,base+'/complete',{method:'POST'});
    if(!result.ready||result.sha256!==clip.sha256||result.size!==clip.blob.size)throw new Error('Cloud verification did not match the local file.');
-   await this.patch(clip.id,{status:'ready',attempts:0,retryAt:0,lastError:'',verifiedAt:Date.now()});
+   await this.patch(clip.id,{status:'ready',remoteAccess:'reachable',attempts:0,retryAt:0,lastError:'',verifiedAt:Date.now()});
   }
   async thumbnail(clip){
    const cc=clip.cloud;
@@ -2693,17 +2693,22 @@ module.exports = QRCode;
    const result=await this.call(config(cc.transport),'/api/device/clip/'+cc.id+'/status');
    if(result.id!==cc.id)throw new Error('Cloud clip identity mismatch.');
    if(result.status==='deleted'){
-    await this.purge(clip); // Must commit local tombstone before acknowledging.
+    if(result.deleteReason==='expired'){await this.change(clip.id,c=>({...c,guestPermission:'private',moderation:'pending',cloud:{...c.cloud,status:'expired',remoteAccess:'expired',lastCheck:Date.now(),deletionPending:false}}));return;}
+    if(!['guest_deleted','admin_deleted','device_deleted'].includes(result.deleteReason)){await this.patch(clip.id,{remoteAccess:'unknown_deleted',deletionPending:true,lastCheck:Date.now()});return;}
+    await this.purge(clip); // Explicit erasure only; commit before ack.
     await this.call(cc.transport,'/api/device/clip/'+cc.id+'/ack-delete',{method:'POST'});
     return;
    }
-   await this.change(clip.id,c=>({...c,guestPermission:result.permission,moderation:result.moderation,cloud:{...c.cloud,lastCheck:Date.now(),serverRevision:result.revision}}));
+   await this.change(clip.id,c=>({...c,guestPermission:result.permission,moderation:result.moderation,cloud:{...c.cloud,lastCheck:Date.now(),serverRevision:result.revision,remoteAccess:'reachable',deletionPending:false,lastError:''}}));
   }
   async tick(){
    if(this.busy||!this.canRun())return;this.busy=true;
    try{
     const rows=await this.list();
-    for(const clip of rows){
+    const get=this.get||this.store.getClip?.bind(this.store)|| (async id=>(await this.list()).find(x=>x.id===id));
+    const jobs=rows.filter(x=>x.cloud&&(x.lifecycle==='deleted'?x.cloud.ackPending:((x.cloud.retryAt||0)<=Date.now())&&(x.cloud.status==='expired'?Date.now()-(x.cloud.lastCheck||0)>60000:x.cloud.status!=='ready'||!x.cloud.thumbnailUploaded||Date.now()-(x.cloud.lastCheck||0)>15000)));
+    const offset=(this.cursor||0)%Math.max(1,jobs.length);const batch=jobs.slice(offset).concat(jobs.slice(0,offset)).slice(0,8);this.cursor=offset+batch.length;
+    for(const clip of batch){
      if(!this.canRun())return;
      if(!clip.cloud)continue;
      if(clip.lifecycle==='deleted'){
@@ -2713,10 +2718,10 @@ module.exports = QRCode;
      if((clip.cloud.retryAt||0)>Date.now())continue;
      try{
       if(Date.now()-(clip.cloud.lastCheck||0)>15000)await this.sync(clip);
-      const latest=(await this.list()).find(x=>x.id===clip.id);
-      if(!latest||latest.lifecycle==='deleted')continue;
+      const latest=await get(clip.id);
+      if(!latest||latest.lifecycle==='deleted'||latest.cloud.deletionPending||latest.cloud.status==='expired')continue;
       if(latest.cloud.status!=='ready')await this.upload(latest);
-      const forThumbnail=(await this.list()).find(x=>x.id===clip.id);
+      const forThumbnail=await get(clip.id);
       if(forThumbnail?.cloud?.status==='ready' && (forThumbnail.cloud.thumbnailRetryAt||0)<=Date.now()){
        try{await this.thumbnail(forThumbnail);}catch(e){
         await this.patch(clip.id,{thumbnailRetryAt:Date.now()+60000,thumbnailError:e.message});
@@ -2725,7 +2730,7 @@ module.exports = QRCode;
       this.error='';
      }catch(e){
       this.error=e.message;const n=(clip.cloud.attempts||0)+1,delay=[5000,15000,60000,300000][Math.min(n-1,3)];
-      if(e.status===410){await this.purge(clip);}else await this.patch(clip.id,{status:'waiting',attempts:n,retryAt:Date.now()+delay,lastError:e.message});
+      await this.patch(clip.id,{status:clip.cloud.status==='ready'?'ready':clip.cloud.status==='expired'?'expired':'waiting',remoteAccess:e.status===410?'unknown_deleted':'unreachable',...(e.status===410?{deletionPending:true}:{}),attempts:n,retryAt:Date.now()+delay,lastError:e.message});
      }
     }
     if(this.connection&&this.poolCount<6&&Date.now()-this.lastRefill>30000&&this.canRun()){try{await this.refill();}catch{}}
@@ -2752,7 +2757,7 @@ module.exports = QRCode;
   return design;
  }
  function guestTicket(clip,parent=''){
-  if(!clip||clip.kind!=='real'||clip.lifecycle==='deleted'||clip.interrupted||clip.validation?.status!=='metadata_readable'||!clip.cloud||clip.settings?.receipt==='photo')throw new Error('Select a saved, non-deleted cloud recording with a QR receipt.');
+  if(!clip||clip.kind!=='real'||clip.lifecycle==='deleted'||clip.interrupted||clip.validation?.status!=='metadata_readable'||!clip.cloud||clip.cloud.deletionPending||clip.cloud.status==='expired'||clip.settings?.receipt==='photo')throw new Error('Select a saved, non-deleted cloud recording with a QR receipt.');
   const payload=root.RetroCloud.guestURL(clip.cloud),snapshot=clip.deliverySnapshot;
   if(!snapshot?.online||!snapshot.containsQR||snapshot.clipId!==clip.id||snapshot.payload!==payload||!/^[a-f0-9]{32}$/.test(clip.id))throw new Error('The frozen QR does not match this saved recording.');
   const u=new URL(payload);
@@ -2823,6 +2828,9 @@ module.exports = QRCode;
   }
   newId(){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');}
   status(){return this.command('status');}
+  capture(active){return this.command('capture',{active},null,5000);}
+  probe(){return this.command('probe',{},null,60000);}
+  inventory(){return this.command('inventory',{},null,60000);}
   select(){return this.command('select',{},null,600000);}
   enable(){return this.command('enable');}
   pause(){return this.command('pause');}
@@ -2850,6 +2858,7 @@ module.exports = QRCode;
      const result=await this.command('chunk',{index,base64:btoa(chars)},id,60000);
      if(index%4===0||offset+bytes.length>=meta.size)onProgress(result.bytes,meta.size);
     }
+    if(!canContinue())throw new Error('USB copy postponed until booth is idle.');
     const outcome=await this.command('finish',{},id,180000);
     if(!outcome.verified||outcome.bytes!==meta.size)throw new Error('Native USB copy was not independently verified.');
     return {bytes:outcome.bytes,verified:true,name:outcome.name};
@@ -2868,7 +2877,7 @@ module.exports = QRCode;
  root.RetroBackup=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
-</script><script>/* RetroBooth v0.9.10-alpha.1. Pure, independently testable domain helpers. */
+</script><script>/* RetroBooth v1.0.0-rc.1. Pure, independently testable domain helpers. */
 (function (root) {
   'use strict';
   const E=root.RetroEffects || require('./effects.js');
@@ -2894,6 +2903,12 @@ module.exports = QRCode;
     return {
       ...E.safe(raw),
       ...D.safe(raw),
+      eventId: typeof raw.eventId==='string' && /^(?:[a-f0-9]{32}|cloud:https?:\/\/[^|\s]{1,240}\|[a-f0-9]{32})$/.test(raw.eventId)?raw.eventId:'',
+      production: raw.production===true,
+      eventConfirmed: raw.eventConfirmed===true,
+      offlineCapture: raw.offlineCapture===true,
+      outputAspect: ['screen','4:3','16:9'].includes(raw.outputAspect)?raw.outputAspect:'screen',
+      standbyFps: [6,8,12].includes(Number(raw.standbyFps))?Number(raw.standbyFps):0,
       title: String(raw.title || 'ALEX & SAM').trim().slice(0, 60) || 'ALEX & SAM',
       date: /^\d{4}-\d{2}-\d{2}$/.test(raw.date || '') ? raw.date : '2026-12-20',
       duration: [10,30,60].includes(Number(raw.duration)) ? Number(raw.duration) : 10,
@@ -2945,13 +2960,20 @@ module.exports = QRCode;
     return 'RETROBOOTH:LOCAL-PROTOTYPE:NO-ONLINE-VIDEO:' + id;
   }
   function discardShort(durationMs, interrupted) {return durationMs < 2000 && !interrupted;}
+  function sameEvent(clip,eventId) {return !!eventId && clip?.eventId===eventId && clip?.cloud?.deletionPending!==true;}
+  function safeManifest(clip) {
+    return {id:clip.id,seq:clip.seq,eventId:clip.eventId||null,createdAt:clip.createdAt,kind:clip.kind,
+      durationMs:clip.durationMs,mime:clip.mime,sizeBytes:clip.sizeBytes,sha256:clip.sha256||null,
+      width:clip.validation?.width||null,height:clip.validation?.height||null,validation:clip.validation?.status||null,
+      interrupted:!!clip.interrupted,quarantined:!!clip.cloud?.deletionPending,renderFps:Number.isFinite(clip.captureMetrics?.renderFps)?clip.captureMetrics.renderFps:null,finalizeMs:Number.isFinite(clip.captureMetrics?.finalizeMs)?clip.captureMetrics.finalizeMs:null};
+  }
   function publicEligible(clip, settings, now = Date.now()) {
     return Boolean(settings.showEnabled && clip && clip.lifecycle !== 'deleted' &&
       clip.guestPermission === 'allow' && clip.moderation === 'approved' &&
       Number.isFinite(clip.showAfter) && now >= clip.showAfter && !clip.interrupted &&
       (clip.kind === 'demo' || clip.validation?.status === 'metadata_readable'));
   }
-  const api = {edges, transition, randomId, safeSettings, timeLabel, chooseMime, extension, cropRect, qrPayload, discardShort, publicEligible};
+  const api = {edges, transition, randomId, safeSettings, timeLabel, chooseMime, extension, cropRect, qrPayload, discardShort, publicEligible, sameEvent, safeManifest};
   root.RetroCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window === 'undefined' ? globalThis : window);
@@ -3082,7 +3104,7 @@ module.exports = QRCode;
    this.glCanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=null;this.mode='Canvas 2D (GPU context lost)';this.backendWarning='GPU lost; CPU fallback active.';});
    this.setAspect(13/9);
    this.loop=t=>{if(!this.running)return;requestAnimationFrame(this.loop);if(!this.active||document.hidden)return;
-    const wanted=Number(this.settings.renderMaxFps);const interval=1000/(Number.isFinite(wanted)&&wanted>0?wanted:(this.recording?30:24));
+    const wanted=!this.recording&&this.settings.standbyFps?Math.min(Number(this.settings.renderMaxFps)||30,this.settings.standbyFps):Number(this.settings.renderMaxFps);const interval=1000/(Number.isFinite(wanted)&&wanted>0?wanted:(this.recording?30:24));
     // Deadline cadence: on 60Hz displays 24 FPS alternates 2/3 vsyncs (not 20 FPS).
     // Drop overdue frames after tab suspension; never draw a catch-up burst.
     if(!this.nextFrameAt||t-this.nextFrameAt>interval*2)this.nextFrameAt=t;
@@ -3397,7 +3419,7 @@ return {Ring,safe};
     try {const saved=await store.getSettings();if(saved?.value){
       settings=C.safeSettings(saved.value);
       // Upgrade a previous uncustomized Auto/720 profile to the new 24/360 default.
-      // Preserve every other saved operator profile, even on first v0.9.10 launch.
+      // Preserve every other saved operator profile, even on first v1.0.0-rc.1 launch.
       const migrated=await store.getAux('v099-performance-profile-checked');
       if(!migrated){
         if(String(saved.value.renderMaxFps)==='auto'&&Number(saved.value.renderHeight)===720){
@@ -3410,9 +3432,10 @@ return {Ring,safe};
     clips=(await store.list()).filter(c=>c.lifecycle!=='deleted');nextSequence=Math.max(clips.reduce((n,c)=>Math.max(n,c.seq+1),1),typeof store.getSequence==='function'?(await store.getSequence())?.next||1:1);}
     catch(e){toast('Stored data could not be loaded: '+e.message);}
   }
+  if(!settings.eventId){settings=C.safeSettings({...settings,eventId:C.randomId(),production:!!window.RetroStaffNative?.postMessage});if(store.available)try{await store.setSettings(settings);}catch(e){store.available=false;}}
   let state='idle', mode='demo', offHook=false, session=0, stream=null, cameraInput=null, microphoneInput=null, recorder=null, recordStream=null;
   let audioContext=null, analyser=null, audioNode=null, elapsed=0, started=0, interval=null;
-  let pending=null, recordParts=[], stopPromise=null, sessionSettings=null, sessionId='', snapshots=[], snapIndex=0, ticketSnapshot=null, ticketPhotoMoment='';
+  let recordingFrames=0, pending=null, recordParts=[], stopPromise=null, sessionSettings=null, sessionId='', snapshots=[], snapIndex=0, ticketSnapshot=null, ticketPhotoMoment='';
   let selectedClip=null, lastReceipt=null, playbackURL=null, currentView='booth', wakeLock=null, cameraBusy=false;
   let settingsSaving=false;
   let thankTime=0, stopInFlight=false, tabAllowed=true, ready=false;
@@ -3432,27 +3455,30 @@ return {Ring,safe};
   function log(name,detail={}) {diagnosticRing.add(name,detail);try{localStorage.setItem(diagStorageKey,JSON.stringify(diagnosticRing.snapshot().slice(-250)));}catch{}if(currentView==='admin')updateDiagnosticPreview();}
   function updateDiagnosticPreview(){const node=$('diagnosticRecent');if(!node)return;const entries=diagnosticRing.snapshot().slice(-12);node.textContent=entries.map(e=>e.at.slice(11,19)+' '+e.name+' '+JSON.stringify(e.detail)).join('\n')||'No events recorded yet.';}
   function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,5500);}
-  function download(blob,name){if(window.RetroNative?.postMessage){exportToAndroid(blob,name).catch(e=>toast('Export failed: '+e.message));return;}const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+  function download(blob,name){if(staffRequired()&&!staffUnlocked()){toast('Staff PIN required for export.');return;}if(window.RetroNative?.postMessage){exportToAndroid(blob,name).catch(e=>toast('Export failed: '+e.message));return;}const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
   function textDownload(data,name){download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name);}
   function busy(){return state!=='idle';}
   function go(view){
     if(!['booth','library','admin','guest','show'].includes(view))return;
+    if(['admin','library'].includes(view)&&staffRequired()&&!staffUnlocked()){void staffUnlock(view);return;}
+    if(view==='guest'&&staffRequired()&&!staffUnlocked()){toast('Private local library requires Staff access.');return;}
     if(printerActionBusy){toast('Finish the printer operation first.');return;}
     if(busy() && view!=='booth'){toast('Finish or recover the current session first.');return;}
     if(document.body.classList.contains('kiosk') && view!=='booth')exitKiosk();
     if(currentView==='show'&&view!=='show')clearShow();
     if(currentView==='guest'&&view!=='guest')clearGuestMedia();
+    if(['booth','show'].includes(view)&&!['booth','show'].includes(currentView))staffLock();
     currentView=view;renderer.active=['booth','admin'].includes(view);renderer.effectsOverride=null;
     document.body.classList.toggle('kiosk',view==='booth');
     document.body.classList.toggle('show-surface',view==='show');
     document.body.classList.toggle('guest-surface',view==='guest');
     document.querySelectorAll('.view').forEach(el=>{const active=el.id==='view-'+view;el.hidden=!active;el.classList.toggle('active',active);});
     document.querySelectorAll('.nav').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
-    if(view==='library')renderLibrary();if(view==='admin'){usbPaint();syncForm();refreshDiagnostics();previewDesign();renderCloud();refreshPrinterClips();refreshPrinter();}
+    if(view==='library')renderLibrary();if(view==='admin'){paintOps();usbPaint();syncForm();refreshDiagnostics();previewDesign();renderCloud();refreshPrinterClips();refreshPrinter();}
     if(view==='show')reconcileShow();
     window.scrollTo(0,0);if(view==='booth')requestAnimationFrame(fitPicture);
   }
-  function setState(next){const old=state;state=C.transition(state,next);if(['idle','error'].includes(state))clearDelivery();log('state',{from:old,to:state});renderState();if(state==='idle')usbSchedule();else if(usbWakeTimer){clearTimeout(usbWakeTimer);usbWakeTimer=null;}if(currentView==='admin')usbPaint();}
+  function setState(next){const old=state;state=C.transition(state,next);if(usbClient)usbClient.capture(state!=='idle').catch(()=>{});if(['idle','error'].includes(state))clearDelivery();log('state',{from:old,to:state});renderState();if(state==='idle')usbSchedule();else if(usbWakeTimer){clearTimeout(usbWakeTimer);usbWakeTimer=null;}if(currentView==='admin')usbPaint();}
   function renderState(){
     applyScreenAppearance();
     $('screenState').textContent=labels[state];document.body.dataset.captureState=state;
@@ -3465,8 +3491,8 @@ return {Ring,safe};
       thankyou:[zh.thanks,offHook?zh.hold:'Your moment stays here. Returning to standby.'],error:[zh.attention,'Recording is blocked until the operator resolves this.']};
     if(messages[state]){ $('stateTitle').textContent=messages[state][0];$('stateSubtitle').textContent=messages[state][1]; }
     $('handsetBtn').querySelector('span').textContent=offHook?zh.hangup:zh.pickup;
-    $('handsetBtn').disabled=(settings.trigger==='touch' && !offHook)||state==='error';
-    $('touchBtn').hidden=false;$('touchBtn').disabled=state!=='idle'||settings.trigger==='handset'||cameraBusy||settingsSaving||printerActionBusy||cloudClaimBusy||!tabAllowed||mediaPartiallyReady();
+    $('handsetBtn').disabled=(settings.trigger==='touch' && !offHook)||state==='error'||(state==='idle'&&productionBlocked());
+    $('touchBtn').hidden=false;$('touchBtn').disabled=state!=='idle'||settings.trigger==='handset'||cameraBusy||settingsSaving||printerActionBusy||cloudClaimBusy||!tabAllowed||cloudEventSyncBusy||opsBusy||mediaPartiallyReady()||productionBlocked();
     $('stopBtn').hidden=true;
     $('touchBtn').hidden=false;
     $('touchBtn').className='panel-start';
@@ -3476,6 +3502,7 @@ return {Ring,safe};
     document.querySelector('[data-i18n="recordHint"]').textContent='\u8acb\u7559\u4f4e\u795d\u798f\uff0c\u6642\u9593\u5230\u6703\u81ea\u52d5\u5b8c\u6210';
     document.querySelector('[data-i18n="idleHint"]').textContent=settings.duration+' \u79d2\u9304\u5f71 \u00b7 \u81ea\u52d5\u5b8c\u6210 \u00b7 \u8acb\u53d6\u8d70\u7d00\u5ff5\u55ae';
     if(state==='idle'&&offHook&&settings.trigger!=='touch'){document.querySelector('[data-i18n="idle"]').textContent=zh.hold;document.querySelector('[data-i18n="idleHint"]').textContent='Replace the handset, then lift again for the next message.';}
+    if(state==='idle'&&productionBlocked()){document.querySelector('[data-i18n="idle"]').textContent='STAFF SETUP REQUIRED';document.querySelector('[data-i18n="idleHint"]').textContent='Check event, live camera + mic and storage in Control Room.';}
     $('screenEvent').textContent=settings.title;$('durationTag').textContent=settings.duration+' SEC';
     $('modeTag').textContent=mode==='real'?'CAMERA + MIC ON':mode==='preview'?'CAMERA PREVIEW ONLY':microphoneReady()?'MIC ON / NO CAMERA':'DEMO SIGNAL';$('signalLabel').textContent=cameraReady()?'CAMERA':microphoneReady()?'AUDIO':'DEMO';
     $('globalNotice').textContent=mode==='real'?(cloudClient?.connection?'Camera + microphone enabled. Local-first cloud delivery is configured. Physical printing is disconnected.':'Camera + microphone enabled. Local-only; no new cloud upload configured.'):mode==='preview'?'LIVE CAMERA PREVIEW ONLY. Microphone unavailable; guest Start is disabled until audio is ready.':microphoneReady()?'Microphone ready; select and apply a camera before recording. Guest Start is disabled.':'Demo mode. Camera is off. Printing and cloud are not connected.';
@@ -3486,7 +3513,7 @@ return {Ring,safe};
     $('countBadge').textContent=clips.length;
     $('storageTag').textContent=store.available?'BROWSER STORAGE / '+clips.length+' LOCAL SESSION'+(clips.length===1?'':'S'):'MEMORY ONLY / EXPORT BEFORE CLOSING';
     refreshPanel();renderDeliveryVisibility();
-    $('queueSummary').textContent=clips.filter(x=>x.simulation).map(x=>'#'+String(x.seq).padStart(3,'0')+' / upload: '+x.simulation.upload+' / receipt: '+x.simulation.print).join('\n')||'No simulated jobs yet.';
+    $('queueSummary').textContent=clips.filter(x=>x.simulation&&C.sameEvent(x,settings.eventId)).slice(-30).map(x=>'#'+String(x.seq).padStart(3,'0')+' / upload: '+x.simulation.upload+' / receipt: '+x.simulation.print).join('\n')||'No simulated jobs yet.';
   }
   async function ensureAudio(){
     try {const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
@@ -3691,16 +3718,19 @@ return {Ring,safe};
     if(origin==='touch'&&settings.trigger==='handset')return;
     if(origin==='handset'&&settings.trigger==='touch')return;
     if(mediaPartiallyReady()){toast('Camera-only / microphone-only is preview mode. Apply BOTH inputs before recording.');return;}
+    if(productionBlocked()){toast('Staff setup needed: select an event, apply live camera + mic, and check storage.');return;}
     fitPicture();
     if(!renderer.running){showError('Graphics renderer stopped. Reload after exporting any saved clips.');return;}
     if(mode==='real'&&!store.available){showError('Browser storage is unavailable. Real capture is blocked to avoid losing guest recordings.');return;}
     if(mode==='real'&&(!stream||stream.getTracks().some(t=>t.readyState!=='live'))){disableCamera();toast('Reconnect camera and microphone before recording.');return;}
     if(mode==='real'&&cloudClient?.connection&&!crypto.subtle){toast('Secure hashing is unavailable. Use HTTPS or localhost before enabling cloud recording.');return;}
+    if(mode==='real'){cloudClaimBusy=true;renderState();try{if(!(await storageHeadroom())){toast('Insufficient or unavailable local storage. Contact staff; originals will not be deleted.');return;}}finally{cloudClaimBusy=false;renderState();}}
+    if(state!=='idle'||cameraBusy||currentView!=='booth'||cloudClaimBusy||settingsSaving||cloudEventSyncBusy||opsBusy||productionBlocked())return;
     sessionId=C.randomId();sessionCloud=null;
     if(mode==='real'&&cloudClient?.connection){
       cloudClaimBusy=true;renderState();
-      try{sessionCloud=await cloudClient.claim(sessionId);}catch(e){toast(e.message);return;}finally{cloudClaimBusy=false;renderState();}
-      if(currentView!=='booth'||state!=='idle'||document.hidden)return;
+      try{sessionCloud=await cloudClient.claim(sessionId);}catch(e){if(!settings.offlineCapture){toast(e.message);return;}log('local_only_capture',{reason:'no usable cloud reservation'});}finally{cloudClaimBusy=false;renderState();}
+      if(currentView!=='booth'||state!=='idle'||document.hidden||productionBlocked())return;
     }
     session++;const run=session;sessionSettings=C.safeSettings(settings);sessionDeliveryScenario=$('deliveryScenario').value;
     pending=null;selectedClip=null;elapsed=0;snapshots=[];snapIndex=0;ticketSnapshot=null;ticketPhotoMoment='';stopInFlight=false;
@@ -3712,7 +3742,7 @@ return {Ring,safe};
     tone();await wait(320);if(run!==session||state!=='countdown')return;
     try{
       if(mode==='real'){if(!ticketSnapshot)captureTicketStill('REC START');beginRecorder();}
-      started=performance.now();setState('recording');renderer.recording=true;
+      started=performance.now();recordingFrames=renderer.frameCount;setState('recording');renderer.recording=true;
       $('audioWarning').textContent=mode==='demo'?zh.demo:zh.actual;
       recordTick();interval=setInterval(recordTick,70);
     }catch(e){cleanupRecorder();showError('Recording could not start: '+e.message);}
@@ -3763,7 +3793,7 @@ return {Ring,safe};
   function cleanupRecorder(){if(recordStream){recordStream.getTracks().forEach(t=>t.stop());recordStream=null;}recorder=null;recordParts=[];renderer.recording=false;}
   async function stopRecording(interrupted=false,reason=''){
     if(state!=='recording'||stopInFlight)return;
-    stopInFlight=true;clearInterval(interval);interval=null;elapsed=performance.now()-started;setState('saving');renderer.recording=false;
+    const saveStarted=performance.now();const renderFrames=Math.max(0,renderer.frameCount-recordingFrames);stopInFlight=true;clearInterval(interval);interval=null;elapsed=performance.now()-started;setState('saving');renderer.recording=false;
     let blob=null;
     try{
       if(mode==='real'){
@@ -3775,15 +3805,17 @@ return {Ring,safe};
         // Saving was never started; allow an explicit cancellation transition through receipt/thanks.
         setState('receipt');setState('thankyou');thankTime=0;setState('idle');toast('Less than 2 seconds: treated as accidental input. No clip saved.');return;
       }
+      const capturedAt=new Date().toISOString();
+      const seq=nextSequence++;
+      if(blob){pending={id:sessionId,seq,createdAt:capturedAt,eventId:sessionSettings.eventId,kind:'real',blob,mime:blob.type,sizeBytes:blob.size,settings:sessionSettings,title:sessionSettings.title,eventDate:sessionSettings.date,durationMs:Math.round(elapsed),cloud:sessionCloud,interrupted:true,interruptionReason:'Finalization incomplete; review required',lifecycle:'active',guestPermission:'private',moderation:'pending',showAfter:0,validation:{status:'metadata_unverified'},thumbnail:''};if(store.available)await store.setAux('finalized-capture-v1',{id:sessionId,seq,createdAt:capturedAt,blob,settings:sessionSettings,cloud:sessionCloud,durationMs:Math.round(elapsed),interrupted,reason});}
       if(!snapshots.length){const c=renderer.snapshot();snapshots.push({canvas:c,score:renderer.sharpness(c)});}
       snapshots.sort((a,b)=>b.score-a.score);const best=snapshots[0].canvas;
-      const seq=nextSequence++; // Never reuse a deleted display number in this session.
       let sha256=null;
       if(blob&&crypto.subtle){const hash=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());sha256=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');}
       const validation=blob?await inspectBlob(blob):{status:'demo_no_video'};
-      pending={id:sessionId,seq,createdAt:new Date().toISOString(),kind:blob?'real':'demo',durationMs:Math.round(elapsed),
+      pending={id:sessionId,seq,createdAt:capturedAt,eventId:sessionSettings.eventId,kind:blob?'real':'demo',durationMs:Math.round(elapsed),
         cloud:blob?sessionCloud:null,mime:blob?.type||null,sizeBytes:blob?.size||0,blob,sha256,validation,interrupted,interruptionReason:reason,
-        title:sessionSettings.title,eventDate:sessionSettings.date,settings:C.safeSettings(sessionSettings),captureLook:RetroEffects.resolve(sessionSettings),effectEngine:'shared-grade-v1',thumbnail:renderer.thumbnail(),
+        title:sessionSettings.title,eventDate:sessionSettings.date,settings:C.safeSettings(sessionSettings),captureMetrics:{renderFrames,renderFps:elapsed>0?Math.round(renderFrames*10000/elapsed)/10:null,targetFps:sessionSettings.renderMaxFps,outputHeight:sessionSettings.renderHeight,finalizeMs:Math.round(performance.now()-saveStarted)},captureLook:RetroEffects.resolve(sessionSettings),effectEngine:'shared-grade-v1',thumbnail:renderer.thumbnail(),
         rawSnapshot:best.toDataURL('image/jpeg',.85),ticketSnapshot,ticketPhotoMoment,uploadState:'not_configured',printState:'not_connected',
         lifecycle:'active',guestPermission:'private',moderation:'pending',showAfter:Date.now()+sessionSettings.showDelay*1000,privacyRevision:0,
         simulation:{upload:simulations.offline?'simulated_pending':'simulated_ready',print:simulations.failPrint?'simulated_pending':'simulated_complete'}};
@@ -3800,12 +3832,13 @@ return {Ring,safe};
   });}
   async function savePending(){
     if(!pending)throw new Error('No finalized recording is available to retry.');
+    if(pending.blob&&!pending.sha256&&crypto.subtle){pending.sha256=await RetroCloud.sha(pending.blob);pending.validation=await inspectBlob(pending.blob);}
     if(simulations.failSave){simulations.failSave=false;$('failSave').checked=false;throw new Error('Simulated local write failure. The finalized clip is still in memory; retry or export before closing.');}
     if(store.available)await store.saveClip(pending);
     else if(pending.kind==='real')throw new Error('No local browser storage. Export the in-memory clip now.');
-    const saved=pending;clips=clips.filter(x=>x.id!==saved.id);clips.push(saved);pending=null;
+    const saved=pending;recoveryBlocked=false;if(saved.kind==='real'&&store.available){try{await store.setAux('finalized-capture-v1',null);}catch(e){log('journal_cleanup_failed');}}clips=clips.filter(x=>x.id!==saved.id);clips.push(saved);pending=null;
     announceChange(saved.id);
-    log('local_save',{id:saved.id,bytes:saved.sizeBytes,kind:saved.kind,validation:saved.validation.status,persistent:store.available});
+    log('local_save',{id:saved.id,bytes:saved.sizeBytes,kind:saved.kind,validation:saved.validation.status,persistent:store.available,metrics:saved.captureMetrics||null});
     if(saved.kind==='real'){usbManualVerification=null;usbPaint();usbSchedule();}
     let receiptError='';
     try{await displayReceipt(saved);}catch(e){receiptError=e.message;lastReceipt=null;$('receiptDownload').disabled=true;const rc=$('receiptCanvas');rc.height=160;const ctx=rc.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,rc.width,rc.height);ctx.fillStyle='#111';ctx.font='18px monospace';ctx.textAlign='center';ctx.fillText('RECEIPT PREVIEW UNAVAILABLE',192,65);ctx.fillText('VIDEO RETAINED LOCALLY',192,100);log('receipt_preview_failed',{error:e.message});}
@@ -3866,10 +3899,11 @@ return {Ring,safe};
     $('diagnostics').replaceChildren(...rows.map(([name,value])=>{const div=document.createElement('div');div.className='diag-row';const a=document.createElement('span'),b=document.createElement('span');a.textContent=name;b.textContent=value;div.append(a,b);return div;}));
   }
   function renderLibrary(){
-    $('realCount').textContent=clips.filter(x=>x.kind==='real').length;$('demoCount').textContent=clips.filter(x=>x.kind==='demo').length;
-    $('localBytes').textContent=(clips.reduce((n,x)=>n+x.sizeBytes,0)/1048576).toFixed(1)+' MB';
-    $('emptyLibrary').hidden=clips.length>0;$('libraryGrid').replaceChildren();
-    [...clips].sort((a,b)=>b.seq-a.seq).forEach(clip=>{
+    const visible=libraryRows();
+    $('realCount').textContent=visible.filter(x=>x.kind==='real').length;$('demoCount').textContent=visible.filter(x=>x.kind==='demo').length;
+    $('localBytes').textContent=(visible.reduce((n,x)=>n+x.sizeBytes,0)/1048576).toFixed(1)+' MB';
+    $('emptyLibrary').hidden=visible.length>0;$('libraryGrid').replaceChildren();
+    visible.sort((a,b)=>b.seq-a.seq).slice(0,libraryLimit).forEach(clip=>{
       const card=document.createElement('article');card.className='clip-card';
       const img=document.createElement('img');img.src=clip.thumbnail;img.alt='Recorded moment '+clip.seq;img.loading='lazy';
       const info=document.createElement('div');info.className='card-info';const badge=document.createElement('span');badge.className='pill'+(clip.kind==='real'?' green-pill':'');badge.textContent=clip.kind==='real'?'REAL / BROWSER LOCAL':'DEMO / NO VIDEO';
@@ -3887,12 +3921,12 @@ return {Ring,safe};
       actions.append(view,manage,approve,del);info.append(badge,title,detail,status,actions);card.append(img,info);$('libraryGrid').append(card);
     });
   }
-  function openClip(clip){
+  function openClip(clip){if(clip?.cloud?.deletionPending)return;
     selectedClip=clip;$('clipTitle').textContent='Message No. '+String(clip.seq).padStart(3,'0');$('clipLabel').textContent=clip.kind==='real'?(clip.cloud?'REAL RECORDING / CLOUD '+clip.cloud.status.toUpperCase():'REAL RECORDING / LOCAL ONLY'):'DEMO SESSION / NO GUEST VIDEO';
     $('playback').hidden=!clip.blob;$('clipStill').hidden=!!clip.blob;$('videoDownload').hidden=!clip.blob;
     if(playbackURL){URL.revokeObjectURL(playbackURL);playbackURL=null;}
     if(clip.blob){playbackURL=URL.createObjectURL(clip.blob);$('playback').src=playbackURL;}else $('clipStill').src=clip.thumbnail;
-    $('clipDetails').textContent=clip.title+' / '+C.timeLabel(clip.durationMs)+' / '+(clip.mime||'Simulation metadata only')+' / '+(clip.sizeBytes/1048576).toFixed(2)+' MB. '+(clip.interrupted?'Interrupted: review this clip. ':'')+(clip.cloud?'Cloud: '+clip.cloud.status+'. ':'Local-only. ')+(clip.sha256?'SHA-256 recorded.':'');
+    $('clipDetails').textContent=clip.title+' / '+C.timeLabel(clip.durationMs)+' / '+(clip.mime||'Simulation metadata only')+' / '+(clip.sizeBytes/1048576).toFixed(2)+' MB. '+(clip.interrupted?'Interrupted: review this clip. ':'')+(clip.cloud?'Cloud: '+clip.cloud.status+'. ':'Local-only. ')+(clip.sha256?'SHA-256 recorded.':'')+(clip.captureMetrics?' Render '+clip.captureMetrics.renderFps+' FPS (not encoded FPS); finalization '+clip.captureMetrics.finalizeMs+'ms.':'');
     $('clipDialog').showModal();
   }
   function downloadClip(clip){if(clip?.blob)download(clip.blob,'RetroBooth_'+String(clip.seq).padStart(3,'0')+'_'+clip.id.slice(0,8)+'.'+C.extension(clip.mime));}
@@ -3930,7 +3964,7 @@ return {Ring,safe};
     if(result.lifecycle==='deleted'&&printerClient?.available){
       try{await printerClient.call('revoke',{clipId:id});}catch{toast('Recording deleted; native printer revocation is pending. Disconnect the printer before further use.');}
     }
-    announceChange(id);reconcileShow();reconcileDelivery();renderState();return result;
+    usbManualVerification=null;announceChange(id);reconcileShow();reconcileDelivery();renderState();return result;
   }
   function clearGuestMedia(){
     $('guestVideo').pause();$('guestVideo').removeAttribute('src');$('guestVideo').load();
@@ -3938,11 +3972,12 @@ return {Ring,safe};
     if(guestURL)URL.revokeObjectURL(guestURL);guestURL=null;guestLoadedId=null;
   }
   async function openGuest(id){
-    if(busy())return;guestId=id;go('guest');
+    if(busy()||(staffRequired()&&!staffUnlocked()))return;guestId=id;go('guest');
     try{const clip=await findClip(id);if(guestId!==id||currentView!=='guest')return;renderGuest(clip);}
     catch(e){clearGuestMedia();$('guestControls').hidden=true;$('guestMessage').textContent='Could not read local data. No change has been confirmed.';}
   }
   function renderGuest(clip){
+    if(clip?.cloud?.deletionPending)clip=null;
     const gone=clip?.lifecycle==='deleted',missing=!clip;
     $('guestControls').hidden=gone||missing;$('guestMedia').hidden=gone||missing;
     if(gone||missing){clearGuestMedia();$('guestTitle').textContent=gone?'\u7559\u8a00\u5df2\u522a\u9664':'\u6b64\u700f\u89bd\u5668\u627e\u4e0d\u5230\u7559\u8a00';$('guestEvent').textContent='';$('guestStatus').textContent=gone?'DELETED / LOCAL COPY REMOVED':'NOT AVAILABLE HERE';$('guestMessage').textContent=gone?'\u5df2\u5f9e\u6b64\u700f\u89bd\u5668\u79fb\u9664\u5f71\u7247\u540c\u76f8\u7247\uff0c\u4ea6\u4e0d\u6703\u5728\u672c\u6a5f\u9810\u89bd\u518d\u64ad\u653e\u3002':'This local prototype does not deliver clips to other phones. Nothing has been uploaded.';return;}
@@ -3958,20 +3993,20 @@ return {Ring,safe};
     $('guestHide').disabled=clip.guestPermission==='hidden';$('guestAllow').disabled=clip.guestPermission==='allow';
   }
   async function setGuestPermission(value){
-    if(!guestId)return;
+    if(!guestId||(staffRequired()&&!staffUnlocked()))return;
     $('guestHide').disabled=true;$('guestAllow').disabled=true;
     try{const original=await findClip(guestId);if(original?.cloud)await cloudClient.permission(original,value);const updated=await changeClip(guestId,c=>({...c,guestPermission:value}));renderGuest(updated);toast(value==='hidden'?'\u5df2\u96b1\u85cf\u5927\u5c4f\u5e55\u64ad\u653e\uff1b\u79c1\u4eba\u5f71\u7247\u4ecd\u7136\u4fdd\u7559\u3002':'\u5df2\u5141\u8a31\u5927\u5c4f\u5e55\u64ad\u653e\uff0c\u4ecd\u9700\u901a\u904e\u5de5\u4f5c\u4eba\u54e1\u6279\u51c6\u3002');}
     catch(e){toast('Change NOT saved: '+e.message);await openGuest(guestId);}
   }
   function requestDelete(id,origin){
-    if(busy())return;deleteTarget=id;deleteOrigin=origin;$('deleteAck').checked=false;$('deleteConfirm').disabled=true;$('deleteError').textContent='';
+    if(busy()||(staffRequired()&&!staffUnlocked()))return;deleteTarget=id;deleteOrigin=origin;$('deleteAck').checked=false;$('deleteConfirm').disabled=true;$('deleteError').textContent='';
     const isCloud=clips.find(c=>c.id===id)?.cloud;
     $('deleteWarning').textContent='\u522a\u9664\u5f8c\u7121\u6cd5\u91cd\u6eab\u6216\u4e0b\u8f09\uff0c\u4ea6\u6703\u5f9e\u672c\u6a5f\u5927\u5c4f\u5e55\u9810\u89bd\u79fb\u9664\u3002\u53ea\u4fc2\u5514\u60f3\u516c\u958b\u64ad\u653e\uff1f\u8acb\u53d6\u6d88\u4e26\u6539\u9078 Hide from live show\u3002';
     if(isCloud)$('deleteWarning').textContent='Delete revokes this cloud recording and then removes the local media. An online connection is required here. Downloaded files and independent backups cannot be recalled. To keep the recording private, cancel and use Hide from live show.';
     $('deleteDialog').showModal();
   }
   async function confirmDelete(){
-    if(!deleteTarget||!$('deleteAck').checked||deleteBusy)return;deleteBusy=true;$('deleteConfirm').disabled=true;$('deleteCancel').disabled=true;
+    if(!deleteTarget||!$('deleteAck').checked||deleteBusy||(staffRequired()&&!staffUnlocked()))return;deleteBusy=true;$('deleteConfirm').disabled=true;$('deleteCancel').disabled=true;
     const id=deleteTarget;
     try{
       const original=await findClip(id);if(original?.cloud){await cloudClient.remove(original);await purgeCloudClip(original);}
@@ -3990,7 +4025,7 @@ return {Ring,safe};
     $('showImage').hidden=true;$('showImage').removeAttribute('src');
     if(showURL)URL.revokeObjectURL(showURL);showURL=null;showClipId=null;$('showMessage').textContent='';
   }
-  function eligibleClips(){return clips.filter(c=>!c.cloud&&C.publicEligible(c,settings)).sort((a,b)=>a.seq-b.seq);}
+  function eligibleClips(){return clips.filter(c=>!c.cloud&&(!settings.production||c.kind==='real')&&C.sameEvent(c,settings.eventId)&&C.publicEligible(c,settings)).sort((a,b)=>a.seq-b.seq);}
   function reconcileShow(){
     if(currentView!=='show')return;
     $('showEvent').textContent=settings.title;
@@ -4080,6 +4115,7 @@ function refreshPanel(){
     document.querySelector('[data-i18n=idle]').textContent=settings.trigger==='handset'?'\u62ce\u8d77\u807d\u7b52\uff0c\u7559\u4f4e\u795d\u798f':'\u64b3\u53f3\u908a START\uff0c\u7559\u4f4e\u795d\u798f';
     document.querySelector('[data-i18n=idleHint]').textContent=settings.duration+' \u79d2\u9304\u5f71 \u00b7 \u81ea\u52d5\u5b8c\u6210 \u00b7 \u4e00\u5f35\u56de\u61b6\u5e36\u8d70';
   }
+  if(state==='idle'&&productionBlocked()){document.querySelector('[data-i18n=idle]').textContent='STAFF SETUP REQUIRED';document.querySelector('[data-i18n=idleHint]').textContent='Check event, live camera + mic and storage in Control Room.';$('panelStartLabel').textContent='WAIT';$('panelStartSub').textContent='Staff setup';$('panelHint').textContent='Please contact staff';}
   if(state==='saving')$('stateSubtitle').textContent='\u6b63\u5728\u4fdd\u5b58\u81f3\u6b64\u700f\u89bd\u5668\uff0c\u8acb\u52ff\u95dc\u9589\u756b\u9762\u3002';
   if(state==='receipt')$('stateSubtitle').textContent=printerClient?.available&&mode==='real'?'QR ticket hand-off / video saved locally':simulations.failPrint?'Receipt fault simulation; recording is saved.':'Receipt preview ready / no native printer in this browser';
   if(state==='qr'){$('panelTimer').textContent=C.timeLabel(deliveryRemaining()*1000);$('panelTimeCaption').textContent='QR TIME LEFT';}
@@ -4091,7 +4127,7 @@ function fitPicture(){
   const rect=$('screen').getBoundingClientRect();if(rect.width<2||rect.height<2)return;
   // Freeze dimensions while capturing. Idle resize updates both preview and capture,
   // not a CSS stretch. For mid-recording rotation, contain preserves framing.
-  renderer.compact=rect.height<520;renderer.setAspect(rect.width/rect.height);
+  renderer.compact=rect.height<520;renderer.setAspect(settings.outputAspect==='4:3'?4/3:settings.outputAspect==='16:9'?16/9:rect.width/rect.height);
   refreshPanel();
 }
 function setupLandscape(){
@@ -4138,7 +4174,7 @@ async function commitSettings(next){
   buttons.forEach(b=>b.disabled=true);renderState();
   try{
     if(store.available)await store.setSettings(next);
-    refreshGeneration++;settings=next;renderer.settings=settings;renderState();announceChange(null);
+    refreshGeneration++;settings=next;renderer.settings=settings;usbManualVerification=null;reconcileShow();renderState();announceChange(null);
   }finally{settingsSaving=false;buttons.forEach(b=>b.disabled=false);renderState();}
 }
 async function applyScreenStyle(style){
@@ -4236,16 +4272,71 @@ async function exportToAndroid(blob,name){
  finally{window.RetroNative.onmessage=previous;nativeExportBusy=false;}
 }
 
+  /* Release-candidate operator control. Browser PIN is a kiosk UI guard, not OS security.
+ * Native builds independently gate configuration and export bridges. Never log the PIN. */
+let staffUntil=0,staffPromptBusy=false,staffPin=null,libraryLimit=60,opsEvents=[],storageState='unchecked',storageOK=true,recoveryBlocked=false,opsBusy=false;
+const staffRequired=()=>!!window.RetroStaffNative?.postMessage||settings.production||!!staffPin;
+const staffUnlocked=()=>!staffRequired()||performance.now()<staffUntil;
+function nativeStaff(op){const bridge=window.RetroStaffNative,id=C.randomId();return new Promise(resolve=>{
+ const old=bridge.onmessage,timer=setTimeout(()=>{bridge.onmessage=old;resolve(false);},op==='storage'?3000:180000);
+ bridge.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.id!==id)return;clearTimeout(timer);bridge.onmessage=old;resolve(op==='storage'?(m.error?null:m.freeBytes):!m.error);}catch{}};
+ try{bridge.postMessage(JSON.stringify({id,op}));}catch{clearTimeout(timer);bridge.onmessage=old;resolve(false);}
+});}
+async function pinDigest(pin,salt){const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');}
+async function browserPin(create=false){
+ if(!store.available||!crypto.subtle){toast('Secure local storage is needed for staff PIN.');return false;}
+ const rate=await store.getAux('staff-pin-attempts-v1')||{count:0,until:0};if(rate.until>Date.now()){toast('Staff PIN temporarily locked. Try again later.');return false;}
+ const pin=prompt(create?'Set a NEW 6–10 digit staff PIN. Record it securely.':'Staff PIN');if(pin===null)return false;
+ if(!/^\d{6,10}$/.test(pin)){toast('Use 6–10 digits.');return false;}
+ if(create){if(prompt('Confirm staff PIN')!==pin){toast('PINs did not match.');return false;}const salt=C.randomId();staffPin={salt,hash:await pinDigest(pin,salt)};await store.setAux('staff-pin-v1',staffPin);}
+ else if(!staffPin||await pinDigest(pin,staffPin.salt)!==staffPin.hash){const count=rate.count+1;await store.setAux('staff-pin-attempts-v1',{count:count>=5?0:count,until:count>=5?Date.now()+60000:0});toast('Incorrect PIN.');return false;}
+ await store.setAux('staff-pin-attempts-v1',{count:0,until:0});return true;
+}
+async function requestStaff(){if(staffPromptBusy)return false;staffPromptBusy=true;try{const ok=window.RetroStaffNative?.postMessage?await nativeStaff('unlock'):await browserPin(!staffPin);if(ok)staffUntil=performance.now()+120000;else toast('Staff authorization not granted. Check PIN or wait if locked.');return ok;}catch(e){toast('Staff authorization failed.');return false;}finally{staffPromptBusy=false;}}
+async function staffUnlock(view){if(await requestStaff())go(view);}
+function staffLock(){staffUntil=0;if(window.RetroStaffNative?.postMessage){try{window.RetroStaffNative.postMessage(JSON.stringify({id:C.randomId(),op:'lock'}));}catch{}}}
+function productionBlocked(){return recoveryBlocked||!!(cloudClient?.connection&&settings.eventId!=='cloud:'+cloudClient.connection.serverOrigin+'|'+cloudClient.connection.eventId)||settings.production&&(!settings.eventConfirmed||!settings.eventId||!store.available||!storageOK||mode!=='real'||!cameraReady()||!microphoneReady()||stream?.getTracks().some(t=>t.readyState!=='live'||t.muted));}
+async function storageHeadroom(){
+ try{const estimate=await navigator.storage?.estimate?.();if(!estimate||!Number.isFinite(estimate.quota)||!Number.isFinite(estimate.usage)){storageState='unavailable';storageOK=!settings.production;return storageOK;}
+ let free=estimate.quota-estimate.usage;const minimum=Math.max(64*1048576,settings.duration*600000*3);storageState=(free/1048576).toFixed(0)+' MiB browser quota headroom';if(window.RetroStaffNative?.postMessage){const physical=await nativeStaff('storage');if(!Number.isFinite(physical)){storageState+=' / device storage unavailable';storageOK=!settings.production;return storageOK;}storageState+=' / '+(physical/1048576).toFixed(0)+' MiB device free';free=Math.min(free,physical);}storageOK=free>=minimum;return storageOK;
+ }catch{storageState='unavailable';storageOK=!settings.production;return storageOK;}}
+function libraryRows(){const filter=$('opsLibraryFilter')?.value||'active',q=($('opsLibrarySearch')?.value||'').toLowerCase();return clips.filter(c=>!c.cloud?.deletionPending&&(filter==='all'||(filter==='legacy'?!c.eventId:C.sameEvent(c,settings.eventId)))&&(!q||String(c.seq).includes(q)||String(c.title).toLowerCase().includes(q)));}
+async function rememberEvent(){if(!settings.eventConfirmed||!settings.eventId||!store.available)return;opsEvents=opsEvents.filter(e=>e.eventId!==settings.eventId);opsEvents.push({eventId:settings.eventId,title:settings.title,date:settings.date,settings:{...settings}});await store.setAux('event-registry-v1',opsEvents);}
+function paintOps(statusOnly=false){const e=$('opsOverview');if(!e)return;const rows=clips.filter(c=>C.sameEvent(c,settings.eventId));e.textContent=(settings.production?'PRODUCTION / LIVE REQUIRED':'DEMO / TEST MODE')+' · '+settings.title+' · '+settings.eventId.slice(-12)+' · '+rows.filter(c=>c.kind==='real').length+' real videos · '+rows.filter(c=>c.cloud?.status==='ready').length+' cloud verified · '+clips.filter(c=>!c.eventId).length+' legacy (unassigned) · '+clips.filter(c=>c.eventId===settings.eventId&&c.cloud?.deletionPending).length+' quarantined · '+storageState;
+ if(statusOnly)return;
+ $('opsPreset').value='custom';$('opsProduction').checked=settings.production;$('opsOffline').checked=settings.offlineCapture;$('opsAspect').value=settings.outputAspect;$('opsStandby').value=String(settings.standbyFps);
+ const list=$('opsEventSelect');list.replaceChildren(new Option('Choose saved local event',''));for(const x of opsEvents.filter(x=>x.eventId!==settings.eventId&&!x.eventId.startsWith('cloud:')))list.add(new Option(x.title+' / '+x.date+' / '+x.eventId.slice(-8),x.eventId));
+ $('opsModeNotice').textContent=settings.production?'Real camera + mic required. Cloud expiry retains local originals until staff explicitly erases per event policy. No automatic client USB erasure.':'Test mode may create demo sessions. Never use this for unattended client capture.';
+}
+function eventBusy(){return opsBusy||state!=='idle'||settingsSaving||cloudClaimBusy||cloudEventSyncBusy||usbWorking||cloudClient?.busy;}
+async function opsAction(fn){if(eventBusy()){toast('Finish active recording/transfer first.');return;}if(staffRequired()&&!staffUnlocked()&&!(await requestStaff()))return;opsBusy=true;try{await fn();paintOps();syncForm();renderState();usbPaint();}catch(e){toast(e.message);}finally{opsBusy=false;renderState();}}
+async function setupOps(){
+ if(store.available){try{staffPin=await store.getAux('staff-pin-v1');opsEvents=await store.getAux('event-registry-v1')||[];await rememberEvent();}catch(e){toast('Local operator settings unavailable.');}}
+ $('opsNewEvent').onclick=()=>opsAction(async()=>{if(cloudClient?.connection)throw Error('Disconnect Cloud Event Master before creating a local event.');const title=prompt('New event title');if(!title?.trim())return;const date=prompt('Event date YYYY-MM-DD',new Date().toISOString().slice(0,10));if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))throw Error('Invalid date.');await rememberEvent();await commitSettings(C.safeSettings({...settings,eventId:C.randomId(),eventConfirmed:true,title,date,showEnabled:false}));await rememberEvent();usbManualVerification=null;});
+ $('opsSwitchEvent').onclick=()=>opsAction(async()=>{if(cloudClient?.connection)throw Error('Disconnect cloud before switching local events.');const event=opsEvents.find(x=>x.eventId===$('opsEventSelect').value);if(!event)return;await rememberEvent();await commitSettings(C.safeSettings({...event.settings,production:settings.production}));usbManualVerification=null;});
+ $('opsPreset').onchange=()=>{const p={smooth:12,balanced:8,low:6}[$('opsPreset').value];if(p)$('opsStandby').value=String(p);};
+ $('opsSave').onclick=()=>opsAction(async()=>{const production=$('opsProduction').checked;if(production&&!staffRequired()&&!(await requestStaff()))throw Error('Create a staff PIN before enabling production.');if(production&&!confirm('Use real recordings only. Cloud expiry retains local originals; explicit guest/admin erase still deletes local media. Confirm event retention and delivery consent with client.'))return;const preset={smooth:'24',balanced:'20',low:'15'}[$('opsPreset').value];await commitSettings(C.safeSettings({...settings,...(preset?{renderMaxFps:preset,renderHeight:360}:{}),production,eventConfirmed:true,offlineCapture:$('opsOffline').checked,outputAspect:$('opsAspect').value,standbyFps:Number($('opsStandby').value)}));await rememberEvent();await storageHeadroom();});
+ $('opsHealth').onclick=()=>opsAction(async()=>{await storageHeadroom();await refreshDiagnostics();toast(storageState+' · '+(productionBlocked()?'STAFF SETUP NEEDED':'ready for configured mode'));});
+ $('opsLibraryFilter').onchange=$('opsLibrarySearch').oninput=()=>{libraryLimit=60;renderLibrary();};$('opsMore').onclick=()=>{libraryLimit+=60;renderLibrary();};
+ $('opsAssignLegacy').onclick=()=>opsAction(async()=>{if(cloudClient?.connection)throw Error('Legacy assignment is local only; disconnect cloud first.');const id=prompt('Enter exact legacy clip ID from staff manifest. This permanently assigns only this clip to the active event.');const clip=clips.find(c=>c.id===id&&!c.eventId&&!c.cloud?.deletionPending);if(!clip||clip.cloud)throw Error('Only unassigned local-only clips may be assigned here. Cloud-linked legacy clips require separate review.');if(!confirm('Assign Message '+clip.seq+' / '+clip.title+' / '+clip.createdAt+' to '+settings.title+'? Confirm client identity.'))return;const hash=clip.blob?await RetroCloud.sha(clip.blob):null;const target=settings.eventId;await changeClip(id,c=>c.eventId?c:{...c,eventId:target,sha256:c.sha256||hash});renderLibrary();});
+ setInterval(()=>{if(staffRequired()&&!staffUnlocked()&&['admin','library','guest'].includes(currentView)&&!staffPromptBusy){if(state==='idle'&&!usbWorking&&!settingsSaving&&!printerActionBusy){for(const d of document.querySelectorAll('dialog[open]'))d.close();go('booth');}}},1000);
+ setInterval(()=>{if(state==='idle'&&currentView==='admin')paintOps(true);},5000);
+ if(window.RetroStaffNative?.postMessage){window.addEventListener('retro-native-pause',()=>{staffLock();if(state==='idle'&&['admin','library','guest'].includes(currentView))go('booth');});}
+ paintOps();
+}
+async function restoreFinalized(){if(!store.available||surfaceRole!=='booth'||!tabAllowed)return;try{const j=await store.getAux('finalized-capture-v1');if(!j?.blob)return;recoveryBlocked=true;const existing=await store.getClip(j.id);if(existing){await store.setAux('finalized-capture-v1',null);recoveryBlocked=false;return;}
+ pending={...j,kind:'real',mime:j.blob.type,sizeBytes:j.blob.size,eventId:j.settings?.eventId,interrupted:true,interruptionReason:'Recovery needs staff review',lifecycle:'active',guestPermission:'private',moderation:'pending',validation:{status:'metadata_unverified'},title:j.settings?.title,eventDate:j.settings?.date};const v=await inspectBlob(j.blob),sha=await RetroCloud.sha(j.blob);const cfg=C.safeSettings(j.settings);const recovered={id:j.id,seq:j.seq,createdAt:j.createdAt,eventId:cfg.eventId,kind:'real',blob:j.blob,mime:j.blob.type,sizeBytes:j.blob.size,sha256:sha,validation:v,durationMs:j.durationMs,title:cfg.title,eventDate:cfg.date,settings:cfg,cloud:j.cloud,interrupted:true,interruptionReason:'Recovered finalized recording; staff review required',lifecycle:'active',guestPermission:'private',moderation:'pending',showAfter:0,recovered:true,thumbnail:''};await store.saveClip(recovered);await store.setAux('finalized-capture-v1',null);recoveryBlocked=false;pending=null;clips.push(recovered);nextSequence=Math.max(nextSequence,recovered.seq+1);toast('Recovered a finalized clip. Review the local library before delivery.');}catch(e){recoveryBlocked=true;showError('Finalized recovery journal retained. Do not start another guest until staff exports or resolves it. '+e.message);}}
+
     const usbClient=window.RetroBackupNative?.postMessage&&window.RetroBackup?.RetroBackupClient
       ?new window.RetroBackup.RetroBackupClient(window.RetroBackupNative):null;
   let usbInfo={available:!!usbClient,configured:false,ready:false,enabled:false};
   let usbLedger={},usbWorking=false,usbWakeTimer=null,usbLastFailure=0,usbManualVerification=null,usbScope=null;
   // Data minimization: never silently copy a previous client's event to a newly chosen USB.
-  const usbScopeReady=()=>!!(usbScope&&usbInfo.folderKey&&usbScope.folderKey===usbInfo.folderKey&&Number.isFinite(usbScope.sinceAt));
-  const usbSameEvent=()=>usbScopeReady()&&usbScope.eventTitle===String(settings.title||'')&&usbScope.eventDate===String(settings.date||'');
+  const usbScopeReady=()=>!!(usbScope&&usbInfo.folderKey&&usbScope.folderKey===usbInfo.folderKey&&!!usbScope.eventId&&Number.isFinite(usbScope.sinceAt));
+  const usbSameEvent=()=>usbScopeReady()&&usbScope.eventId===settings.eventId;
   const usbAllSaved=()=>clips.filter(x=>window.RetroBackup?.isSaved(x));
   const usbInScope=(clip,since)=>usbScopeReady()&&window.RetroBackup.isSaved(clip)&&
-    String(clip.title||'')===usbScope.eventTitle&&String(clip.eventDate||'')===usbScope.eventDate&&
+    C.sameEvent(clip,usbScope.eventId)&&
     Number.isFinite(Date.parse(clip.createdAt))&&Date.parse(clip.createdAt)>=since;
   const usbSavedClips=()=>clips.filter(c=>usbInScope(c,usbScope?.sinceAt));
   const usbKey=(clip)=>window.RetroBackup.key(usbInfo.folderKey||'',clip);
@@ -4255,15 +4346,16 @@ async function exportToAndroid(blob,name){
   }
   async function usbNewScope(folderKey){
     if(!store.available)throw new Error('Local database is required to save the event backup scope.');
-    if(usbScope?.folderKey===folderKey)return; // same USB keeps its existing event boundary
-    const chosen={folderKey,sinceAt:Date.now(),eventTitle:String(settings.title||''),eventDate:String(settings.date||'')};
+    if(usbScope?.folderKey===folderKey&&usbScope?.eventId===settings.eventId)return;
+    if(usbScope?.folderKey===folderKey&&usbScope?.eventId)throw new Error('Choose a new empty folder for a different event.'); // same USB keeps its existing event boundary
+    const chosen={folderKey,eventId:settings.eventId,sinceAt:Date.now(),eventTitle:String(settings.title||''),eventDate:String(settings.date||'')};
     await store.setAux('usb-backup-scope-v1',chosen);usbScope=chosen;
     $('usbBackupSince').value=usbLocalDateTime(chosen.sinceAt);
     usbManualVerification=null;
     log('usb_event_scope_created',{folder:folderKey,eventDate:chosen.eventDate,newClipsOnly:true});
   }
   async function usbIncludeEarlier(){
-    if(!usbScopeReady()||usbWorking||state!=='idle')return;
+    if(!usbScopeReady()||!usbSameEvent()||usbWorking||state!=='idle'||(staffRequired()&&!staffUnlocked()))return;
     const proposed=Date.parse($('usbBackupSince').value);
     if(!Number.isFinite(proposed)||proposed>Date.now()){usbProgress('Choose a valid event starting time, not in the future.');return;}
     if(proposed>usbScope.sinceAt){
@@ -4272,7 +4364,7 @@ async function exportToAndroid(blob,name){
     }
     const extra=clips.filter(c=>usbInScope(c,proposed)&&!usbInScope(c,usbScope.sinceAt));
     const existing=usbSavedClips().length;
-    if(!extra.length){usbProgress('No earlier clips match this event title/date and time. Other event clips remain excluded.');return;}
+    if(!extra.length){usbProgress('No earlier clips match this unique event and time. Other event clips remain excluded.');return;}
     const earliest=new Date(Math.min(...extra.map(c=>Date.parse(c.createdAt)))).toLocaleString();
     if(!confirm('INCLUDE EARLIER VIDEOS ON CLIENT USB?\nEvent: '+usbScope.eventTitle+' / '+usbScope.eventDate+'\nEarlier matching clips: '+extra.length+' (earliest '+earliest+')\nTotal selected clips: '+(existing+extra.length)+'\n\nCheck these recordings belong to THIS client. Older USB files are never automatically deleted.'))return;
     const adjusted={...usbScope,sinceAt:proposed};
@@ -4311,9 +4403,9 @@ async function exportToAndroid(blob,name){
     $('usbBackupSince').disabled=!control||!scoped;
     $('usbBackupApplyScope').disabled=!control||!scoped;
     $('usbBackupToggle').textContent=on?'Pause auto backup / 暫停':'Resume auto backup / 繼續';
-    $('usbBackupCopy').disabled=!control||!ready||!on||count.pending===0;
-    $('usbBackupVerify').disabled=!control||!ready||!on||count.real.length===0;
-    $('usbBackupRefresh').disabled=!control;
+    $('usbBackupCopy').disabled=!control||!matching||!ready||!on||count.pending===0;
+    $('usbBackupVerify').disabled=!control||!matching||!ready||!on||count.real.length===0;
+    $('usbBackupRefresh').disabled=!control;$('usbBackupProbe').disabled=!control||!ready||!on||!matching;
     $('usbBackupForget').disabled=!control||!configured;
     const recent=$('usbBackupRecent');recent.replaceChildren();
     for(const clip of count.real.slice().reverse().slice(0,6)){
@@ -4328,16 +4420,16 @@ async function exportToAndroid(blob,name){
     $('usbBackupProgress').hidden=ratio===null;
     if(ratio!==null)$('usbBackupProgress').value=Math.max(0,Math.min(100,ratio));
   }
-  async function usbPersist(clip,status,error=''){
+  async function usbPersist(clip,status,error='',permanent=false){
     if(!store.available)throw new Error('Local IndexedDB is unavailable; cannot store durable USB backup progress.');
-    usbLedger[usbKey(clip)]={status,error:error.slice(0,300),name:window.RetroBackup.fileNameFor(clip),bytes:clip.blob.size,at:new Date().toISOString()};
+    usbLedger[usbKey(clip)]={status,permanent,error:error.slice(0,300),name:(()=>{try{return window.RetroBackup.fileNameFor(clip)}catch{return 'invalid-name'}})(),bytes:clip.blob.size,at:new Date().toISOString()};
     await store.setAux('usb-backup-ledger-v1',usbLedger); // persisted, keyed by selected folder + original clip id
     usbPaint();
   }
-  function usbCanRun(){return !!usbClient&&!!store.available&&usbScopeReady()&&usbInfo.ready&&usbInfo.enabled&&state==='idle'&&document.visibilityState==='visible';}
+  function usbCanRun(){return !!usbClient&&!!store.available&&usbScopeReady()&&usbInfo.ready&&usbInfo.enabled&&state==='idle'&&!settingsSaving&&!cloudClaimBusy&&!opsBusy&&!cloudClient?.busy&&document.visibilityState==='visible';}
   function usbSchedule(delay=1500){
     if(usbWakeTimer)clearTimeout(usbWakeTimer);
-    if(!usbCanRun()||!usbSameEvent()||usbWorking||usbCounts().pending===0)return;
+    if(!usbCanRun()||!usbSameEvent()||usbWorking||!usbSavedClips().some(c=>usbLedger[usbKey(c)]?.status!=='verified'&&!usbLedger[usbKey(c)]?.permanent))return;
     usbWakeTimer=setTimeout(()=>{
        usbWakeTimer=null;
        if(Date.now()-usbLastFailure<60000)return;
@@ -4346,29 +4438,32 @@ async function exportToAndroid(blob,name){
   }
   async function usbReload(){
     if(!usbClient){usbPaint();return;}
-    const response=await usbClient.status();usbInfo=response;usbPaint();return response;
+    const response=await usbClient.status();if(!response.ready||response.folderKey!==usbInfo.folderKey||response.ready!==usbInfo.ready)usbManualVerification=null;usbInfo=response;usbPaint();return response;
   }
   async function usbRun(manual=false){
     if(!usbCanRun()||usbWorking){usbPaint();return;}
-    if(!manual&&(!usbSameEvent()||Date.now()-usbLastFailure<60000))return;
+    if(!usbSameEvent()||(!manual&&Date.now()-usbLastFailure<60000))return;
     usbWorking=true;usbManualVerification=null;usbPaint();let copied=0;
     try{
       // Iterate an immutable snapshot. A new clip saved while we copy is picked up at next idle.
-      const queue=usbSavedClips().filter(c=>usbLedger[usbKey(c)]?.status!=='verified').sort((a,b)=>a.seq-b.seq);
+      const queue=usbSavedClips().filter(c=>usbLedger[usbKey(c)]?.status!=='verified'&&(manual||!usbLedger[usbKey(c)]?.permanent)).sort((a,b)=>a.seq-b.seq);
       for(const clip of queue){
         if(!usbCanRun())break;
-        const filename=window.RetroBackup.fileNameFor(clip);
+        const latest=await store.getClip(clip.id);if(!usbInScope(latest,usbScope.sinceAt))continue;
+        let filename='invalid clip';
+        try{filename=window.RetroBackup.fileNameFor(clip);}catch(e){await usbPersist(clip,'failed',e.message,true);continue;}
         usbProgress('COPYING '+filename+' · '+(copied+1)+' / '+queue.length,0);
         try{
-          const result=await usbClient.copy(clip,(bytes,total)=>usbProgress('COPY '+filename+' · '+(bytes/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MiB',100*bytes/total),()=>usbCanRun());
+          const result=await usbClient.copy(clip,(bytes,total)=>usbProgress('COPY '+filename+' · '+(bytes/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MiB',100*bytes/total),()=>usbCanRun()&&clips.some(c=>c.id===clip.id&&usbInScope(c,usbScope.sinceAt)));
           if(!result.verified)throw new Error('Native file verification was not completed.');
           await usbPersist(clip,'verified');usbLastFailure=0;copied++;usbProgress('VERIFIED '+filename+' · original retained',100);
           log('usb_backup_verified',{clip:clip.id,bytes:result.bytes,folder:usbInfo.folderKey,alreadyPresent:!!result.alreadyVerified});
         }catch(e){
-          const paused=/postponed until booth is idle/.test(e.message);
-          if(!paused){try{await usbPersist(clip,'failed',e.message);}catch(err){log('usb_backup_ledger_failure',{error:err.message});}
+          const paused=/postponed until booth is idle/.test(e.message),permanent=/no SHA-256|256 MiB|Only original WebM|Invalid original recording time|Invalid video size or SHA-256/.test(e.message);
+          if(!paused){try{await usbPersist(clip,'failed',e.message,permanent);}catch(err){log('usb_backup_ledger_failure',{error:err.message});}
             usbLastFailure=Date.now();usbProgress('USB COPY FAILED: '+e.message);log('usb_backup_failed',{clip:clip.id,error:e.message});}
           else usbProgress('USB copy paused for guest recording; original is safe.');
+          if(permanent)continue;
           break; // do not hammer a disconnected/full USB with every recording
         }
       }
@@ -4376,7 +4471,7 @@ async function exportToAndroid(blob,name){
     }finally{usbWorking=false;usbPaint();if(!usbLastFailure&&usbCanRun())usbSchedule(2000);}
   }
   async function usbVerifyAll(){
-    if(!usbCanRun()||usbWorking)return;
+    if(!usbCanRun()||!usbSameEvent()||usbWorking)return;
     usbWorking=true;usbManualVerification=null;usbPaint();const real=usbSavedClips();let good=0,missing=0;
     try{
       for(const clip of real){
@@ -4386,12 +4481,14 @@ async function exportToAndroid(blob,name){
         catch(e){missing++;try{await usbPersist(clip,'failed',e.message);}catch(err){log('usb_backup_ledger_failure',{error:err.message});}
           log('usb_verify_failed',{clip:clip.id,error:e.message});}
       }
-      usbManualVerification='LAST FULL CHECK '+new Date().toLocaleString()+' · VERIFIED '+good+'/'+real.length+(missing?' · '+missing+' MISSING/INVALID. DO NOT HAND OVER.':' · ALL SHA-256 OK. Check playback on a separate computer.');
-      usbProgress(usbManualVerification,100);toast(missing?'USB incomplete. Retry missing/invalid clips before hand-off.':'All '+good+' USB video copies verified. Test playback before handing it over.');
+      let extra=[],inventoryOK=false;const eventReal=clips.filter(c=>c.eventId===usbScope.eventId&&c.kind==='real'&&c.lifecycle!=='deleted');const scopeComplete=eventReal.length===real.length&&eventReal.every(c=>usbInScope(c,usbScope.sinceAt)&&!c.interrupted&&c.validation?.status==='metadata_readable');
+      try{const listing=await usbClient.inventory();const expected=new Set(real.map(window.RetroBackup.fileNameFor));if(!Array.isArray(listing.names))throw new Error('Missing folder inventory');extra=listing.names.filter(n=>!expected.has(n));inventoryOK=scopeComplete&&listing.names.length===real.length&&extra.length===0&&real.length>0&&new Set(listing.names).size===listing.names.length&&usbCanRun()&&usbSavedClips().map(c=>c.id).sort().join()===real.map(c=>c.id).sort().join();}catch(e){log('usb_inventory_failed',{error:e.message});}
+      usbManualVerification='LAST FULL CHECK '+new Date().toLocaleString()+' · VERIFIED '+good+'/'+real.length+(missing||!inventoryOK?' · '+missing+' MISSING/INVALID; '+extra.length+' EXTRA; '+(scopeComplete?'scope OK':'event has excluded, quarantined or interrupted clips')+'; inventory '+(inventoryOK?'OK':'NOT VERIFIED')+'. DO NOT HAND OVER.':' · ALL SHA-256 + FOLDER CONTENTS OK. Check playback on a separate computer.');
+      usbProgress(usbManualVerification,100);toast(missing||!inventoryOK?'USB incomplete. Retry missing/invalid clips before hand-off.':'All '+good+' USB video copies verified. Test playback before handing it over.');
     }finally{usbWorking=false;usbPaint();}
   }
   async function usbAction(task){
-    if(!usbClient||usbWorking||state!=='idle')return;
+    if(!usbClient||usbWorking||state!=='idle'||(staffRequired()&&!staffUnlocked()))return;
     usbWorking=true;usbPaint();
     try{const result=await task();if(result)usbInfo=result;
       else await usbReload();usbLastFailure=0;usbManualVerification=null;usbPaint();usbSchedule();}
@@ -4402,11 +4499,12 @@ async function exportToAndroid(blob,name){
     try{usbLedger=await store.getAux('usb-backup-ledger-v1')||{};if(!usbLedger||typeof usbLedger!=='object'||Array.isArray(usbLedger))usbLedger={};}
     catch(e){usbLedger={};log('usb_ledger_read_failed',{error:e.message});}
     try{const saved=await store.getAux('usb-backup-scope-v1');
-      if(saved&&typeof saved.folderKey==='string'&&typeof saved.eventTitle==='string'&&typeof saved.eventDate==='string'&&Number.isFinite(saved.sinceAt)){
+      if(saved&&saved.eventId&&typeof saved.folderKey==='string'&&typeof saved.eventTitle==='string'&&typeof saved.eventDate==='string'&&Number.isFinite(saved.sinceAt)){
         usbScope=saved;$('usbBackupSince').value=usbLocalDateTime(saved.sinceAt);
       }}catch(e){log('usb_scope_read_failed',{error:e.message});}
     $('usbBackupChoose').onclick=()=>usbAction(async()=>{const next=await usbClient.select();if(next.folderKey)await usbNewScope(next.folderKey);return next;});
     $('usbBackupToggle').onclick=()=>usbAction(()=>usbInfo.enabled?usbClient.pause():usbClient.enable());
+    $('usbBackupProbe').onclick=()=>usbAction(async()=>{const result=await usbClient.probe();if(!result.probeVerified)throw Error('USB probe was not verified.');usbProgress('USB test file written, read, renamed and removed. Capacity still requires real copy testing.');return null;});
     $('usbBackupRefresh').onclick=()=>usbAction(async()=>{const next=await usbClient.status();return next;});
     $('usbBackupCopy').onclick=async()=>{try{usbLastFailure=0;await usbReload();await usbRun(true);}catch(e){usbProgress('USB backup: '+e.message);toast(e.message);}};
     $('usbBackupVerify').onclick=()=>void usbVerifyAll();
@@ -4495,6 +4593,7 @@ async function beginDelivery(saved,receiptError=''){
   clearDelivery();const epoch=deliveryEpoch,run=session;
   const cfg=C.safeSettings(saved.settings);
   const ticket=saved.deliverySnapshot||RetroDelivery.snapshot(saved,C.qrPayload(saved.id,saved.cloud));
+  if(saved.kind==='real'&&!ticket.online&&saved.settings.production){deliveryThanks='Saved locally. No online QR yet. Please contact staff. / 已保存，暫未有網上連結。';setState('thankyou');thankTime=performance.now();checkThankyou();return;}
   const context={ticket,session:run,settings:cfg,demo:saved.kind==='demo',receiptError,route:'checking',reason:'',simulated:false};
   deliveryContext=context;
   let result={...ticket,state:'not_connected',simulated:false};
@@ -4561,13 +4660,13 @@ async function authorizeNativeCloud(origin){
 }
 function renderCloud(){
  if(!cloudClient||!$('cloudStatus'))return;
- const c=cloudClient.connection,rows=clips.filter(x=>x.cloud);
- $('cloudStatus').textContent=(c?'CONNECTED / '+c.serverOrigin+' / '+cloudClient.poolCount+' reserved QR links':'LOCAL-ONLY for new recordings')+' / '+rows.filter(x=>x.cloud.status==='ready').length+' cloud verified / '+rows.filter(x=>x.cloud.status!=='ready').length+' waiting'+(cloudEventApplied?' / CLOUD EVENT REV '+cloudEventApplied.split('|').at(-1):'')+(cloudClient.error?' / '+cloudClient.error:'');
+ const c=cloudClient.connection,rows=clips.filter(x=>x.cloud&&C.sameEvent(x,settings.eventId));
+ $('cloudStatus').textContent=(c?'CONNECTED / '+c.serverOrigin+' / '+cloudClient.poolCount+' reserved QR links':'LOCAL-ONLY for new recordings')+' / '+rows.filter(x=>x.cloud.status==='ready').length+' cloud verified / '+rows.filter(x=>x.cloud.status!=='ready'&&x.cloud.status!=='expired').length+' waiting'+(cloudEventApplied?' / CLOUD EVENT REV '+cloudEventApplied.split('|').at(-1):'')+(cloudClient.error?' / '+cloudClient.error:'');
  $('cloudQueue').replaceChildren();
  for(const clip of rows.slice(-30).reverse()){
   const line=document.createElement('div');line.className='cloud-job';const text=document.createElement('span');text.textContent='Message '+clip.seq+' / '+clip.cloud.status+(clip.cloud.lastError?' / '+clip.cloud.lastError:'');line.append(text);
   for(const [label,readonly] of [['Private guest page',false],['View-only link',true]]){
-   const a=document.createElement('a');a.className='btn secondary';a.textContent=label;a.href=RetroCloud.guestURL(clip.cloud,readonly);a.target='_blank';a.rel='noopener noreferrer';line.append(a);
+   if(clip.cloud.deletionPending||clip.cloud.status==='expired')continue;const a=document.createElement('a');a.className='btn secondary';a.textContent=label;a.href=RetroCloud.guestURL(clip.cloud,readonly);a.target='_blank';a.rel='noopener noreferrer';line.append(a);
   }$('cloudQueue').append(line);
  }
 }
@@ -4583,27 +4682,27 @@ async function purgeCloudClip(clip){
 // Cloud is the source of truth for event presentation and capture settings only.
 // Never update a session in progress; each capture already freezes sessionSettings.
 async function pullCloudEvent(force=false,knownEvent=null){
- if(!cloudClient?.connection||cloudEventSyncBusy||state!=='idle'||cameraBusy||cloudClaimBusy||printerActionBusy||document.hidden)return false;
+ if(!cloudClient?.connection||cloudEventSyncBusy||state!=='idle'||cameraBusy||cloudClaimBusy||printerActionBusy||opsBusy||usbWorking||document.hidden)return false;
  cloudEventSyncBusy=true;
  try{
   const c=cloudClient.connection,event=knownEvent||await cloudClient.verifyEvent();
   if(!c||event?.id!==c.eventId)throw new Error('Cloud event mismatch; settings were not applied.');
   const revision=Number(event.settingsRevision)||1,identity=RetroCloud.binding(c)+'|'+revision;
   const saved=await store.getAux('cloud-event-applied');
-  if(!force&&(identity===cloudEventApplied||saved?.identity===identity)){
+  if(!force&&settings.eventId==='cloud:'+c.serverOrigin+'|'+c.eventId&&(identity===cloudEventApplied||saved?.identity===identity)){
    cloudEventApplied=identity;return false;
   }
   const remote=event.settings||{};
-  const next=C.safeSettings({...settings,...remote,title:event.title,showEnabled:event.showEnabled===true});
+  const next=C.safeSettings({...settings,...remote,production:settings.production,offlineCapture:settings.offlineCapture,outputAspect:settings.outputAspect,standbyFps:settings.standbyFps,eventId:'cloud:'+c.serverOrigin+'|'+c.eventId,eventConfirmed:true,title:event.title,showEnabled:event.showEnabled===true});
   if(!store.available)throw new Error('Event settings cannot persist on this device.');
   await store.setSettings(next);
   // Keep the same event identity after any async storage write; never apply a stale poll.
   if(RetroCloud.binding(cloudClient.connection)!==RetroCloud.binding(c))throw new Error('Cloud device changed during settings sync.');
-  settings=next;renderer.settings=settings;renderState();syncForm();previewDesign();
+  settings=next;renderer.settings=settings;usbManualVerification=null;renderState();syncForm();previewDesign();paintOps();reconcileShow();
   await store.setAux('cloud-event-applied',{identity,appliedAt:Date.now()});cloudEventApplied=identity;
   log('cloud_event_settings_applied',{revision,fields:Object.keys(remote),eventIdPrefix:c.eventId.slice(0,8)});
   renderCloud();return true;
- }finally{cloudEventSyncBusy=false;}
+ }finally{cloudEventSyncBusy=false;renderState();}
 }
 function renderCloudManaged(){
  const connected=!!cloudClient?.connection;
@@ -4614,15 +4713,16 @@ function renderCloudManaged(){
 }
 async function setupCloud(){
  if(!store.getAux||!store.available){$('cloudStatus').textContent='Persistent storage unavailable. Cloud remains disabled; demo UI still works.';return;}
- cloudClient=new RetroCloud.Client({store,list:()=>store.list(),change:changeClip,purge:purgeCloudClip,canRun:()=>ready&&tabAllowed&&surfaceRole==='booth'&&state==='idle'&&!settingsSaving&&!cloudClaimBusy&&!document.hidden,onStatus:renderCloud});
+ cloudClient=new RetroCloud.Client({store,list:()=>store.list(),get: id=>store.getClip(id),change:changeClip,purge:purgeCloudClip,canRun:()=>ready&&tabAllowed&&surfaceRole==='booth'&&state==='idle'&&!usbWorking&&!settingsSaving&&!cloudClaimBusy&&!opsBusy&&!document.hidden,onStatus:renderCloud});
  try{await cloudClient.init();renderCloudManaged();}catch(e){cloudClient.error=e.message;renderCloud();}
  async function action(fn){if(state!=='idle'||settingsSaving||cloudClaimBusy){toast('Finish the current session first.');return;}const buttons=$('cloudCard').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);settingsSaving=true;renderState();try{await fn();}catch(e){cloudClient.error=e.message;toast(e.message);}finally{settingsSaving=false;buttons.forEach(b=>b.disabled=false);renderState();renderCloud();}}
- $('cloudConnect').onclick=()=>action(async()=>{const raw=JSON.parse($('cloudBundle').value);const cfg=RetroCloud.config(raw);await authorizeNativeCloud(cfg.serverOrigin);const proof=await cloudClient.connect(cfg);$('cloudBundle').value='';renderCloudManaged();await pullCloudEvent(true,proof.event);toast('Cloud verified. Cloud Event Master settings applied.');});
+ $('cloudConnect').onclick=()=>action(async()=>{const raw=JSON.parse($('cloudBundle').value);const cfg=RetroCloud.config(raw);await authorizeNativeCloud(cfg.serverOrigin);await rememberEvent();const proof=await cloudClient.connect(cfg);$('cloudBundle').value='';renderCloudManaged();await pullCloudEvent(true,proof.event);toast('Cloud verified. Cloud Event Master settings applied.');});
  $('cloudRefill').onclick=()=>action(()=>cloudClient.refill());
- $('cloudDisable').onclick=()=>action(async()=>{await cloudClient.disable();cloudEventApplied='';renderCloudManaged();});
+ $('cloudAttachOffline').onclick=()=>action(async()=>{if(staffRequired()&&!staffUnlocked())throw Error('Staff PIN required.');const c=cloudClient.connection;if(!c||settings.eventId!=='cloud:'+c.serverOrigin+'|'+c.eventId)throw Error('Connect the original event first.');const id=prompt('Exact offline clip ID from active-event staff manifest');if(!id)return;const clip=await store.getClip(id);if(!C.sameEvent(clip,settings.eventId)||clip.cloud||clip.kind!=='real'||clip.lifecycle!=='active'||clip.interrupted||clip.validation?.status!=='metadata_readable'||!clip.sha256)throw Error('Clip is not an eligible offline recording in this event.');if(!confirm('Issue private guest link for Message '+clip.seq+'? Confirm client identity.'))return;if(!cloudClient.poolCount)await cloudClient.refill();const frozen=await cloudClient.claim(clip.id);const changed=await changeClip(clip.id,x=>{if(x.cloud||!C.sameEvent(x,settings.eventId))throw Error('Recording changed before assignment.');const y={...x,cloud:frozen};return {...y,deliverySnapshot:RetroDelivery.snapshot(y,C.qrPayload(y.id,frozen))};});toast('Private link assigned; upload pending. Use cloud queue or explicit staff reprint after verifying identity.');renderCloud();refreshPrinterClips();});
+ $('cloudDisable').onclick=()=>action(async()=>{await rememberEvent();await cloudClient.disable();settings=C.safeSettings({...settings,eventId:C.randomId(),eventConfirmed:false});await store.setSettings(settings);renderer.settings=settings;paintOps();cloudEventApplied='';renderCloudManaged();});
  $('cloudSyncEvent').onclick=()=>action(async()=>{const event=await cloudClient.verifyEvent();await pullCloudEvent(true,event);});
  $('cloudRetry').onclick=async()=>{if(state!=='idle'||settingsSaving)return;for(const clip of clips.filter(c=>c.cloud))await cloudClient.patch(clip.id,{retryAt:0,lastCheck:0});cloudClient.error='';await cloudClient.tick();};
- cloudTimer=setInterval(()=>cloudClient.tick().catch(e=>{cloudClient.error=e.message;renderCloud();}),2000);
+ cloudTimer=setInterval(()=>cloudClient.tick().catch(e=>{cloudClient.error=e.message;renderCloud();}),5000);
  cloudEventPoll=setInterval(()=>pullCloudEvent().catch(e=>{cloudClient.error='Event settings: '+e.message;renderCloud();}),15000);
  if(cloudClient.connection)pullCloudEvent().catch(e=>{cloudClient.error='Event settings: '+e.message;renderCloud();});
  window.addEventListener('online',()=>{cloudClient.lastRefill=0;cloudClient.tick().catch(()=>{});pullCloudEvent().catch(()=>{});});
@@ -4630,7 +4730,7 @@ async function setupCloud(){
 
   /* Only bundled Android can connect SPP. The cloud server never talks to nearby Bluetooth. */
 let printerClient=null,printerActionBusy=false;
-function printerText(){const s=printerClient?.status;if(!printerClient?.available&&window.RetroDesktop)return 'Windows desktop / no native Bluetooth bridge. Photo + QR ticket printing is Android-only in this build. Screen QR remains available.';if(!printerClient?.available)return 'Browser / no native Bluetooth bridge. Build and install the Android v0.9.10 TEST APK for this pilot.';
+function printerText(){const s=printerClient?.status;if(!printerClient?.available&&window.RetroDesktop)return 'Windows desktop / no native Bluetooth bridge. Photo + QR ticket printing is Android-only in this build. Screen QR remains available.';if(!printerClient?.available)return 'Browser / no native Bluetooth bridge. Build and install the Android v1.0.0-rc.1 TEST APK for this pilot.';
  return (s.connected?'CONNECTED (transport only)':'DISCONNECTED')+' / '+(s.pinned||'no pinned device')+' / automatic '+(s.automaticEnabled?'ON':'OFF')+' / fast return '+(s.fastReturnArmed?'OPERATOR RISK ACCEPTED':'OFF; screen QR retained')+' / no electronic paper confirmation'+(s.error?' / '+s.error:'');}
 function renderPrinter(){if(!$('printerStatus'))return;$('printerStatus').textContent=printerText();const available=!!printerClient?.available;
  for(const id of ['printerPermission','printerSettings','printerList','printerPin','printerConnect','printerTest','printerTestPhoto','printerEnableAuto','printerDisableAuto','printerManual','printerReprint','printerObserve','printerFastOff','printerRefresh'])$(id).disabled=!available||printerActionBusy;
@@ -4639,7 +4739,7 @@ function renderPrinter(){if(!$('printerStatus'))return;$('printerStatus').textCo
 }
 function refreshPrinterClips(){
  const selected=$('printerClip').value;$('printerClip').replaceChildren(new Option('Choose a saved cloud recording',''));
- for(const c of [...clips].sort((a,b)=>b.seq-a.seq)){try{RetroPrinter.guestTicket(c);$('printerClip').append(new Option('Message '+String(c.seq).padStart(3,'0')+' / '+new Date(c.createdAt).toLocaleString(),c.id));}catch{}}
+ for(const c of clips.filter(c=>C.sameEvent(c,settings.eventId)).sort((a,b)=>b.seq-a.seq)){try{RetroPrinter.guestTicket(c);$('printerClip').append(new Option('Message '+String(c.seq).padStart(3,'0')+' / '+new Date(c.createdAt).toLocaleString(),c.id));}catch{}}
  if([...$('printerClip').options].some(o=>o.value===selected))$('printerClip').value=selected;
 }
 async function refreshPrinter(){
@@ -4654,7 +4754,7 @@ async function printerOperation(task){
  try{await task();}catch(e){$('printerNotice').textContent=e.message;toast(e.message);}finally{try{await refreshPrinter();}finally{printerActionBusy=false;renderState();renderPrinter();}}
 }
 async function printSavedGuest(id,reprint=false){
- const clip=await findClip(id);RetroPrinter.guestTicket(clip,reprint?clip.id:'');
+ const clip=await findClip(id);if(!C.sameEvent(clip,settings.eventId))throw new Error('Select a recording from this event.');RetroPrinter.guestTicket(clip,reprint?clip.id:'');
  const result=await printerClient.send(clip,{reprint,waitMs:15000});
  await noteNativePrint(clip.id,result);$('printerObservedId').value=result.jobId;
  $('printerNotice').textContent='Ticket '+result.jobId+' / '+result.state+(result.duplicate?' / duplicate suppressed: nothing resent':'')+'. Paper output is NOT electronically confirmed.';
@@ -4735,7 +4835,7 @@ function setupPrinter(){
       const native=await nativeDiagnostics();
       let permissions={};
       if(navigator.permissions?.query){for(const name of ['camera','microphone']){try{permissions[name]=(await navigator.permissions.query({name})).state;}catch{permissions[name]='unavailable';}}}
-      const report={schema:'retrobooth-diagnostic-v1',version:'0.9.10-alpha.1',generatedAt:new Date().toISOString(),
+      const report={schema:'retrobooth-diagnostic-v1',version:'1.0.0-rc.1',generatedAt:new Date().toISOString(),
         notice:'App-scoped diagnostic data, not Android system logcat. Up to 250 sanitized events survive app restarts where browser storage permits. No videos, snapshots, private QR URLs, credentials or device identifiers are intentionally included. Review before sharing.',
         runtime:{userAgent:navigator.userAgent,secureContext:window.isSecureContext,visibility:document.visibilityState,online:navigator.onLine,platform:navigator.platform,viewport:{width:innerWidth,height:innerHeight},webviewBridge:!!window.RetroDiagnosticsNative,mediaRecorder:!!window.MediaRecorder,canvasCapture:!!$('cameraCanvas').captureStream,renderer:renderer.mode,rendererFps:Number(renderer.fps.toFixed(1)),renderFpsCap:settings.renderMaxFps,renderHeight:settings.renderHeight,state,mode,storageAvailable:store.available,cloudConfigured:!!cloudClient?.connection,printerBridge:!!window.RetroPrinterNative,clipCount:clips.length},
         media:{permissions,cameraReady:cameraReady(),microphoneReady:microphoneReady(),partialPreview:mediaPartiallyReady(),cameraCount:$('cameraSelect').options.length-1,microphoneCount:$('micSelect').options.length-1,explicitCameraSelected:!!$('cameraSelect').value,explicitMicSelected:!!$('micSelect').value,direction:$('cameraDirection').value,lastFailure:lastMediaFailure},
@@ -4755,11 +4855,11 @@ function setupPrinter(){
   $('handsetBtn').onclick=()=>hook(!offHook);$('touchBtn').onclick=()=>start('touch');$('stopBtn').onclick=()=>stopRecording(false);
   $('cameraBtn').onclick=()=>enableCamera();$('applyDevices').onclick=()=>enableCamera(true);$('deviceRefresh').onclick=refreshDevices;$('testCameraOnly').onclick=()=>probeInput('video');$('testMicOnly').onclick=()=>probeInput('audio');$('applyCameraOnly').onclick=applyCameraOnly;$('applyMicOnly').onclick=applyMicrophoneOnly;$('releaseMicOnly').onclick=releaseMicrophoneOnly;$('stopMediaInputs').onclick=()=>mediaOperation('stop_all',async()=>{disableCamera();mediaStatus('Both inputs released.');return true;});
   $('kioskBtn').onclick=()=>{document.body.classList.add('kiosk');$('exitKiosk').hidden=false;window.scrollTo(0,0);wake();};$('exitKiosk').onclick=exitKiosk;
-  $('videoDownload').onclick=()=>downloadClip(selectedClip);
+  $('videoDownload').onclick=()=>{if(staffRequired()&&!staffUnlocked())return;downloadClip(selectedClip);};
   $('clipReceiptBtn').onclick=async()=>{await displayReceipt(selectedClip);$('clipDialog').close();go('booth');};
   $('clipDialog').addEventListener('close',()=>{$('playback').pause();$('playback').removeAttribute('src');$('playback').load();if(playbackURL){URL.revokeObjectURL(playbackURL);playbackURL=null;}});
   $('receiptDownload').onclick=()=>{if(!lastReceipt)return;$('receiptCanvas').toBlob(b=>{if(b)download(b,'RetroBooth_receipt_'+String(lastReceipt.clip.seq).padStart(3,'0')+'_PREVIEW.png');});};
-  $('manifestBtn').onclick=()=>textDownload({version:'0.9.10-alpha.1',note:'Metadata only. This is NOT a video backup. Download real videos separately.',clips:clips.map(({blob,rawSnapshot,ticketSnapshot,thumbnail,...rest})=>rest)},'RetroBooth_manifest_NOT_A_VIDEO_BACKUP.json');
+  $('manifestBtn').onclick=()=>textDownload({version:'1.0.0-rc.1',note:'Metadata only. This is NOT a video backup. Download real videos separately.',clips:($('opsLibraryFilter').value==='active'?clips.filter(c=>c.eventId===settings.eventId):libraryRows()).map(C.safeManifest)},'RetroBooth_manifest_NOT_A_VIDEO_BACKUP.json');
   $('settingsForm').onsubmit=async e=>{
     e.preventDefault();if(state!=='idle'||settingsSaving){toast('Finish the active session or settings save first.');return;}
     const next=C.safeSettings({...settings,title:$('eventTitle').value,date:$('eventDate').value,duration:$('duration').value,preset:$('preset').value,grain:Number($('grain').value)/100,mirror:$('mirror').checked,osd:$('osd').checked,trigger:$('trigger').value,receipt:$('receiptMode').value,panelMaker:$('panelMakerInput').value,panelProduct:$('panelProductInput').value,panelSubtitle:$('panelSubtitleInput').value,panelChannel:$('panelChannelInput').value,renderMaxFps:$('renderMaxFpsInput').value,renderHeight:Number($('renderHeightInput').value),guestScreenInfo:$('guestScreenInfoInput').checked,...designForm()});
@@ -4785,10 +4885,13 @@ function setupPrinter(){
   $('errorDialog').addEventListener('cancel',e=>e.preventDefault());
   $('retrySave').onclick=async()=>{if(state!=='error'||!pending)return;$('errorDialog').close();setState('saving');try{pending.deliverySnapshot=RetroDelivery.snapshot(pending,C.qrPayload(pending.id,pending.cloud));
       await savePending();}catch(e){showError(e.message);}};
-  $('recoveryDownload').onclick=()=>downloadClip(pending||selectedClip);
-  $('resetError').onclick=()=>{
+  $('recoveryDownload').onclick=async()=>{if(staffRequired()&&!staffUnlocked()&&!(await requestStaff()))return;downloadClip(pending||selectedClip);};
+  $('resetError').onclick=async()=>{
+    if((pending||recoveryBlocked)&&staffRequired()&&!staffUnlocked()&&!(await requestStaff()))return;
+    if(recoveryBlocked&&!pending){toast('Recovery journal could not be read. Restart or seek staff support; no new recording allowed.');return;}
     if(pending&&!confirm('The pending clip has NOT been saved. Export it first. Discard the in-memory recovery and reset?'))return;
-    pending=null;offHook=false;session++;$('errorDialog').close();
+    if(pending&&store.available){try{await store.setAux('finalized-capture-v1',null);}catch(e){toast('Could not clear recovery journal; reset blocked.');return;}}
+    recoveryBlocked=false;pending=null;offHook=false;session++;$('errorDialog').close();
     if(stream?.getTracks().some(t=>t.readyState!=='live'))disableCamera(false);
     setState('idle');
   };
@@ -4810,7 +4913,7 @@ function setupPrinter(){
   window.addEventListener('retro-native-pause',()=>{if(state==='recording')stopRecording(true,'App left foreground or the device suspended.');else if(['greeting','countdown'].includes(state)){session++;setState('idle');}});
   window.addEventListener('beforeunload',e=>{if(busy()||pending){e.preventDefault();e.returnValue='';}});
   window.addEventListener('rendererfailure',e=>{if(state==='recording')stopRecording(true,e.detail);else showError(e.detail);});
-  setupExperience();setupLandscape();setupAppearance();setupCameraLab();setupDelivery();setupPrinter();setupDesktop();await setupCloud();await setupBackup();
+  setupExperience();setupLandscape();setupAppearance();setupCameraLab();setupDelivery();setupPrinter();setupDesktop();await setupOps();await setupCloud();await setupBackup();
   if(navigator.locks&&surfaceRole==='booth'){
     await new Promise(resolve=>{
       navigator.locks.request('luce-retrobooth-capture',{ifAvailable:true},lock=>{
@@ -4819,8 +4922,8 @@ function setupPrinter(){
       }).catch(()=>{log('tab_lock_unavailable');resolve();});
     });
   }
-  ready=true;log('app_ready',{version:'0.9.10-alpha.1',nativeDiagnostics:!!window.RetroDiagnosticsNative,secureContext:window.isSecureContext});syncForm();renderState();refreshDiagnostics();
-  if(surfaceRole==='guest'){openGuest(location.hash.slice(7));}else if(surfaceRole==='show'){go('show');}else{go(new URLSearchParams(location.search).has('setup')?'admin':'booth');}
+  ready=true;await restoreFinalized();log('app_ready',{version:'1.0.0-rc.1',nativeDiagnostics:!!window.RetroDiagnosticsNative,secureContext:window.isSecureContext});syncForm();renderState();refreshDiagnostics();
+  if(state==='error'){go('booth');}else if(surfaceRole==='guest'){openGuest(location.hash.slice(7));}else if(surfaceRole==='show'){go('show');}else{go(new URLSearchParams(location.search).has('setup')?'admin':'booth');}
   if(document.documentElement.dataset.serviceWorker==='true' && location.protocol!=='file:' && 'serviceWorker'in navigator){
     navigator.serviceWorker.register('./sw.js').catch(e=>log('offline_shell_unavailable',{error:e.message}));
   }

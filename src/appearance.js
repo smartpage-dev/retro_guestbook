@@ -29,7 +29,7 @@ async function commitSettings(next){
   buttons.forEach(b=>b.disabled=true);renderState();
   try{
     if(store.available)await store.setSettings(next);
-    refreshGeneration++;settings=next;renderer.settings=settings;renderState();announceChange(null);
+    refreshGeneration++;settings=next;renderer.settings=settings;usbManualVerification=null;reconcileShow();renderState();announceChange(null);
   }finally{settingsSaving=false;buttons.forEach(b=>b.disabled=false);renderState();}
 }
 async function applyScreenStyle(style){

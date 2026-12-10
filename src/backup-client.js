@@ -36,6 +36,9 @@
   }
   newId(){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');}
   status(){return this.command('status');}
+  capture(active){return this.command('capture',{active},null,5000);}
+  probe(){return this.command('probe',{},null,60000);}
+  inventory(){return this.command('inventory',{},null,60000);}
   select(){return this.command('select',{},null,600000);}
   enable(){return this.command('enable');}
   pause(){return this.command('pause');}
@@ -63,6 +66,7 @@
      const result=await this.command('chunk',{index,base64:btoa(chars)},id,60000);
      if(index%4===0||offset+bytes.length>=meta.size)onProgress(result.bytes,meta.size);
     }
+    if(!canContinue())throw new Error('USB copy postponed until booth is idle.');
     const outcome=await this.command('finish',{},id,180000);
     if(!outcome.verified||outcome.bytes!==meta.size)throw new Error('Native USB copy was not independently verified.');
     return {bytes:outcome.bytes,verified:true,name:outcome.name};

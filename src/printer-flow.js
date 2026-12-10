@@ -1,6 +1,6 @@
 /* Only bundled Android can connect SPP. The cloud server never talks to nearby Bluetooth. */
 let printerClient=null,printerActionBusy=false;
-function printerText(){const s=printerClient?.status;if(!printerClient?.available&&window.RetroDesktop)return 'Windows desktop / no native Bluetooth bridge. Photo + QR ticket printing is Android-only in this build. Screen QR remains available.';if(!printerClient?.available)return 'Browser / no native Bluetooth bridge. Build and install the Android v0.9.10 TEST APK for this pilot.';
+function printerText(){const s=printerClient?.status;if(!printerClient?.available&&window.RetroDesktop)return 'Windows desktop / no native Bluetooth bridge. Photo + QR ticket printing is Android-only in this build. Screen QR remains available.';if(!printerClient?.available)return 'Browser / no native Bluetooth bridge. Build and install the Android v1.0.0-rc.1 TEST APK for this pilot.';
  return (s.connected?'CONNECTED (transport only)':'DISCONNECTED')+' / '+(s.pinned||'no pinned device')+' / automatic '+(s.automaticEnabled?'ON':'OFF')+' / fast return '+(s.fastReturnArmed?'OPERATOR RISK ACCEPTED':'OFF; screen QR retained')+' / no electronic paper confirmation'+(s.error?' / '+s.error:'');}
 function renderPrinter(){if(!$('printerStatus'))return;$('printerStatus').textContent=printerText();const available=!!printerClient?.available;
  for(const id of ['printerPermission','printerSettings','printerList','printerPin','printerConnect','printerTest','printerTestPhoto','printerEnableAuto','printerDisableAuto','printerManual','printerReprint','printerObserve','printerFastOff','printerRefresh'])$(id).disabled=!available||printerActionBusy;
@@ -9,7 +9,7 @@ function renderPrinter(){if(!$('printerStatus'))return;$('printerStatus').textCo
 }
 function refreshPrinterClips(){
  const selected=$('printerClip').value;$('printerClip').replaceChildren(new Option('Choose a saved cloud recording',''));
- for(const c of [...clips].sort((a,b)=>b.seq-a.seq)){try{RetroPrinter.guestTicket(c);$('printerClip').append(new Option('Message '+String(c.seq).padStart(3,'0')+' / '+new Date(c.createdAt).toLocaleString(),c.id));}catch{}}
+ for(const c of clips.filter(c=>C.sameEvent(c,settings.eventId)).sort((a,b)=>b.seq-a.seq)){try{RetroPrinter.guestTicket(c);$('printerClip').append(new Option('Message '+String(c.seq).padStart(3,'0')+' / '+new Date(c.createdAt).toLocaleString(),c.id));}catch{}}
  if([...$('printerClip').options].some(o=>o.value===selected))$('printerClip').value=selected;
 }
 async function refreshPrinter(){
@@ -24,7 +24,7 @@ async function printerOperation(task){
  try{await task();}catch(e){$('printerNotice').textContent=e.message;toast(e.message);}finally{try{await refreshPrinter();}finally{printerActionBusy=false;renderState();renderPrinter();}}
 }
 async function printSavedGuest(id,reprint=false){
- const clip=await findClip(id);RetroPrinter.guestTicket(clip,reprint?clip.id:'');
+ const clip=await findClip(id);if(!C.sameEvent(clip,settings.eventId))throw new Error('Select a recording from this event.');RetroPrinter.guestTicket(clip,reprint?clip.id:'');
  const result=await printerClient.send(clip,{reprint,waitMs:15000});
  await noteNativePrint(clip.id,result);$('printerObservedId').value=result.jobId;
  $('printerNotice').textContent='Ticket '+result.jobId+' / '+result.state+(result.duplicate?' / duplicate suppressed: nothing resent':'')+'. Paper output is NOT electronically confirmed.';

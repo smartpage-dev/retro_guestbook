@@ -23,6 +23,7 @@ function refreshPanel(){
     document.querySelector('[data-i18n=idle]').textContent=settings.trigger==='handset'?'\u62ce\u8d77\u807d\u7b52\uff0c\u7559\u4f4e\u795d\u798f':'\u64b3\u53f3\u908a START\uff0c\u7559\u4f4e\u795d\u798f';
     document.querySelector('[data-i18n=idleHint]').textContent=settings.duration+' \u79d2\u9304\u5f71 \u00b7 \u81ea\u52d5\u5b8c\u6210 \u00b7 \u4e00\u5f35\u56de\u61b6\u5e36\u8d70';
   }
+  if(state==='idle'&&productionBlocked()){document.querySelector('[data-i18n=idle]').textContent='STAFF SETUP REQUIRED';document.querySelector('[data-i18n=idleHint]').textContent='Check event, live camera + mic and storage in Control Room.';$('panelStartLabel').textContent='WAIT';$('panelStartSub').textContent='Staff setup';$('panelHint').textContent='Please contact staff';}
   if(state==='saving')$('stateSubtitle').textContent='\u6b63\u5728\u4fdd\u5b58\u81f3\u6b64\u700f\u89bd\u5668\uff0c\u8acb\u52ff\u95dc\u9589\u756b\u9762\u3002';
   if(state==='receipt')$('stateSubtitle').textContent=printerClient?.available&&mode==='real'?'QR ticket hand-off / video saved locally':simulations.failPrint?'Receipt fault simulation; recording is saved.':'Receipt preview ready / no native printer in this browser';
   if(state==='qr'){$('panelTimer').textContent=C.timeLabel(deliveryRemaining()*1000);$('panelTimeCaption').textContent='QR TIME LEFT';}
@@ -34,7 +35,7 @@ function fitPicture(){
   const rect=$('screen').getBoundingClientRect();if(rect.width<2||rect.height<2)return;
   // Freeze dimensions while capturing. Idle resize updates both preview and capture,
   // not a CSS stretch. For mid-recording rotation, contain preserves framing.
-  renderer.compact=rect.height<520;renderer.setAspect(rect.width/rect.height);
+  renderer.compact=rect.height<520;renderer.setAspect(settings.outputAspect==='4:3'?4/3:settings.outputAspect==='16:9'?16/9:rect.width/rect.height);
   refreshPanel();
 }
 function setupLandscape(){

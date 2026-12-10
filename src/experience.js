@@ -30,7 +30,7 @@
     if(result.lifecycle==='deleted'&&printerClient?.available){
       try{await printerClient.call('revoke',{clipId:id});}catch{toast('Recording deleted; native printer revocation is pending. Disconnect the printer before further use.');}
     }
-    announceChange(id);reconcileShow();reconcileDelivery();renderState();return result;
+    usbManualVerification=null;announceChange(id);reconcileShow();reconcileDelivery();renderState();return result;
   }
   function clearGuestMedia(){
     $('guestVideo').pause();$('guestVideo').removeAttribute('src');$('guestVideo').load();
@@ -38,11 +38,12 @@
     if(guestURL)URL.revokeObjectURL(guestURL);guestURL=null;guestLoadedId=null;
   }
   async function openGuest(id){
-    if(busy())return;guestId=id;go('guest');
+    if(busy()||(staffRequired()&&!staffUnlocked()))return;guestId=id;go('guest');
     try{const clip=await findClip(id);if(guestId!==id||currentView!=='guest')return;renderGuest(clip);}
     catch(e){clearGuestMedia();$('guestControls').hidden=true;$('guestMessage').textContent='Could not read local data. No change has been confirmed.';}
   }
   function renderGuest(clip){
+    if(clip?.cloud?.deletionPending)clip=null;
     const gone=clip?.lifecycle==='deleted',missing=!clip;
     $('guestControls').hidden=gone||missing;$('guestMedia').hidden=gone||missing;
     if(gone||missing){clearGuestMedia();$('guestTitle').textContent=gone?'\u7559\u8a00\u5df2\u522a\u9664':'\u6b64\u700f\u89bd\u5668\u627e\u4e0d\u5230\u7559\u8a00';$('guestEvent').textContent='';$('guestStatus').textContent=gone?'DELETED / LOCAL COPY REMOVED':'NOT AVAILABLE HERE';$('guestMessage').textContent=gone?'\u5df2\u5f9e\u6b64\u700f\u89bd\u5668\u79fb\u9664\u5f71\u7247\u540c\u76f8\u7247\uff0c\u4ea6\u4e0d\u6703\u5728\u672c\u6a5f\u9810\u89bd\u518d\u64ad\u653e\u3002':'This local prototype does not deliver clips to other phones. Nothing has been uploaded.';return;}
@@ -58,20 +59,20 @@
     $('guestHide').disabled=clip.guestPermission==='hidden';$('guestAllow').disabled=clip.guestPermission==='allow';
   }
   async function setGuestPermission(value){
-    if(!guestId)return;
+    if(!guestId||(staffRequired()&&!staffUnlocked()))return;
     $('guestHide').disabled=true;$('guestAllow').disabled=true;
     try{const original=await findClip(guestId);if(original?.cloud)await cloudClient.permission(original,value);const updated=await changeClip(guestId,c=>({...c,guestPermission:value}));renderGuest(updated);toast(value==='hidden'?'\u5df2\u96b1\u85cf\u5927\u5c4f\u5e55\u64ad\u653e\uff1b\u79c1\u4eba\u5f71\u7247\u4ecd\u7136\u4fdd\u7559\u3002':'\u5df2\u5141\u8a31\u5927\u5c4f\u5e55\u64ad\u653e\uff0c\u4ecd\u9700\u901a\u904e\u5de5\u4f5c\u4eba\u54e1\u6279\u51c6\u3002');}
     catch(e){toast('Change NOT saved: '+e.message);await openGuest(guestId);}
   }
   function requestDelete(id,origin){
-    if(busy())return;deleteTarget=id;deleteOrigin=origin;$('deleteAck').checked=false;$('deleteConfirm').disabled=true;$('deleteError').textContent='';
+    if(busy()||(staffRequired()&&!staffUnlocked()))return;deleteTarget=id;deleteOrigin=origin;$('deleteAck').checked=false;$('deleteConfirm').disabled=true;$('deleteError').textContent='';
     const isCloud=clips.find(c=>c.id===id)?.cloud;
     $('deleteWarning').textContent='\u522a\u9664\u5f8c\u7121\u6cd5\u91cd\u6eab\u6216\u4e0b\u8f09\uff0c\u4ea6\u6703\u5f9e\u672c\u6a5f\u5927\u5c4f\u5e55\u9810\u89bd\u79fb\u9664\u3002\u53ea\u4fc2\u5514\u60f3\u516c\u958b\u64ad\u653e\uff1f\u8acb\u53d6\u6d88\u4e26\u6539\u9078 Hide from live show\u3002';
     if(isCloud)$('deleteWarning').textContent='Delete revokes this cloud recording and then removes the local media. An online connection is required here. Downloaded files and independent backups cannot be recalled. To keep the recording private, cancel and use Hide from live show.';
     $('deleteDialog').showModal();
   }
   async function confirmDelete(){
-    if(!deleteTarget||!$('deleteAck').checked||deleteBusy)return;deleteBusy=true;$('deleteConfirm').disabled=true;$('deleteCancel').disabled=true;
+    if(!deleteTarget||!$('deleteAck').checked||deleteBusy||(staffRequired()&&!staffUnlocked()))return;deleteBusy=true;$('deleteConfirm').disabled=true;$('deleteCancel').disabled=true;
     const id=deleteTarget;
     try{
       const original=await findClip(id);if(original?.cloud){await cloudClient.remove(original);await purgeCloudClip(original);}
@@ -90,7 +91,7 @@
     $('showImage').hidden=true;$('showImage').removeAttribute('src');
     if(showURL)URL.revokeObjectURL(showURL);showURL=null;showClipId=null;$('showMessage').textContent='';
   }
-  function eligibleClips(){return clips.filter(c=>!c.cloud&&C.publicEligible(c,settings)).sort((a,b)=>a.seq-b.seq);}
+  function eligibleClips(){return clips.filter(c=>!c.cloud&&(!settings.production||c.kind==='real')&&C.sameEvent(c,settings.eventId)&&C.publicEligible(c,settings)).sort((a,b)=>a.seq-b.seq);}
   function reconcileShow(){
     if(currentView!=='show')return;
     $('showEvent').textContent=settings.title;

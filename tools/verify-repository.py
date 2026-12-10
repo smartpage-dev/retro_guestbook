@@ -1,4 +1,4 @@
-"""Check RetroBooth v0.9.10 repository shape and three independent workflows.
+"""Check RetroBooth v1.0.0-rc.1 repository shape and three independent workflows.
 This is a source-contract check, not proof of native compilation.
 """
 from pathlib import Path
@@ -47,7 +47,7 @@ for label, text, tokens in [
     assert '    needs: verify' not in text, f'{label}: platform build should not depend on shared Verify'
 assert 'python tools/verify_apk_badging.py native-artifacts/APK_INFO.txt' in android, 'APK version verification must compare signed artifact with Gradle'
 assert 'grep "versionCode=' not in android, 'Do not hardcode obsolete Android versionCode in workflow'
-assert 'versionCode 19' in (R/'docs/ANDROID_QUICK_START.md').read_text(), 'Current Android quick start must say versionCode 19'
+assert 'versionCode 20' in (R/'docs/ANDROID_QUICK_START.md').read_text(), 'Current Android quick start must say versionCode 20'
 assert 'push:' in (R/'.github/workflows/source-preflight.yml').read_text(), 'Fast source preflight must run on push.'
 for wf in ['build-android.yml', 'build-windows.yml', 'verify-all.yml', 'source-preflight.yml']:
     assert 'check-release-integrity.mjs --require-git' in (R/'.github/workflows'/wf).read_text(), f'Integrity guard missing: {wf}'

@@ -13,15 +13,15 @@ def check(title,pred):
  checks.append(title);print('PASS',title,flush=True)
 fixture=r'''
 window.__aux={};
-window.__sourceClip={id:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',seq:43,kind:'real',lifecycle:'active',createdAt:'2026-11-27T19:30:45Z',blob:new Blob(['SYNTHETIC_VIDEO_DATA_12345'],{type:'video/webm'}),mime:'video/webm',sizeBytes:26,sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',validation:{status:'metadata_readable'},title:'ALEX & SAM',eventDate:'2026-12-20',durationMs:12000,moderation:'pending',guestPermission:'private',thumbnail:'',settings:{},simulation:{}};
+window.__sourceClip={id:'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',seq:43,kind:'real',eventId:'e'.repeat(32),lifecycle:'active',createdAt:'2026-11-27T19:30:45Z',blob:new Blob(['SYNTHETIC_VIDEO_DATA_12345'],{type:'video/webm'}),mime:'video/webm',sizeBytes:26,sha256:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',validation:{status:'metadata_readable'},title:'ALEX & SAM',eventDate:'2026-12-20',durationMs:12000,moderation:'pending',guestPermission:'private',thumbnail:'',settings:{},simulation:{}};
 BrowserStore.prototype.open=async function(){this.available=true;return true};
-BrowserStore.prototype.getSettings=async()=>null;
+BrowserStore.prototype.getSettings=async()=>({value:{eventId:'e'.repeat(32),eventConfirmed:true}});
 BrowserStore.prototype.getAux=async k=>__aux[k];
 BrowserStore.prototype.setAux=async (k,v)=>{__aux[k]=structuredClone(v);};
 BrowserStore.prototype.getSequence=async()=>({next:44});
-window.__otherClip={...__sourceClip,id:'cccccccccccccccccccccccccccccccc',title:'OTHER EVENT',seq:42};
+window.__otherClip={...__sourceClip,id:'cccccccccccccccccccccccccccccccc',eventId:'f'.repeat(32),title:'ALEX & SAM',seq:42};
 BrowserStore.prototype.list=async()=>[__sourceClip,__otherClip];
-BrowserStore.prototype.getClip=async()=>__sourceClip;
+BrowserStore.prototype.getClip=async id=>[__sourceClip,__otherClip].find(c=>c.id===id);
 BrowserStore.prototype.setSettings=async()=>true;
 let cfg={available:true,configured:false,enabled:false,ready:false,folderKey:'test-A',folderName:'Client Event'};
 const jobs=new Map(),files=new Map();window.__usbMock={cfg,jobs,files,ops:[]};
@@ -48,6 +48,9 @@ window.RetroBackupNative={onmessage:null,postMessage(raw){
      files.set(j.name,{size:j.received,sha256:j.sha256});jobs.delete(m.id);
      result={...result,bytes:j.received,verified:true,name:j.name};break;
    }
+   case 'capture':break;
+   case 'probe':result.probeVerified=true;break;
+   case 'inventory':result.names=[...files.keys()];break;
    case 'verify':{const file=files.get(m.name);if(!file||file.size!==m.size||file.sha256!==m.sha256)throw Error('USB mismatch');result={...result,bytes:file.size,verified:true};break;}
    case 'abort':jobs.delete(m.id);result.aborted=true;break;
    default:throw Error('Unknown operation '+m.op);
@@ -87,8 +90,11 @@ with sync_playwright() as p:
  check('IndexedDB original not deleted or changed by USB transfer',page.evaluate('__sourceClip.blob.size===26 && __sourceClip.lifecycle==="active"'))
  check('SHA-256-verified state persisted in store auxiliary ledger',page.evaluate("Object.values(__aux['usb-backup-ledger-v1']||{}).some(v=>v.status==='verified')"))
  page.locator('#usbBackupVerify').click()
- page.wait_for_function("document.querySelector('#usbBackupRecent').textContent.includes('ALL SHA-256 OK')",timeout=12000)
+ page.wait_for_function("document.querySelector('#usbBackupRecent').textContent.includes('ALL SHA-256 + FOLDER CONTENTS OK')",timeout=12000)
  check('Verify all action explicitly checks existing files',page.evaluate("__usbMock.ops.includes('verify')"))
+ page.evaluate("__usbMock.files.set('other-client.webm',{size:10})");page.locator('#usbBackupVerify').click()
+ page.wait_for_function("document.querySelector('#usbBackupRecent').textContent.includes('DO NOT HAND OVER')")
+ check('Unexpected file prevents USB handoff', '1 EXTRA' in page.locator('#usbBackupRecent').inner_text());page.evaluate("__usbMock.files.delete('other-client.webm')")
  page.locator('#usbBackupToggle').click()
  page.wait_for_function("document.querySelector('#usbBackupStatus').textContent.includes('PAUSED')",timeout=9000)
  check('Pausing auto backup retains destination','Client Event' in page.locator('#usbBackupFolder').inner_text())

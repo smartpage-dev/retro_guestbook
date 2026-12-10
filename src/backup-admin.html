@@ -1,7 +1,7 @@
 <section class="admin-card wide backup-card" id="usbBackupCard">
  <div class="card-number">09 / LOCAL USB VIDEO BACKUP · ANDROID</div>
  <h2>Keep a second copy. Take the memories home.</h2>
- <p>本機影片繼續保留喺 RetroBooth。你可以喺 Android 揀一個 USB 手指入面嘅活動資料夾；完成錄影後，App 會喺閒置時自動複製影片，並逐段讀返 USB 檔案做 SHA-256 核對。</p>
+ <p>本機影片繼續保留喺 RetroBooth。你可以喺 Android 揀一個 USB 手指入面嘅活動資料夾；完成錄影後，App 會喺閒置時自動複製影片，並逐段讀返 USB 檔案做 SHA-256 核對；交付前另核對資料夾所有檔名。</p>
  <div class="backup-stats"><div><strong id="usbBackupVerified">0 / 0</strong><small>VERIFIED / TOTAL REAL CLIPS</small></div><div><strong id="usbBackupPending">0</strong><small>NOT VERIFIED FOR THIS FOLDER</small></div><div><strong id="usbBackupFailed">0</strong><small>ERRORS NEED ATTENTION</small></div></div>
  <p id="usbBackupStatus" class="backup-status" role="status" aria-live="polite">Checking Android USB backup support…</p>
  <p id="usbBackupFolder" class="backup-folder" title="Android grants access to a selected folder, not the whole device.">No folder selected / 未選擇資料夾</p>
@@ -14,9 +14,9 @@
    </label>
    <button id="usbBackupApplyScope" class="btn secondary" type="button" disabled>Review &amp; include earlier clips / 核對舊片</button>
   </div>
-  <p class="small muted">預設只備份揀資料夾後拍攝、而且活動名稱同日期相同嘅影片。活動尾先插 USB，可以揀活動開始時間並確認數量；舊活動片唔會自動被包括。每個活動請選不同資料夾。</p>
+  <p class="small muted">預設只備份揀資料夾後拍攝、而且唯一 Event ID 相同嘅影片。活動尾先插 USB，可以揀活動開始時間並確認數量；舊活動片唔會自動被包括。每個活動請選不同資料夾。</p>
  </div>
- <div class="button-row"><button id="usbBackupChoose" class="btn primary" type="button">Choose USB / Folder 選擇資料夾</button><button id="usbBackupToggle" class="btn secondary" type="button" disabled>Pause automatic backup</button><button id="usbBackupRefresh" class="btn secondary" type="button">Check USB status</button></div>
+ <div class="button-row"><button id="usbBackupChoose" class="btn primary" type="button">Choose USB / Folder 選擇資料夾</button><button id="usbBackupToggle" class="btn secondary" type="button" disabled>Pause automatic backup</button><button id="usbBackupProbe" class="btn secondary" type="button">Test folder write / read / rename</button><button id="usbBackupRefresh" class="btn secondary" type="button">Check USB status</button></div>
  <div class="button-row"><button id="usbBackupCopy" class="btn primary" type="button">Copy pending clips / 補備份</button><button id="usbBackupVerify" class="btn secondary" type="button">Verify all before hand-off / 交 USB 前核對</button><button id="usbBackupForget" class="btn secondary" type="button">Forget selected folder</button></div>
  <progress id="usbBackupProgress" class="backup-progress" max="100" value="0" hidden></progress>
  <p id="usbBackupProgressLabel" class="small mono" role="status" aria-live="polite">Idle / 等候</p>

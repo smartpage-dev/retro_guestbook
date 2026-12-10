@@ -56,7 +56,7 @@
   $('showBadge').textContent=e.showEnabled?'ENABLED':'DISABLED';$('showBadge').dataset.state=e.showEnabled?'on':'off';
   $('showLinkMessage').textContent=e.showEnabled?'Private show link '+(e.showLinkIssued?'already issued; rotate to obtain a NEW link.':'not issued yet.'):'Guest big-screen consent is hidden and all show playback is denied.';
   $('openShow').hidden=!showLink||!e.showEnabled;syncLocked();}
- async function load({preserveForm=false}={}){const response=await api('events');events=response.events||[];setSelection();
+ async function load({preserveForm=false}={}){const response=await api('events');events=response.events||[];setSelection();const cap=response.capacity;if(cap)$('capacityStatus').textContent=cap.events+'/'+cap.eventLimit+' event records · '+cap.clipRecords+'/'+cap.clipLimit+' clip identities (including tombstones) · filesystem free '+(cap.filesystemFreeBytes==null?'unknown':(cap.filesystemFreeBytes/1073741824).toFixed(1)+' GiB')+' (not hosting quota)';
   $('dashboard').hidden=false;$('login').hidden=true;$('eventBadge').textContent=current()?.title||'Create an event';
   if(!preserveForm)bindSettings(current());bindPolicy(current());
   if(!active){clips=[];devices=[];renderClips();$('devices').replaceChildren();return;}

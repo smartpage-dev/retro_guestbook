@@ -14,14 +14,14 @@ const rejects=fn=>{try{fn();return false;}catch{return true;}};
  check('owner and viewer links distinct',C.guestURL({...slot(1),transport:cfg})!==C.guestURL({...slot(1),transport:cfg},true));
  check('wrong reservation identity rejected',rejects(()=>C.guestURL({...slot(1),id:'2'.repeat(32),transport:cfg})));
  check('wrong event rejected',rejects(()=>C.guestURL({...slot(1),eventId:'c'.repeat(32),transport:cfg})));
- const saved={},used=new Set();let records=[],canRun=true,calls=[],failChunk=false,remoteDeleted=false,purges=0,acks=0;
+ const saved={},used=new Set();let records=[],canRun=true,calls=[],failChunk=false,remoteDeleted=false,deleteReason=null,purges=0,acks=0;
  const store={getAux:async k=>saved[k],setAux:async(k,v)=>saved[k]=structuredClone(v),appendCloudSlots:async(binding,slots)=>{const old=saved['cloud-pool'];saved['cloud-pool']={binding,slots:[...(old?.binding===binding?old.slots:[]),...slots]};},takeCloudSlot:async(binding,id)=>{const pool=saved['cloud-pool'];if(!pool||pool.binding!==binding)return null;while(pool.slots.length){const x=pool.slots.shift();if(!used.has(x.id)){used.add(x.id);return {...x,localId:id};}}return null;},list:async()=>records,ackCloudDeletion:async id=>{const c=records.find(x=>x.id===id);if(c)c.cloud.ackPending=false;}};
  let next=1,received=new Set(),expected=null;
  const fetcher=async(url,opt)=>{
   calls.push({url,opt});const path=new URL(url).pathname;let code=200,body={};
   if(path.endsWith('/verify'))body={deviceId:cfg.deviceId,event:{id:cfg.eventId,expiresAt:cfg.expiresAt,settingsRevision:4,settings:{screenStyle:'space',duration:30}},publicOrigin:cfg.serverOrigin};
   else if(path.endsWith('/reserve'))body={slots:Array.from({length:JSON.parse(opt.body).count},()=>slot(next++))};
-  else if(path.endsWith('/status'))body={id:records[0].cloud.id,status:remoteDeleted?'deleted':'uploading',permission:'hidden',moderation:'pending',revision:2};
+  else if(path.endsWith('/status'))body={id:records[0].cloud.id,status:remoteDeleted?'deleted':'uploading',deleteReason,permission:'hidden',moderation:'pending',revision:2};
   else if(path.endsWith('/init')){const v=JSON.parse(opt.body);if(expected&&JSON.stringify(v)!==JSON.stringify(expected))throw new Error('unexpected metadata change');expected=v;body={status:'uploading',received:[...received],chunkBytes:524288};}
   else if(path.includes('/chunk/')){const i=Number(path.split('/').at(-1));if(failChunk&&i===1){failChunk=false;throw new TypeError('Network disconnected fixture');}received.add(i);body={accepted:true};}
   else if(path.endsWith('/complete'))body={ready:true,sha256:expected.sha256,size:expected.size};
@@ -31,7 +31,7 @@ const rejects=fn=>{try{fn();return false;}catch{return true;}};
  };
  const change=async(id,fn)=>{const i=records.findIndex(x=>x.id===id);if(records[i].lifecycle==='deleted')return records[i];records[i]=fn(records[i]);return records[i];};
  const purge=async clip=>{purges++;const i=records.findIndex(x=>x.id===clip.id);records[i]={id:clip.id,lifecycle:'deleted',cloud:{id:clip.cloud.id,transport:cfg,ackPending:true}};};
- const make=()=>new C.Client({store,list:()=>store.list(),change,purge,canRun:()=>canRun,fetcher});
+ const make=()=>new C.Client({store,list:()=>store.list(),get:async id=>records.find(c=>c.id===id),change,purge,canRun:()=>canRun,fetcher});
  let client=make();await client.init();check('new install cloud off',client.connection===null);
  await client.connect(cfg);check('connect verifies server then reserves twelve links',client.poolCount===12&&calls[0].url.endsWith('/verify'));
  const master=await client.verifyEvent();check('Cloud Event Master revision/settings exposed to Android',master.settingsRevision===4&&master.settings.screenStyle==='space');
@@ -48,7 +48,9 @@ const rejects=fn=>{try{fn();return false;}catch{return true;}};
  check('ticket screenshot uses hash-protected binary payload',calls.some(x=>x.url.endsWith('/thumbnail')&&/^[a-f0-9]{64}$/.test(x.opt.headers['X-Chunk-SHA256'])));
  check('cloud copy does not auto-delete local media',records[0].blob===blob);
  const frozenUrl=C.guestURL(records[0].cloud);await client.disable();check('local-only affects new capture not frozen jobs',client.connection===null&&C.guestURL(records[0].cloud)===frozenUrl);
- remoteDeleted=true;records[0].cloud.lastCheck=0;await client.tick();check('server tombstone purges local Blob',records[0].lifecycle==='deleted'&&!records[0].blob&&purges===1);check('local cleanup acknowledged after purge',acks===1);
+ remoteDeleted=true;records[0].cloud.lastCheck=0;await client.tick();check('unknown deletion quarantines without purge',records[0].cloud.deletionPending&&purges===0&&acks===0&&records[0].blob===blob);
+ deleteReason='expired';records[0].cloud.lastCheck=0;await client.tick();check('expiry retains local original and stops sharing',records[0].cloud.status==='expired'&&purges===0&&acks===0&&records[0].blob===blob);
+ records[0].cloud.status='ready';deleteReason='guest_deleted';records[0].cloud.lastCheck=0;await client.tick();check('explicit server tombstone purges local Blob',records[0].lifecycle==='deleted'&&!records[0].blob&&purges===1);check('local cleanup acknowledged after purge',acks===1);
  await client.tick();check('pending ack can finish without resurrecting clip',records[0].lifecycle==='deleted'&&acks===2);
  check('device tokens only in authorization not URL',calls.every(x=>!x.url.includes(cfg.deviceToken)));
  check('cross-origin requests omit ambient cookies',calls.every(x=>x.opt.credentials==='omit'));

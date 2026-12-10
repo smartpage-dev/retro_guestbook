@@ -48,6 +48,7 @@ public final class MainActivity extends Activity {
     private WebView web;
     private NativePrinter printer;
     private NativeBackup backup;
+    private StaffGate staff;
     private volatile String cloudOrigin="";
     private boolean cloudApprovalPending=false;
     private FrameLayout root;
@@ -77,7 +78,7 @@ public final class MainActivity extends Activity {
             out.put("micPermission",checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED?"granted":"not_granted");
             android.content.pm.PackageInfo pkg=WebView.getCurrentWebViewPackage();
             out.put("webViewVersion",pkg==null?"unavailable":pkg.versionName);
-            out.put("events",nativeSnapshot());reply.postMessage(out.toString());
+            out.put("internalAvailableBytes",new android.os.StatFs(getFilesDir().getAbsolutePath()).getAvailableBytes());out.put("events",nativeSnapshot());reply.postMessage(out.toString());
         }catch(Exception ignored){}
     }
 
@@ -105,13 +106,13 @@ public final class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root=new FrameLayout(this);setContentView(root);
         printer=new NativePrinter(this);
-        backup=new NativeBackup(this);
+        backup=new NativeBackup(this);staff=new StaffGate(this);
         web=new WebView(this);root.addView(web,new FrameLayout.LayoutParams(-1,-1));
         nativeDiag("app_created","sdk_"+Build.VERSION.SDK_INT);
         WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);s.setAllowContentAccess(true); // User-selected logo content URIs only.
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(false);
-        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        WebView.setWebContentsDebuggingEnabled(false);
         WebViewAssetLoader loader=new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web.setWebViewClient(new WebViewClientCompat(){
@@ -148,6 +149,10 @@ public final class MainActivity extends Activity {
             @Override public void onHideCustomView(){hideVideo();}
         });
         if(WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)){
+            WebViewCompat.addWebMessageListener(web,"RetroStaffNative",Collections.singleton(ORIGIN),(view,message,sourceOrigin,isMainFrame,reply)->{
+                if(!isMainFrame||!trusted(sourceOrigin)||view.getUrl()==null||!"/assets/www/index.html".equals(Uri.parse(view.getUrl()).getPath()))return;
+                try{String data=message.getData();if(data!=null&&data.length()<512)staff.handle(new JSONObject(data),reply);}catch(Exception ignored){}
+            });
             WebViewCompat.addWebMessageListener(web,"RetroPrinterNative",Collections.singleton(ORIGIN),
                 (view,message,sourceOrigin,isMainFrame,reply)->{
                     if(!isMainFrame||!trusted(sourceOrigin)||view.getUrl()==null||!"/assets/www/index.html".equals(Uri.parse(view.getUrl()).getPath()))return;
@@ -158,13 +163,16 @@ public final class MainActivity extends Activity {
                         // may carry a bounded 384x216/288/336 photo PLUS at most three 384-dot Unicode text raster blocks.
                         // Strict total envelope 64 KiB; no other operation gains this larger cap.
                         if(data.length()>4096&&!("print".equals(command.optString("op"))||"test".equals(command.optString("op"))))return;
+                        String op=command.optString("op");
+                        boolean background=java.util.Arrays.asList("status","cancel","revoke","disconnect","fastOff").contains(op)||("print".equals(op)&&command.optBoolean("automatic",false));
+                        if(!background&&!staff.unlocked()){reply.postMessage(new JSONObject().put("version",1).put("id",command.optString("id")).put("error","Staff PIN required.").toString());return;}
                         printer.handle(command,reply);
                     }catch(Exception e){toast("Printer request rejected.");}
                 });
             WebViewCompat.addWebMessageListener(web,"RetroCloudNative",Collections.singleton(ORIGIN),
                 (view,message,sourceOrigin,isMainFrame,reply)->{
                     if(!isMainFrame||!trusted(sourceOrigin))return;
-                    try{approveCloud(new JSONObject(message.getData()),reply);}catch(Exception e){toast("Cloud approval rejected.");}
+                    try{JSONObject m=new JSONObject(message.getData());if(!staff.unlocked()){answer(reply,m.optString("id"),"Staff PIN required.",0);return;}approveCloud(m,reply);}catch(Exception e){toast("Cloud approval rejected.");}
                 });
             WebViewCompat.addWebMessageListener(web,"RetroDiagnosticsNative",Collections.singleton(ORIGIN),
                 (view,message,sourceOrigin,isMainFrame,reply)->{
@@ -174,7 +182,8 @@ public final class MainActivity extends Activity {
             WebViewCompat.addWebMessageListener(web,"RetroBackupNative",Collections.singleton(ORIGIN),
                 (view,message,sourceOrigin,isMainFrame,reply)->{
                     if(!isMainFrame||!trusted(sourceOrigin)||view.getUrl()==null||!"/assets/www/index.html".equals(Uri.parse(view.getUrl()).getPath()))return;
-                    try {String data=message.getData();if(data!=null&&data.length()<48000)backup.handle(new JSONObject(data),reply);}catch(Exception e){nativeDiag("backup_message_rejected","invalid_envelope");}
+                    try {String data=message.getData();if(data!=null&&data.length()<48000){JSONObject m=new JSONObject(data);String op=m.optString("op");
+                        if(!java.util.Arrays.asList("status","begin","chunk","finish","abort","capture").contains(op)&&!staff.unlocked()){answer(reply,m.optString("id"),"Staff PIN required.",0);return;}backup.handle(m,reply);}}catch(Exception e){nativeDiag("backup_message_rejected","invalid_envelope");}
                 });
             WebViewCompat.addWebMessageListener(web,"RetroNative",Collections.singleton(ORIGIN),
                 (view,message,sourceOrigin,isMainFrame,reply)->{
@@ -248,6 +257,7 @@ public final class MainActivity extends Activity {
         String id=m.getString("id"),type=m.getString("type");
         if(!id.matches("[a-f0-9]{32}"))throw new IllegalArgumentException("Bad export ID");
         if("begin".equals(type)){
+            if(!staff.unlocked()){answer(reply,id,"Staff PIN required.",0);return;}
             synchronized(exportLock){
                 if(exportJob!=null){answer(reply,id,"An export is already active.",0);return;}
                 ExportJob job=new ExportJob();job.id=id;job.expected=m.getLong("size");job.name=m.getString("name").replaceAll("[^a-zA-Z0-9._-]","_");
@@ -324,7 +334,7 @@ public final class MainActivity extends Activity {
         if(pendingPermission!=null){pendingPermission.deny();pendingPermission=null;}
         if(deferredPermission!=null){deferredPermission.deny();deferredPermission=null;}
         runtimeMediaPrompt=false;
-        nativeDiag("app_lifecycle","stopped");super.onStop();
+        if(staff!=null)staff.lock();nativeDiag("app_lifecycle","stopped");super.onStop();
     }
     @Override protected void onResume(){
         super.onResume();activityResumed=true;nativeDiag("app_lifecycle","resumed");

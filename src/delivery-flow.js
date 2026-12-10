@@ -61,6 +61,7 @@ async function beginDelivery(saved,receiptError=''){
   clearDelivery();const epoch=deliveryEpoch,run=session;
   const cfg=C.safeSettings(saved.settings);
   const ticket=saved.deliverySnapshot||RetroDelivery.snapshot(saved,C.qrPayload(saved.id,saved.cloud));
+  if(saved.kind==='real'&&!ticket.online&&saved.settings.production){deliveryThanks='Saved locally. No online QR yet. Please contact staff. / 已保存，暫未有網上連結。';setState('thankyou');thankTime=performance.now();checkThankyou();return;}
   const context={ticket,session:run,settings:cfg,demo:saved.kind==='demo',receiptError,route:'checking',reason:'',simulated:false};
   deliveryContext=context;
   let result={...ticket,state:'not_connected',simulated:false};
